@@ -1,6 +1,7 @@
 "use client";
 
-// Header global: cliente porque necesita useState (menú, dropdown, modal)
+// Header global: cliente porque necesita useState (menú, dropdown, modal).
+// Diseño tech/HUD azul profundo, coherente con el resto de la plataforma.
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -19,6 +20,8 @@ const proyectos = [
   { nombre: "Guardianes", href: "/proyectos/guardianes" },
 ];
 
+const POPPINS = { fontFamily: "var(--font-title), sans-serif" } as const;
+
 export default function Header() {
   const { isSignedIn } = useAuth();
   const [proyectosOpen, setProyectosOpen] = useState(false);
@@ -27,25 +30,32 @@ export default function Header() {
 
   return (
     <>
-      <header className="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-md">
-        <div className="flex items-center justify-between w-full" style={{ minHeight: "100px", paddingLeft: 0 }}>
-          {/* Logotipo — pegado al borde izquierdo */}
-          <Link href="/" className="flex items-center flex-shrink-0" style={{ margin: 0, padding: 0 }}>
+      <header className="sticky top-0 z-40 bg-[#041d2c]/95 backdrop-blur-md border-b border-[#0089fe]/20 shadow-[0_4px_20px_rgba(2,14,23,0.45)]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-6" style={{ minHeight: "68px" }}>
+          {/* Logotipo: logo redondo + nombre */}
+          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
             <Image
-              src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/nuevo%20logo%20fundiprode.png"
+              src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/logo%20redondo%20fundiprode.png"
               alt="FUNDIPRODE"
-              width={600}
-              height={100}
-              style={{ width: "600px", height: "100px", objectFit: "contain", display: "block" }}
+              width={44}
+              height={44}
+              className="rounded-full ring-1 ring-[#c99a3a]/40"
+              style={{ boxShadow: "0 0 16px rgba(201,154,58,0.3)" }}
               priority
             />
+            <span
+              style={POPPINS}
+              className="text-[#EEF6FB] font-bold text-lg tracking-tight hidden sm:inline"
+            >
+              FUNDIPRODE
+            </span>
           </Link>
 
           {/* Navegación de escritorio */}
           <nav className="hidden md:flex items-center gap-6">
             <Link
               href="/"
-              className="text-gray-600 hover:text-emerald-600 text-sm font-medium transition-colors"
+              className="text-[#9FC0D6] hover:text-[#EEF6FB] text-sm font-medium transition-colors"
             >
               Inicio
             </Link>
@@ -54,7 +64,7 @@ export default function Header() {
             <div className="relative">
               <button
                 onClick={() => setProyectosOpen(!proyectosOpen)}
-                className="text-gray-600 hover:text-emerald-600 text-sm font-medium flex items-center gap-1 transition-colors"
+                className="text-[#9FC0D6] hover:text-[#EEF6FB] text-sm font-medium flex items-center gap-1 transition-colors"
               >
                 Proyectos
                 <svg
@@ -81,13 +91,13 @@ export default function Header() {
                     className="fixed inset-0 z-30"
                     onClick={() => setProyectosOpen(false)}
                   />
-                  <div className="absolute top-full left-0 mt-2 w-56 bg-white border border-gray-100 rounded-2xl shadow-xl py-1 z-40">
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-[#0a3550] border border-[#0089fe]/25 rounded-xl shadow-[0_12px_30px_rgba(2,14,23,0.55)] py-1 z-40">
                     {proyectos.map((p) => (
                       <Link
                         key={p.nombre}
                         href={p.href}
                         onClick={() => setProyectosOpen(false)}
-                        className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
+                        className="block px-4 py-2.5 text-sm text-[#9FC0D6] hover:bg-[#0089fe]/15 hover:text-[#EEF6FB] transition-colors"
                       >
                         {p.nombre}
                       </Link>
@@ -99,19 +109,20 @@ export default function Header() {
 
             <Link
               href="/#quienes-somos"
-              className="text-gray-600 hover:text-emerald-600 text-sm font-medium transition-colors"
+              className="text-[#9FC0D6] hover:text-[#EEF6FB] text-sm font-medium transition-colors"
             >
               Quiénes Somos
             </Link>
             <Link
               href="/contacto"
-              className="text-gray-600 hover:text-emerald-600 text-sm font-medium transition-colors"
+              className="text-[#9FC0D6] hover:text-[#EEF6FB] text-sm font-medium transition-colors"
             >
               Contacto
             </Link>
             <Link
               href="/agenda"
-              className="text-white bg-emerald-600 hover:bg-emerald-700 text-sm font-semibold px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+              style={POPPINS}
+              className="text-[#042016] bg-gradient-to-br from-[#4D8F6B] to-[#2e6b4f] text-sm font-semibold px-4 py-2 rounded-lg shadow-[0_0_16px_rgba(77,143,107,0.32)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
             >
               📅 Agendar Cita
             </Link>
@@ -122,7 +133,8 @@ export default function Header() {
             {/* Botón Donar — siempre visible */}
             <button
               onClick={() => setDonateOpen(true)}
-              className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+              style={POPPINS}
+              className="text-[#06283D] bg-gradient-to-br from-[#e0b73e] to-[#c99a3a] text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg shadow-[0_0_16px_rgba(201,154,58,0.35)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
             >
               💛 <span className="hidden sm:inline">Donar</span>
             </button>
@@ -134,13 +146,14 @@ export default function Header() {
               <>
                 <Link
                   href="/sign-in"
-                  className="hidden sm:inline-flex text-sm font-medium text-emerald-700 hover:text-emerald-900 border-2 border-emerald-600 hover:border-emerald-800 px-3 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+                  className="hidden sm:inline-flex text-sm font-medium text-[#EEF6FB] border border-[#0089fe]/55 hover:bg-[#0089fe]/12 px-3 py-2 rounded-lg transition-all duration-200 active:scale-95"
                 >
                   Acceso Gratuito
                 </Link>
                 <Link
                   href="/pago"
-                  className="text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+                  style={POPPINS}
+                  className="text-sm font-semibold text-[#042016] bg-gradient-to-br from-[#4D8F6B] to-[#2e6b4f] px-3 py-2 rounded-lg shadow-[0_0_16px_rgba(77,143,107,0.3)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
                 >
                   Premium ★
                 </Link>
@@ -149,7 +162,7 @@ export default function Header() {
 
             {/* Toggle menú móvil */}
             <button
-              className="md:hidden text-gray-600 hover:text-gray-900 p-1"
+              className="md:hidden text-[#9FC0D6] hover:text-[#EEF6FB] p-1"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menú"
             >
@@ -176,16 +189,16 @@ export default function Header() {
 
         {/* Menú móvil desplegable */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-gray-200 bg-white px-4 py-3 space-y-1">
+          <div className="md:hidden border-t border-[#0089fe]/20 bg-[#041d2c] px-4 py-3 space-y-1">
             <Link
               href="/"
               onClick={() => setMobileOpen(false)}
-              className="block text-gray-700 hover:text-emerald-700 py-2 text-sm font-medium"
+              className="block text-[#9FC0D6] hover:text-[#EEF6FB] py-2 text-sm font-medium"
             >
               Inicio
             </Link>
             <div className="py-2">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">
+              <p className="text-xs font-semibold text-[#9FC0D6]/60 uppercase tracking-wide mb-1">
                 Proyectos
               </p>
               {proyectos.map((p) => (
@@ -193,7 +206,7 @@ export default function Header() {
                   key={p.nombre}
                   href={p.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block text-gray-700 hover:text-emerald-700 pl-3 py-1.5 text-sm"
+                  className="block text-[#9FC0D6] hover:text-[#EEF6FB] pl-3 py-1.5 text-sm"
                 >
                   {p.nombre}
                 </Link>
@@ -202,21 +215,21 @@ export default function Header() {
             <Link
               href="/#quienes-somos"
               onClick={() => setMobileOpen(false)}
-              className="block text-gray-700 hover:text-emerald-700 py-2 text-sm font-medium"
+              className="block text-[#9FC0D6] hover:text-[#EEF6FB] py-2 text-sm font-medium"
             >
               Quiénes Somos
             </Link>
             <Link
               href="/contacto"
               onClick={() => setMobileOpen(false)}
-              className="block text-gray-700 hover:text-emerald-700 py-2 text-sm font-medium"
+              className="block text-[#9FC0D6] hover:text-[#EEF6FB] py-2 text-sm font-medium"
             >
               Contacto
             </Link>
             <Link
               href="/agenda"
               onClick={() => setMobileOpen(false)}
-              className="block text-emerald-700 hover:text-emerald-900 py-2 text-sm font-semibold"
+              className="block text-[#e0b73e] hover:text-[#EEF6FB] py-2 text-sm font-semibold"
             >
               📅 Agendar Cita
             </Link>
@@ -225,14 +238,14 @@ export default function Header() {
                 <Link
                   href="/sign-in"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center text-sm font-medium text-emerald-700 border border-emerald-600 px-3 py-2 rounded-lg"
+                  className="flex-1 text-center text-sm font-medium text-[#EEF6FB] border border-[#0089fe]/55 px-3 py-2 rounded-lg"
                 >
                   Acceso Gratuito
                 </Link>
                 <Link
                   href="/pago"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center text-sm font-semibold bg-emerald-600 text-white px-3 py-2 rounded-lg"
+                  className="flex-1 text-center text-sm font-semibold text-[#042016] bg-gradient-to-br from-[#4D8F6B] to-[#2e6b4f] px-3 py-2 rounded-lg"
                 >
                   Premium ★
                 </Link>
