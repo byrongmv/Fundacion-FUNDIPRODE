@@ -682,7 +682,7 @@ function renderNivel(i){
   const tot = totalJuegos(nv), hec = hechosNivel(nv), pct = Math.round(100*hec/tot);
   app.innerHTML = `
   <header class="barra">
-    <button class="btn-atras" onclick="renderInicio()">&#8592; Inicio</button>
+    <button class="btn-atras" onclick="window.top.location.href='/proyectos/derechos-en-linea'">&#8592; Inicio</button>
     <span class="marca">FUNDIPRODE · <span>Derechos en Línea</span></span>
   </header>
   <section class="cab-nivel" style="--acento:${nv.color}">
@@ -692,7 +692,7 @@ function renderNivel(i){
     <div class="prog" style="margin-top:14px;max-width:420px"><span class="pista-prog"><i style="width:${pct}%;background:${nv.color}"></i></span><span style="font-size:14px;color:var(--tinta-suave)">${hec}/${tot} juegos</span></div>
   </section>
   <div class="lista-mec">${mecs}</div>
-  ${hec>=tot?`<div class="final">${balanzaSVG("eq",110)}<h2>Nivel completado</h2><p>Equilibraste la balanza en los ${tot} juegos. En la versión MOOC, aquí se emite tu certificado y se registra tu participación para el reporte de impacto de FUNDIPRODE.</p><button class="btn-primario btn-oro" onclick="renderInicio()">Elegir otro nivel</button></div>`:""}`;
+  ${hec>=tot?`<div class="final">${balanzaSVG("eq",110)}<h2>Nivel completado</h2><p>Equilibraste la balanza en los ${tot} juegos. En la versión MOOC, aquí se emite tu certificado y se registra tu participación para el reporte de impacto de FUNDIPRODE.</p><button class="btn-primario btn-oro" onclick="window.top.location.href='/proyectos/derechos-en-linea'">Elegir otro nivel</button></div>`:""}`;
   irArriba();
 }
 

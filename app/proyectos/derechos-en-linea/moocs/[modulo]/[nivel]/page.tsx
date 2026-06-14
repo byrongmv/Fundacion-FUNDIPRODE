@@ -82,7 +82,7 @@ export default function ModuloViewer({
       <div className="fixed inset-0 z-50 bg-[#06283D] flex flex-col items-center justify-center gap-4 px-4">
         <p className="text-[#9FC0D6]">Módulo o nivel no encontrado.</p>
         <Link
-          href="/proyectos/derechos-en-linea/moocs"
+          href="/proyectos/derechos-en-linea"
           className="text-[#0089FE] hover:underline text-sm"
         >
           ← Volver a los módulos
@@ -101,7 +101,7 @@ export default function ModuloViewer({
       {/* ── Header mínimo (tech/HUD) ── */}
       <header className="flex items-center gap-3 px-4 h-12 bg-[#041d2c] text-[#EEF6FB] border-b border-[#0089FE]/30 flex-shrink-0">
         <Link
-          href="/proyectos/derechos-en-linea/moocs"
+          href="/proyectos/derechos-en-linea"
           className="flex items-center gap-1 text-[#0089FE] hover:text-white text-sm font-medium transition-colors flex-shrink-0"
         >
           <svg
@@ -159,7 +159,7 @@ export default function ModuloViewer({
                 Ver planes Premium →
               </Link>
               <Link
-                href="/proyectos/derechos-en-linea/moocs"
+                href="/proyectos/derechos-en-linea"
                 className="text-[#9FC0D6] hover:text-white text-sm transition-colors"
               >
                 ← Volver a los módulos

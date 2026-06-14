@@ -690,7 +690,7 @@ function renderNivel(i){
   const tot = totalJuegos(nv), hec = hechosNivel(nv), pct = Math.round(100*hec/tot);
   app.innerHTML = `
   <header class="barra">
-    <button class="btn-atras" onclick="renderInicio()">&#8592; Inicio</button>
+    <button class="btn-atras" onclick="window.top.location.href='/proyectos/derechos-en-linea'">&#8592; Inicio</button>
     <span class="marca">FUNDIPRODE · <span>Derechos en Línea</span></span>
   </header>
   <section class="cab-nivel" style="--acento:${nv.color}">
@@ -701,7 +701,7 @@ function renderNivel(i){
   </section>
   <img src="${NIVELES_IMG[i]}" alt="Imagen Nivel ${nv.id}" class="portada-img" style="margin-bottom:20px;">
   <div class="lista-mec">${mecs}</div>
-  ${hec>=tot?`<div class="final">${balanzaSVG("eq",110)}<h2>Nivel completado</h2><p>Equilibraste la balanza en los ${tot} juegos. En la versión MOOC, aquí se emite tu certificado y se registra tu participación para el reporte de impacto de FUNDIPRODE.</p><button class="btn-primario btn-oro" onclick="renderInicio()">Elegir otro nivel</button></div>`:""}`;
+  ${hec>=tot?`<div class="final">${balanzaSVG("eq",110)}<h2>Nivel completado</h2><p>Equilibraste la balanza en los ${tot} juegos. En la versión MOOC, aquí se emite tu certificado y se registra tu participación para el reporte de impacto de FUNDIPRODE.</p><button class="btn-primario btn-oro" onclick="window.top.location.href='/proyectos/derechos-en-linea'">Elegir otro nivel</button></div>`:""}`;
   irArriba();
 }
 
@@ -825,7 +825,7 @@ function responderFrase(i,mi,ji,zona){
 /* ===== Arranque ===== */
 (async function(){
   await cargarProgreso();
-  renderInicio();
+  window.top.location.href='/proyectos/derechos-en-linea';
 })();
 </script>
 </body>
