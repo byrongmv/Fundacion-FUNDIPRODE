@@ -1,0 +1,30 @@
+{
+  "citas": [
+    {
+      "id": "cita_1781271031373_pqcqn",
+      "proyecto": "consulta-general",
+      "proyectoNombre": "Consulta General FUNDIPRODE",
+      "fecha": "2026-06-13",
+      "hora": "10:45",
+      "nombre": "Byron Molina",
+      "correo": "byrongmv@gmail.com",
+      "whatsapp": "0984998430",
+      "motivo": "prueba",
+      "estado": "confirmada",
+      "creadaEn": "2026-06-12T13:30:31.374Z"
+    },
+    {
+      "id": "cita_1781279317989_0xapd",
+      "proyecto": "consulta-general",
+      "proyectoNombre": "Consulta General FUNDIPRODE",
+      "fecha": "2026-06-13",
+      "hora": "10:00",
+      "nombre": "Byron Molina",
+      "correo": "byrongmv@gmail.com",
+      "whatsapp": "0984244755",
+      "motivo": "de todo",
+      "estado": "confirmada",
+      "creadaEn": "2026-06-12T15:48:37.989Z"
+    }
+  ]
+}

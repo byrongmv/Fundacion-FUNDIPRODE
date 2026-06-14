@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1C2237">
+<title>Derechos de Niñas, Niños y Adolescentes · Themis, Thot y Pax — FUNDIPRODE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#20243A; --tinta-suave:#4A4F68; --papel:#FBFAF6; --carta:#FFFFFF;
+  --oro:#C9A227; --oro-claro:#F4E9C8; --oro-oscuro:#8A6E14;
+  --linea:#E7E3D8; --ok:#1E7F4F; --ok-bg:#E8F5EE; --alerta:#B23A2F; --alerta-bg:#FBEDEB;
+  --n1:#2A9D8F; --n2:#7B5CC6; --n3:#C2703D; --n4:#34577C;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  --radio:14px; --sombra:0 1px 2px rgba(32,36,58,.06),0 6px 18px rgba(32,36,58,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important}}
+body{font-family:var(--f-body);background:var(--papel);color:var(--tinta);line-height:1.6;font-size:17px;
+  background-image:radial-gradient(rgba(201,162,39,.07) 1px,transparent 1.5px);background-size:26px 26px;}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px;border-radius:6px}
+.envoltura{max-width:740px;margin:0 auto;padding:0 18px 64px}
+.barra{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--linea);margin-bottom:22px}
+.barra .marca{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.4px}
+.barra .marca span{color:var(--oro-oscuro)}
+.btn-atras{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--tinta-suave);padding:6px 10px;border-radius:8px}
+.btn-atras:hover{background:rgba(32,36,58,.06)}
+.heroe{padding:26px 0 8px;text-align:left}
+.heroe .lema{font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--oro-oscuro);margin-bottom:10px}
+.heroe h1{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,6vw,44px);line-height:1.08;letter-spacing:-.5px;margin-bottom:12px}
+.heroe p.baja{color:var(--tinta-suave);max-width:56ch;margin-bottom:6px}
+.balanza-hero{margin:18px 0 6px}
+.tarjetas-nivel{display:grid;gap:14px;margin-top:26px}
+.t-nivel{display:block;width:100%;text-align:left;background:var(--carta);border:1px solid var(--linea);border-left:6px solid var(--acento,var(--oro));border-radius:var(--radio);padding:18px 18px 16px;box-shadow:var(--sombra);transition:transform .15s ease,box-shadow .15s ease}
+.t-nivel:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(32,36,58,.08),0 12px 28px rgba(32,36,58,.10)}
+.t-nivel .eti{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--acento);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.t-nivel h2{font-family:var(--f-display);font-weight:700;font-size:21px;line-height:1.2;margin-bottom:4px}
+.t-nivel .tema{color:var(--tinta-suave);font-size:15px;margin-bottom:10px}
+.t-nivel .prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tinta-suave)}
+.pista-prog{flex:1;height:8px;background:var(--linea);border-radius:99px;overflow:hidden}
+.pista-prog i{display:block;height:100%;background:var(--acento,var(--oro));border-radius:99px;width:0;transition:width .4s ease}
+.nota-pie{margin-top:34px;font-size:13.5px;color:var(--tinta-suave);border-top:1px solid var(--linea);padding-top:16px}
+details.guia{background:var(--oro-claro);border:1px solid #E3D193;border-radius:var(--radio);padding:14px 16px;margin-top:22px}
+details.guia summary{font-weight:700;cursor:pointer;font-family:var(--f-display)}
+details.guia p{font-size:15px;margin-top:10px}
+.cab-nivel{margin-bottom:6px}
+.cab-nivel .eti{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--acento);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.cab-nivel h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,5vw,36px);line-height:1.1;margin-bottom:8px}
+.cab-nivel .tema{color:var(--tinta-suave);max-width:60ch}
+.lista-mec{display:grid;gap:14px;margin-top:24px}
+.t-mec{background:var(--carta);border:1px solid var(--linea);border-radius:var(--radio);padding:16px;box-shadow:var(--sombra)}
+.t-mec .fila{display:flex;align-items:flex-start;gap:14px}
+.insig{flex:0 0 auto;width:42px;height:42px;border-radius:12px;background:var(--acento);color:#fff;font-family:var(--f-display);font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+.t-mec h3{font-family:var(--f-display);font-weight:700;font-size:18px;line-height:1.25}
+.t-mec .sub{font-size:14px;color:var(--tinta-suave);margin-top:2px}
+.juegos-mini{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip-juego{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--linea);background:var(--papel);border-radius:999px;padding:7px 13px;font-size:14.5px;font-weight:700;color:var(--tinta)}
+.chip-juego:hover{border-color:var(--acento);background:#fff}
+.chip-juego .punto{width:9px;height:9px;border-radius:99px;background:var(--linea);flex:0 0 auto}
+.chip-juego.hecho .punto{background:var(--ok)}
+.chip-juego.hecho{border-color:#BFE3CF;background:var(--ok-bg)}
+.marco-juego{background:var(--carta);border:1px solid var(--linea);border-radius:18px;box-shadow:var(--sombra);padding:22px;margin-top:6px}
+.meta-juego{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.meta-juego .mig{font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--acento)}
+.puntos{display:flex;gap:6px}
+.puntos b{width:10px;height:10px;border-radius:99px;background:var(--linea);transition:background .3s}
+.puntos b.act{background:var(--acento)}.puntos b.ok{background:var(--ok)}
+.marco-juego h2{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.5vw,30px);line-height:1.12;margin-bottom:6px}
+.objetivo{font-size:14.5px;color:var(--tinta-suave);margin-bottom:16px;padding-left:12px;border-left:3px solid var(--oro)}
+.historia{font-size:17.5px;margin-bottom:8px}
+.historia b{font-weight:700}
+.frase-grande{font-family:var(--f-display);font-weight:700;font-size:clamp(19px,4vw,24px);line-height:1.35;background:var(--papel);border:1px dashed var(--linea);border-radius:var(--radio);padding:18px;margin:6px 0 8px}
+.acciones{display:grid;gap:12px;margin-top:18px}
+@media(min-width:560px){.acciones.dos{grid-template-columns:1fr 1fr}}
+.opcion{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--papel);border:2px solid var(--linea);border-radius:var(--radio);padding:14px 16px;font-size:16.5px;line-height:1.45;transition:border-color .15s,background .15s,transform .1s}
+.opcion:hover{border-color:var(--acento);background:#fff}
+.opcion .letra{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--tinta);color:#fff;font-family:var(--f-display);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.opcion.correcta{border-color:var(--ok);background:var(--ok-bg)}
+.opcion.correcta .letra{background:var(--ok)}
+.opcion.errada{border-color:var(--alerta);background:var(--alerta-bg)}
+.opcion.errada .letra{background:var(--alerta)}
+.opcion:disabled{cursor:default;opacity:.92}
+.opcion.tiembla{animation:tiembla .35s ease}
+@keyframes tiembla{20%{transform:translateX(-5px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.zona{justify-content:center;text-align:center;font-family:var(--f-display);font-weight:700;font-size:18px;padding:18px}
+.zona.segura{border-color:#BFE3CF}.zona.peligro{border-color:#F0CBC6}
+.btn-primario{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--tinta);color:#fff;font-weight:700;font-size:16.5px;border-radius:12px;padding:13px 22px;transition:transform .12s,box-shadow .12s}
+.btn-primario:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(32,36,58,.25)}
+.btn-oro{background:var(--oro-oscuro)}
+.retro{border-radius:var(--radio);padding:16px 18px;margin-top:18px;border:1.5px solid}
+.retro.bien{background:var(--ok-bg);border-color:#BFE3CF}
+.retro.casi{background:var(--oro-claro);border-color:#E3D193}
+.retro.mal{background:var(--alerta-bg);border-color:#F0CBC6}
+.retro .titulo-retro{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:18px;margin-bottom:6px}
+.retro p{font-size:15.5px}
+.respuesta-acertijo{font-family:var(--f-display);font-weight:800;font-size:21px;margin:4px 0 2px}
+.bloque-fund{margin-top:14px;background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:14px 16px}
+.bloque-fund .titf{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.8px;text-transform:uppercase;color:var(--oro-oscuro);margin-bottom:6px}
+.bloque-fund p{font-size:15px;color:var(--tinta)}
+details.brujula{margin-top:14px;border:1px solid var(--linea);border-radius:var(--radio);background:var(--papel)}
+details.brujula summary{padding:12px 16px;font-weight:700;font-size:14.5px;color:var(--tinta-suave);cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+details.brujula summary::-webkit-details-marker{display:none}
+details.brujula[open] summary{border-bottom:1px solid var(--linea)}
+details.brujula .cuerpo{padding:12px 16px;font-size:15px}
+.debrief{margin-top:16px}
+.debrief h4{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.6px;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:8px}
+.debrief ol{padding-left:22px;display:grid;gap:6px;font-size:16px}
+.pie-juego{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.final{ text-align:center;padding:34px 18px}
+.final h2{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,5vw,32px);margin:14px 0 8px}
+.final p{color:var(--tinta-suave);max-width:48ch;margin:0 auto 18px}
+.sello{display:inline-block;background:var(--oro-claro);border:1px solid #E3D193;color:var(--oro-oscuro);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px;margin-bottom:6px}
+.balanza{display:inline-block}
+.balanza .brazo{transform-origin:60px 22px;transition:transform .6s cubic-bezier(.34,1.4,.5,1)}
+.balanza.eq .brazo{transform:rotate(0deg)}
+.balanza.izq .brazo{transform:rotate(-9deg)}
+.balanza.der .brazo{transform:rotate(9deg)}
+.visualmente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="envoltura" id="app" role="main"></div>
+<script>
+"use strict";
+function balanzaSVG(estado,tam){
+  tam=tam||120;
+  return '<span class="balanza '+(estado||'eq')+'" aria-hidden="true"><svg width="'+tam+'" height="'+Math.round(tam*0.75)+'" viewBox="0 0 120 90" fill="none">'
+  +'<rect x="57" y="22" width="6" height="50" rx="3" fill="#20243A"/>'
+  +'<rect x="38" y="72" width="44" height="7" rx="3.5" fill="#20243A"/>'
+  +'<g class="brazo">'
+  +'<rect x="14" y="19" width="92" height="6" rx="3" fill="#C9A227"/>'
+  +'<line x1="22" y1="25" x2="14" y2="44" stroke="#C9A227" stroke-width="2.5"/>'
+  +'<line x1="22" y1="25" x2="30" y2="44" stroke="#C9A227" stroke-width="2.5"/>'
+  +'<path d="M10 44 H34 A12 12 0 0 1 10 44 Z" fill="#E0B73E"/>'
+  +'<line x1="98" y1="25" x2="90" y2="44" stroke="#C9A227" stroke-width="2.5"/>'
+  +'<line x1="98" y1="25" x2="106" y2="44" stroke="#C9A227" stroke-width="2.5"/>'
+  +'<path d="M86 44 H110 A12 12 0 0 1 86 44 Z" fill="#E0B73E"/>'
+  +'</g>'
+  +'<circle cx="60" cy="22" r="5.5" fill="#8A6E14"/>'
+  +'</svg></span>';
+}
+const NIVELES=[
+{
+id:1, color:"var(--n1)", nombre:"Niñas y niños", edad:"6 a 11 años",
+tema:"Los Poderes Mágicos de la Niñez",
+enfoque:"Sembrar valores concretos (identidad, familia, igualdad, protección, juego) mediante historias y emociones. A esta edad se enseñan valores, no leyes.",
+brujulaOculta:true, reintento:true,
+zonas:{ok:"Verdadero", mal:"Falso"},
+mecanicas:[
+{letra:"A", tipo:"cuento", nombre:"Cuentos interactivos", lema:"“Elige tu aventura”", juegos:[
+{n:1, t:"El Misterio del Pergamino sin Nombre", obj:"Comprender que todo niño tiene derecho a saber quién es.",
+historia:`<b>Themis</b> (la niña valiente) y <b>Thot</b> (el niño estratega) encuentran a un pequeño en el bosque que no recuerda su nombre. <b>Pax</b>, el ave mágica, aterriza con su balanza y dice: "¡Sin un nombre, su magia está oculta!". <b>Themis</b> pregunta al grupo:`,
+ops:[`¿Le inventamos un apodo gracioso?`,`¿Lo llevamos al Gran Registro Mágico para que reciba su nombre real y su estrella de nacionalidad?`], correcta:1,
+bruj:`Derecho a la identidad, nombre y nacionalidad desde el nacimiento (CNA Art. 33, CRC Art. 7).`,
+debrief:[`¿Cómo te sentirías si nadie supiera tu nombre real?`,`¿Por qué es importante tener un documento que diga quiénes somos y de dónde venimos?`]},
+{n:2, t:"La Puerta del Saber Mágico", obj:"Reconocer que aprender es un derecho gratuito.",
+historia:`<b>Thot</b> descubre una gran puerta brillante que lleva a la Biblioteca de los Mundos, pero un gnomo gruñón dice que solo entran quienes paguen con oro. <b>Pax</b> exclama: "¡La magia de aprender no se compra!". <b>Thot</b> elige:`,
+ops:[`Rendirse y regresar sin aprender.`,`Usar el conjuro de la "Educación Gratuita" para abrir las puertas a todos los niños del pueblo.`], correcta:1,
+bruj:`Educación pública, gratuita y obligatoria (Constitución Art. 26 y 28, CNA Art. 37, CRC Art. 28).`,
+debrief:[`¿Qué pasaría con tus poderes si nunca pudieras ir a la escuela?`,`¿Por qué el aprendizaje debe ser gratis para todos los niños?`]},
+{n:3, t:"El Escudo Sanador de Pax", obj:"Entender que todos merecen cuidados médicos.",
+historia:`<b>Themis</b> se lastima la pierna saltando un río de lava imaginario. En el hospital del bosque, el guardián dice que no hay pociones para ella. <b>Pax</b> ilumina la balanza: "¡Las pociones de salud son un derecho, no un premio!". <b>Themis</b> pregunta:`,
+ops:[`¿Me quedo con dolor esperando que pase?`,`¿Exigimos al hospital que cure a los niños primero, porque es su deber?`], correcta:1,
+bruj:`Derecho a la salud y atención médica gratuita (Constitución Art. 32, CNA Art. 27, CRC Art. 24).`,
+debrief:[`¿De quién es la responsabilidad de cuidarnos cuando estamos enfermos?`,`¿Por qué los hospitales deben atender a los niños sin importar nada más?`]},
+{n:4, t:"El Bosque de los Abrazos Seguros", obj:"Identificar el derecho a un cuerpo protegido y a pedir ayuda.",
+historia:`Una sombra oscura intenta asustar a los niños obligándolos a guardar "secretos que hacen doler la panza". <b>Pax</b> aletea fuerte: "¡Su cuerpo es un templo brillante, nadie puede apagar su luz!". <b>Themis</b> y <b>Thot</b> consultan:`,
+ops:[`¿Guardamos el secreto por miedo?`,`¿Usamos la voz de trueno para contarle a un adulto de confianza y activar el campo de fuerza?`], correcta:1,
+bruj:`Derecho a la integridad personal y protección contra el abuso (Constitución Art. 46, CNA Art. 50, CRC Art. 19).`,
+debrief:[`¿Qué debemos hacer si alguien nos pide guardar un secreto que nos hace sentir incómodos?`,`¿Quiénes son tus "adultos de confianza" a los que puedes pedir ayuda?`]},
+{n:5, t:"El Reloj del Tiempo Libre", obj:"Valorar el descanso y el juego como necesidades.",
+historia:`En la Aldea del Deber, un robot obliga a los niños a estudiar sin parar y van perdiendo su color. <b>Pax</b> canta: "¡Sin risas ni descanso, la magia se agota!". <b>Thot</b> ofrece:`,
+ops:[`Hacer caso al robot y ser grises para siempre.`,`Romper el reloj del trabajo infinito y activar el "Tiempo Libre".`], correcta:1,
+bruj:`Derecho a la recreación, el descanso y el juego (CNA Art. 48, CRC Art. 31).`,
+debrief:[`¿Por qué el cerebro y el cuerpo necesitan jugar todos los días?`,`¿Qué pasa con nuestra energía si solo hacemos deberes y nunca descansamos?`]}
+]},
+{letra:"B", tipo:"acertijo", nombre:"Acertijos", lema:"“La Caza de las Plumas Doradas”", juegos:[
+{n:6, t:"El Enigma de las Herramientas Pesadas", obj:"Descubrir que la niñez prohíbe cargar responsabilidades de adultos.",
+historia:`<b>Pax</b> escondió una pluma dorada. El acertijo: "Themis y Thot tienen 10 años. Un mercader les ofrece monedas por cargar rocas todo el día en lugar de ir al colegio. ¿Usan la 'fuerza de trabajo' o la 'fuerza de aprendizaje'?" Para ganar la pluma deben adivinar a qué edad se permite empezar a trabajar de verdad.`,
+resp:`15 años. Antes de eso, solo estudiar y jugar.`,
+bruj:`Edad mínima de 15 años y protección contra la explotación laboral (CNA Art. 81 y 82, Convenio OIT C138).`,
+debrief:[`¿Por qué el trabajo pesado le roba la magia a un niño?`,`¿Qué cosas sí podemos hacer en casa para ayudar sin que sea un trabajo prohibido?`]},
+{n:7, t:"El Nido del Ave Pax", obj:"Reconocer el derecho a una familia.",
+historia:`El acertijo aparece en un árbol vacío: "Thot extraña su manada. Pax dice que todo polluelo necesita un nido con calor, comida y palabras dulces. Si un niño pierde su nido por una tormenta, ¿debe quedarse solo para siempre, o la bandada debe buscarle un nuevo nido lleno de amor?"`,
+resp:`La bandada le busca un nuevo nido.`,
+bruj:`Derecho a vivir en familia; si no es posible, a otra familia o cuidado del Estado (CNA Art. 22, CRC Art. 9 y 20).`,
+debrief:[`¿Qué hace que una casa se sienta como una verdadera familia?`,`Si un niño no puede vivir con sus padres, ¿quién debe protegerlo?`]},
+{n:8, t:"Los Colores del Arcoíris Mágico", obj:"Aprender que todos valen igual (no discriminación).",
+historia:`<b>Themis</b> encuentra niños de distintos reinos: unos hablan otro idioma, otros usan sillas de ruedas, otros tienen pieles de colores. El guardián del puente solo deja pasar a quienes se parecen a él. <b>Pax</b> exige equilibrar: "¿Qué es más poderoso, un arcoíris de un solo color o uno que abraza todos los colores?"`,
+resp:`El arcoíris de todos los colores.`,
+bruj:`Igualdad y no discriminación (Constitución Art. 11.2, CNA Art. 6, CRC Art. 2).`,
+debrief:[`¿Alguna vez te dejaron fuera de un juego por ser diferente? ¿Cómo se sintió?`,`¿Cómo hacemos que todos los niños del salón sientan que sus colores son bienvenidos?`]},
+{n:9, t:"La Balanza de las Decisiones", obj:"Entender que los adultos deben decidir pensando en los niños.",
+historia:`El Alcalde quiere destruir el único parque para hacer un estacionamiento. <b>Themis</b> y <b>Thot</b> protestan. <b>Pax</b> trae su balanza: "Cuando los adultos deciden, ¿deben pensar primero en el oro de sus carretas o en la sonrisa de los niños?"`,
+resp:`En los niños (interés superior del niño).`,
+bruj:`Interés superior del niño (Constitución Art. 44, CNA Art. 11, CRC Art. 3).`,
+debrief:[`Si fueras alcalde por un día, ¿qué decisión tomarías pensando primero en los niños?`,`¿Crees que los adultos siempre recuerdan esta regla? ¿Cómo se las recordamos?`]},
+{n:10, t:"Las Alas Extraordinarias", obj:"Comprender los apoyos para niños con discapacidad.",
+historia:`Un niño tiene alas que funcionan distinto y necesita una rampa de viento para volar con la bandada. Algunos dicen que es muy costoso. <b>Thot</b> resuelve: "Un ave no deja a otra atrás. Si alguien necesita apoyo para usar sus poderes, ¿es un favor o es una obligación darle todo lo necesario para brillar igual?"`,
+resp:`Es una obligación, no un favor.`,
+bruj:`Derechos de niños con discapacidad e inclusión (Constitución Art. 47 y 48, CNA Art. 55, CRC Art. 23).`,
+debrief:[`¿Qué "ayudas mágicas" tenemos en nuestra escuela para quienes lo necesitan?`,`¿Cómo ayudamos a un amigo que necesita alas diferentes para jugar?`]}
+]},
+{letra:"C", tipo:"rol", nombre:"Casos de juego de roles", lema:"“El Consejo / Comité”", juegos:[
+{n:11, t:"El Micrófono de Cristal", obj:"Practicar el derecho a expresarse y ser escuchados.",
+historia:`En el Consejo del Bosque, los adultos deciden los juegos de la fiesta sin dejar hablar a los pequeños. El participante asume el rol de Embajador de <b>Pax</b> y debe convencer al Consejo de que su voz vale oro. ¿Qué hace el Embajador?`,
+ops:[`Quedarse callado porque los adultos ya decidieron.`,`Tomar el Micrófono de Cristal y dar su opinión con respeto al Consejo.`], correcta:1, derivada:"ambas",
+bruj:`Derecho a ser escuchado y a opinar según su edad y madurez (CNA Art. 60, CRC Art. 12).`,
+debrief:[`¿Qué se siente cuando quieres opinar y los adultos no te escuchan?`,`¿Cómo usamos respetuosamente nuestro Micrófono de Cristal en casa o la escuela?`]},
+{n:12, t:"El Escudo de la Paz", obj:"Comprender que los niños nunca participan en conflictos armados.",
+historia:`Dos reinos pelean por un río mágico. Un comandante de armadura oscura dice a <b>Thot</b>: "Eres listo, únete a mi ejército". <b>Pax</b> brilla sobre el escudo. ¿Qué responden Thot y <b>Themis</b>?`,
+ops:[`Unirse al ejército del comandante.`,`Explicar que los niños tienen un campo de fuerza que prohíbe que participen en peleas de adultos.`], correcta:1, derivada:"ambas",
+bruj:`Prohibición de reclutar o usar a menores de 18 años en conflictos armados (COIP Art. 127, Protocolo Facultativo CRC sobre conflictos armados).`,
+debrief:[`¿Por qué los niños nunca deben estar en guerras?`,`Si los adultos pelean, ¿cuál es el lugar seguro para los niños?`]},
+{n:13, t:"Los Rescatistas de Estrellas", obj:"Defender frente a las peores formas de trabajo infantil.",
+historia:`Unos villanos engañan a niños para venderlos polvo mágico de noche en lugares peligrosos. <b>Themis</b> y <b>Thot</b> arman el "Comité Rescatista" para encontrar las estrellas perdidas (los niños). ¿Qué decide el Comité?`,
+ops:[`Dejar que los niños sigan vendiendo de noche "porque ganan monedas".`,`Rescatarlos: ningún niño trabaja de noche en lugares peligrosos; eso apaga su magia.`], correcta:1, derivada:"ambas",
+bruj:`Protección contra la explotación y las peores formas de trabajo infantil (COIP Art. 105, Convenio OIT C182, CRC Art. 32).`,
+debrief:[`¿Qué peligros corre un niño que trabaja en la calle o de noche en vez de descansar?`,`¿Por qué es deber de todos rescatar a estos niños si los vemos?`]},
+{n:14, t:"El Cofre de los Secretos", obj:"Defender el derecho a la privacidad e intimidad.",
+historia:`<b>Themis</b> tiene un diario de sus sueños. El inspector del pueblo quiere abrirlo frente a todos "por curiosidad". <b>Thot</b> lo detiene. Con la balanza de <b>Pax</b>, el participante decide si se abre o no el cofre. ¿Qué decide?`,
+ops:[`Abrir el diario frente a todos "por curiosidad".`,`Mantener el cofre cerrado: nadie cruza la intimidad sin permiso o sin un peligro real.`], correcta:1, derivada:"ambas",
+bruj:`Derecho a la intimidad y privacidad (Constitución Art. 66.20, CNA Art. 53, CRC Art. 16).`,
+debrief:[`¿Por qué merecemos un espacio o cosas que solo nosotros veamos?`,`¿En qué caso muy especial un adulto sí debería revisar nuestras cosas? (Si nuestra vida o salud corren peligro.)`]},
+{n:15, t:"El Banquete del Reino", obj:"Reconocer el derecho a un nivel de vida adecuado.",
+historia:`Las despensas de los niños están vacías mientras el rey guarda toda la comida. <b>Thot</b> es el abogado de los niños ante el Rey. ¿Qué argumento gana?`,
+ops:[`Aceptar que la comida es un regalo que el Rey da si quiere.`,`El "Banquete Mágico" (comida, techo, ropa) no es un regalo: es una obligación del reino.`], correcta:1, derivada:"ambas",
+bruj:`Derecho a un nivel de vida digno: alimentación, vivienda (CNA Art. 26, CRC Art. 27).`,
+debrief:[`¿Puede un niño aprender en la escuela si no tiene comida en su pancita?`,`¿De quién es la responsabilidad de garantizar la comida y la casa de los niños?`]}
+]},
+{letra:"D", tipo:"frase", nombre:"Frases de movimiento", lema:"“Verdadero o Falso”",
+zonas:{ok:"Verdadero (alas de Pax)", mal:"Falso (escudo de Themis)"},
+comoDigital:"Toca VERDADERO (alas de Pax) o FALSO (escudo de Themis); el sistema muestra la explicación del porqué.", juegos:[
+{n:16, t:"La Danza de las Mil Voces", frase:`Los niños que hablan un idioma antiguo o son de un pueblo indígena deben olvidar su cultura y vestirse como los demás para ir a la escuela.`, correcta:"mal", etiq:"FALSO",
+bruj:`Derecho a la identidad cultural y a no ser asimilado a la fuerza (Constitución Art. 21, CNA Art. 34, CRC Art. 30).`,
+debrief:[`¿Qué cosas lindas de la cultura de tu familia te gusta celebrar?`,`¿Por qué es genial que haya escuelas donde se enseñe en idiomas originarios?`]},
+{n:17, t:"El Vuelo Seguro de Pax", frase:`Nadie, ni un mago disfrazado con regalos, puede llevar a un niño a otra ciudad o país sin permiso de sus padres y del Gran Juez.`, correcta:"ok", etiq:"VERDADERO",
+bruj:`Protección contra traslado ilícito, trata y tráfico de niños (COIP Art. 91, CNA Art. 70, CRC Art. 11 y 35).`,
+debrief:[`¿Qué harías si un desconocido te invita a un "viaje divertido" sin avisar a tus papás?`,`¿Por qué hay leyes y policías en las fronteras para proteger a los niños?`]},
+{n:18, t:"La Red Mágica Protectora", frase:`Si un vecino ve que a un niño le violan sus derechos, no debe hacer nada porque no es de su familia.`, correcta:"mal", etiq:"FALSO",
+bruj:`Corresponsabilidad del Estado, la sociedad y la familia, y deber de denunciar (Constitución Art. 44, CNA Art. 8 y 17).`,
+debrief:[`Si ves que le hacen daño a otro niño, ¿qué es lo correcto?`,`¿Por qué la escuela, la familia y el gobierno son un solo equipo protector?`]},
+{n:19, t:"Los Primeros en el Bote Salvavidas", frase:`Si hay un terremoto o inundación, los rescatistas deben dar agua, medicinas y botes PRIMERO a los niños antes que a los adultos.`, correcta:"ok", etiq:"VERDADERO",
+bruj:`Atención prioritaria a NNA en emergencias y desastres (Constitución Art. 35 y 44, CNA Art. 12).`,
+debrief:[`¿Por qué los niños deben ser los primeros en ser rescatados?`,`¿Te da seguridad saber que las leyes obligan a protegerte primero?`]},
+{n:20, t:"Los Lentes de la Verdad", frase:`Los niños pueden ver cualquier video o internet a cualquier hora, aunque tenga violencia extrema o los haga sentir mal, porque todo lo de las pantallas es bueno.`, correcta:"mal", etiq:"FALSO",
+bruj:`Derecho a información adecuada y protección frente a contenidos nocivos, incluidos los digitales (CNA Art. 45 y 46, CRC Art. 17).`,
+debrief:[`¿Qué hacemos si vemos algo en internet que nos asusta o es violento?`,`¿Por qué se prohíbe pasar programas violentos en horarios donde los niños ven televisión?`]}
+]}
+]},
+{
+id:2, color:"var(--n2)", nombre:"Adolescentes", edad:"12 a 17 años",
+tema:"Derechos del Adolescente en su Mundo",
+enfoque:"Derechos del adolescente en contextos que le importan: primer empleo permitido, mundo digital, identidad, participación. Ya se puede nombrar el derecho.",
+brujulaOculta:true, reintento:true,
+zonas:{ok:"Verdadero", mal:"Falso"},
+mecanicas:[
+{letra:"A", tipo:"cuento", nombre:"Cuentos interactivos", lema:"“Elige tu aventura”", juegos:[
+{n:1, t:"El Contrato de la Tienda Gamer", obj:"Comprender los límites legales del primer empleo adolescente permitido.",
+historia:`<b>Themis</b> tiene 15 años y quiere trabajar en una tienda de tecnología para comprarse una consola. El dueño le exige 8 horas diarias. <b>Pax</b> aterriza: "¡Tu tiempo y tu mente tienen límites que nadie puede romper!". <b>Themis</b> decide:`,
+ops:[`Aceptar las 8 horas y faltar al colegio.`,`Exigir un turno máximo de 6 horas para seguir estudiando.`], correcta:1,
+bruj:`La jornada de un adolescente trabajador no excede 6 horas diarias y no puede limitar su educación; edad mínima 15 años (CNA Art. 82 y 84, Convenio OIT C138).`,
+debrief:[`¿Por qué la ley limita el tiempo que un adolescente puede trabajar?`,`¿Qué harías si en tu primer trabajo te piden faltar al colegio?`]},
+{n:2, t:"El Torneo de las Sombras", obj:"Identificar el ciberacoso y la protección de la imagen digital.",
+historia:`En un torneo de esports, un equipo rival crea un perfil falso con fotos editadas para burlarse de <b>Thot</b>. <b>Themis</b> quiere hackearlos para vengarse. <b>Pax</b> advierte: "¡Tu imagen digital es un tesoro, pero la venganza apaga tu propia luz!". <b>Thot</b> elige:`,
+ops:[`Responder con más insultos.`,`Denunciar el perfil a los moderadores y a las autoridades.`], correcta:1,
+bruj:`Derecho a la dignidad, honra e imagen, y protección contra el acoso escolar y ciberacoso (CNA Art. 50 y 52; protección de datos, Constitución Art. 66.19).`,
+debrief:[`¿Cómo nos afecta que alguien dañe nuestra imagen en internet?`,`¿Por qué responder con más violencia nunca equilibra la balanza?`]},
+{n:3, t:"El Avatar de mis Ancestros", obj:"Defender la identidad cultural en espacios físicos y digitales.",
+historia:`Un torneo colegial exige que <b>Themis</b> cambie el nombre indígena de su equipo y su ropa tradicional porque "no se ve moderno". <b>Pax</b> canta: "¡Tus raíces son tu verdadero poder!". <b>Themis</b> elige:`,
+ops:[`Cambiar su nombre para competir.`,`Exigir a los organizadores que respeten su cultura.`], correcta:1,
+bruj:`Derecho a conservar la identidad cultural y prohibición de discriminación en la educación (Constitución Art. 21, CNA Art. 34, CRC Art. 30).`,
+debrief:[`¿Han sentido que deben ocultar quiénes son para encajar en un grupo?`,`¿Cómo hacemos que internet y el colegio sean lugares donde todas las culturas brillen?`]},
+{n:4, t:"El Equipo sin Descanso", obj:"Valorar el equilibrio entre aficiones, descanso y salud.",
+historia:`<b>Thot</b> inscribe a su equipo en una liga de esports y les exige entrenar 14 horas al día. <b>Themis</b> está agotada. <b>Pax</b> deja caer su balanza con un ruido fuerte: "¡La mente necesita una pausa o la magia se quiebra!". <b>Thot</b> pregunta:`,
+ops:[`¿Seguimos hasta desmayarnos para ganar?`,`¿Armamos un horario con tiempo para dormir, estudiar y desconectarnos?`], correcta:1,
+bruj:`Derecho a la recreación, el descanso, el deporte y el tiempo libre (CNA Art. 48, CRC Art. 31).`,
+debrief:[`¿Qué le pasa al cuerpo y la mente sin tiempo libre ni descanso?`,`¿Por qué el descanso también es un derecho fundamental?`]},
+{n:5, t:"La Expulsión Injusta", obj:"Defender el derecho a la educación sin discriminación.",
+historia:`Una compañera de <b>Themis</b> queda embarazada. El director quiere expulsarla por ser "mal ejemplo". <b>Pax</b> ilumina la página correcta: "¡Aprender es un camino que no excluye a nadie!". <b>Themis</b> y <b>Thot</b> eligen:`,
+ops:[`Aceptar la expulsión.`,`Exigir que la compañera reciba apoyo psicológico y académico para terminar sus estudios.`], correcta:1,
+bruj:`Prohibición de negar matrícula o expulsar por embarazo o maternidad; derecho a apoyo y permanencia (LOEI; CNA Art. 37 y 38).`,
+debrief:[`¿Por qué quitarle la educación a una adolescente embarazada empeora su situación?`,`¿Cómo debería apoyarla el colegio?`]}
+]},
+{letra:"B", tipo:"acertijo", nombre:"Acertijos", lema:"“La Caza de las Plumas Doradas”", juegos:[
+{n:6, t:"El Código Tóxico", obj:"Reconocer la prohibición de trabajos peligrosos para adolescentes.",
+historia:`El acertijo: "Thot tiene 16 años. Una empresa le ofrece mucho oro por limpiar servidores tóxicos en una fábrica de químicos a medianoche. ¿Puede cambiar su salud por oro, o el escudo lo prohíbe?"`,
+resp:`El escudo lo prohíbe: es trabajo peligroso.`,
+bruj:`Prohibición de trabajo adolescente en actividades peligrosas, tóxicas o nocturnas (CNA Art. 87, COIP Art. 105 num. 3).`,
+debrief:[`¿Por qué hay trabajos que, aunque paguen bien, están prohibidos para menores de 18?`,`¿Qué riesgos correría Thot si acepta?`]},
+{n:7, t:"La Bóveda de los Secretos", obj:"Comprender la privacidad de las comunicaciones digitales.",
+historia:`El acertijo: "Themis tiene un chat privado. Un profesor, sin orden judicial, exige sus contraseñas para leer sus mensajes por curiosidad. ¿Debe entregar la llave de su bóveda?"`,
+resp:`No: tiene derecho a la privacidad.`,
+bruj:`Inviolabilidad de las comunicaciones y derecho a la intimidad (Constitución Art. 66.20 y 66.21, CNA Art. 53).`,
+debrief:[`¿En qué caso extremo un adulto sí debería revisar un teléfono? (Peligro de vida.)`,`¿Por qué importa tener un espacio privado que nadie invada?`]},
+{n:8, t:"El Cofre del Aprendiz", obj:"Exigir igualdad de derechos en el empleo adolescente.",
+historia:`El acertijo: "Themis y un adulto programan las mismas horas. El adulto recibe 100 monedas; Themis 50, solo por tener 16 años. ¿Qué falta para equilibrar la balanza?"`,
+resp:`Igual remuneración por igual trabajo.`,
+bruj:`El adolescente que trabaja goza de todos los derechos laborales, incluida igual remuneración (CNA Art. 84; Código del Trabajo).`,
+debrief:[`¿Es justo que paguen menos por el mismo esfuerzo que un adulto?`,`¿Qué responsabilidades tiene la empresa al contratar a un adolescente de 15 o más?`]},
+{n:9, t:"La Voz del Gremio", obj:"Conocer la libre asociación estudiantil.",
+historia:`El acertijo: "Thot quiere crear un club oficial de robótica. El rector dice que los jóvenes no pueden agruparse sin que un profesor sea el líder. ¿Quién tiene razón?"`,
+resp:`Thot: pueden asociarse libremente.`,
+bruj:`Derecho a la libre asociación con fines lícitos y a formar asociaciones estudiantiles (Constitución Art. 66.13, CNA Art. 65, CRC Art. 15).`,
+debrief:[`¿Qué clubes o grupos les gustaría formar?`,`¿Por qué importa que los jóvenes se organicen por sí mismos?`]},
+{n:10, t:"El Escudo contra la Tormenta", obj:"Identificar el deber de denunciar el acoso o la violencia.",
+historia:`El acertijo: "Themis ve que un grupo humilla a un compañero en un chat. Tiene miedo de hablar. ¿El silencio es un escudo, o alzar la voz es la verdadera armadura?"`,
+resp:`Alzar la voz / denunciar.`,
+bruj:`Deber de denunciar la violación de derechos y el acoso escolar ante la autoridad competente (CNA Art. 17 y 79).`,
+debrief:[`¿Por qué a veces cuesta denunciar cuando le hacen daño a otro?`,`¿A quiénes podemos acudir en el colegio ante un caso de acoso?`]}
+]},
+{letra:"C", tipo:"rol", nombre:"Casos de juego de roles", lema:"“El Consejo / Comité”", juegos:[
+{n:11, t:"El Tribunal del Servidor", obj:"Practicar el debido proceso y la defensa en el colegio.",
+historia:`El colegio acusa a <b>Thot</b> de hackear las notas y quiere castigarlo hoy mismo sin escucharlo. <b>Themis</b> es su abogada y elige los argumentos de la Defensa frente al Rectorado. ¿Qué decide el Tribunal?`,
+ops:[`Castigar a Thot hoy mismo, sin escucharlo.`,`Garantizar el debido proceso: nadie es culpable sin pruebas ni derecho a explicarse.`], correcta:1, derivada:"ambas",
+bruj:`Debido proceso, derecho a la defensa y presunción de inocencia (Constitución Art. 76, CNA Art. 65 y 255).`,
+debrief:[`¿Qué significa "presunción de inocencia" en el día a día de un colegio?`,`¿Cómo te sentirías si te castigaran sin dejarte hablar?`]},
+{n:12, t:"Los Arquitectos Digitales", obj:"Ejercer el derecho a opinar y ser consultados.",
+historia:`El Alcalde va a prohibir los torneos digitales y cerrar las canchas de skate sin preguntar a nadie. <b>Themis</b> y <b>Thot</b> forman el Comité Juvenil. ¿Qué hace el Comité?`,
+ops:[`Aceptar la prohibición sin decir nada.`,`Redactar argumentos y presentarlos al Alcalde: su voz debe pesar en lo que les afecta.`], correcta:1, derivada:"ambas",
+bruj:`Derecho a ser consultados y a que su opinión se tenga en cuenta según su madurez (CNA Art. 60, CRC Art. 12).`,
+debrief:[`¿En qué temas de su ciudad o colegio les gustaría que les pidan opinión?`,`¿Por qué los adultos suelen olvidar preguntar a los jóvenes?`]},
+{n:13, t:"El Contrato Invisible", obj:"Diferenciar el empleo formal permitido de la explotación.",
+historia:`<b>Themis</b> consigue trabajo arreglando computadoras. El jefe dice: "No necesitamos papeles, te pago en efectivo, confía en mí". <b>Themis</b> y <b>Thot</b> negocian con el jefe. ¿Qué exigen?`,
+ops:[`Trabajar "de palabra", sin papeles y en efectivo.`,`Exigir un contrato escrito y registrado para activar la protección legal.`], correcta:1, derivada:"ambas",
+bruj:`El contrato del adolescente se celebra por escrito y se registra; el beneficio del trabajo presume relación laboral (CNA Art. 84 y 94; Código del Trabajo).`,
+debrief:[`¿Qué peligros hay si trabajas solo con un "acuerdo de palabra"?`,`¿Para qué sirve un contrato de trabajo escrito?`]},
+{n:14, t:"El Escuadrón de la Verdad", obj:"Diferenciar la libertad de expresión del daño a la honra.",
+historia:`Un estudiante publica una mentira grave que arruina la reputación de un profesor. <b>Thot</b> y <b>Themis</b> son el consejo de mediación. <b>Pax</b> pone en la balanza la "libertad de decir" frente al "honor del otro". ¿Qué propone el consejo?`,
+ops:[`Defender que en internet se puede publicar cualquier cosa.`,`Proponer una solución reparadora: la libertad de expresión no permite destruir la honra del otro.`], correcta:1, derivada:"ambas",
+bruj:`La libertad de expresión tiene límites para proteger la honra y los derechos de otros (Constitución Art. 66.6 y 66.18).`,
+debrief:[`¿Dónde termina tu libertad de expresión y dónde empieza el derecho del otro?`,`¿Se puede decir todo en internet sin consecuencias? ¿Por qué no?`]},
+{n:15, t:"La Red de Apoyo", obj:"Empatizar y exigir la inclusión de estudiantes con discapacidad.",
+historia:`Un estudiante con discapacidad visual entra a clase de programación. El colegio dice que no tiene presupuesto para un lector de pantalla. <b>Thot</b> y <b>Themis</b> forman el Comité de Inclusión ante la junta. ¿Qué resuelve el Comité?`,
+ops:[`Aceptar el "no hay presupuesto" y dejarlo sin apoyos.`,`Convencer a la junta: los apoyos no son un regalo, son una obligación.`], correcta:1, derivada:"ambas",
+bruj:`Obligación de las instituciones educativas de incluir y adecuar apoyos para personas con discapacidad (Constitución Art. 47, LOEI; Ley Orgánica de Discapacidades).`,
+debrief:[`¿Qué adaptaciones faltan en su colegio para que sea 100% inclusivo?`,`¿Cómo apoyamos a un compañero con barreras de aprendizaje?`]}
+]},
+{letra:"D", tipo:"frase", nombre:"Frases de movimiento", lema:"“Verdadero o Falso”",
+comoDigital:"Toca VERDADERO o FALSO; el sistema revela la respuesta y una breve explicación.", juegos:[
+{n:16, t:"La Regla de la Fragua", frase:`Un adolescente de 13 años puede firmar un contrato legal para trabajar todo el día en una empresa de esports.`, correcta:"mal", etiq:"FALSO",
+bruj:`La edad mínima para el trabajo formal es 15 años (CNA Art. 82, Convenio OIT C138).`,
+debrief:[`¿Qué consecuencias tiene trabajar a una edad muy temprana?`,`¿Conocen adolescentes que trabajen? ¿En qué condiciones?`]},
+{n:17, t:"El Muro de la Igualdad", frase:`Los colegios pueden decidir que programación sea solo para chicos y cocina solo para chicas.`, correcta:"mal", etiq:"FALSO",
+bruj:`La educación debe garantizar igualdad de oportunidades y trato entre hombres y mujeres (Constitución Art. 27 y 11.2; LOEI).`,
+debrief:[`¿Han visto situaciones sexistas en su colegio?`,`¿Cómo cambiamos la idea de profesiones "para hombres" y "para mujeres"?`]},
+{n:18, t:"El Guardián de la Red", frase:`Si un extraño en internet te pide fotos privadas, tienes derecho a bloquearlo y la ley debe protegerte y castigar al acosador.`, correcta:"ok", etiq:"VERDADERO",
+bruj:`Protección contra el abuso y la explotación sexual por medios digitales (COIP Art. 173 contacto con finalidad sexual; CNA Art. 50 y 52).`,
+debrief:[`¿Qué pasos exactos seguir si alguien los acosa por redes?`,`¿Por qué a veces da vergüenza pedir ayuda en estos casos?`]},
+{n:19, t:"El Filtro del Miedo", frase:`Es legal que las empresas vendan a jóvenes de 13 años videojuegos que muestren tortura real y promuevan drogas.`, correcta:"mal", etiq:"FALSO",
+bruj:`Prohibición de difundir a menores contenidos que inciten a la violencia o dañen su desarrollo (CNA Art. 46; clasificación por edades).`,
+debrief:[`¿Creen que los videos muy violentos afectan su forma de pensar o actuar?`,`¿Por qué hay clasificaciones de edad en los juegos?`]},
+{n:20, t:"El Voto Estudiantil", frase:`Los estudiantes de bachillerato tienen derecho a elegir su consejo estudiantil de forma libre y democrática.`, correcta:"ok", etiq:"VERDADERO",
+bruj:`Derecho a participar con voz y voto en el gobierno estudiantil (LOEI; CNA Art. 60 y 65).`,
+debrief:[`¿Qué características debe tener un buen líder estudiantil?`,`Si fueran presidentes del consejo, ¿qué cambiarían primero?`]}
+]}
+]}
+];
+
+/* ===== Estado y progreso ===== */
+let progreso = {};
+const CLAVE_ALMACEN = "fundiprode_del_nna_v1";
+async function cargarProgreso(){
+  try{
+    if(typeof window!=="undefined" && window.storage && window.storage.get){
+      const r = await window.storage.get(CLAVE_ALMACEN);
+      if(r && r.value) progreso = JSON.parse(r.value);
+    }
+  }catch(e){ /* sin almacenamiento persistente: se usa memoria */ }
+}
+function guardarProgreso(){
+  try{
+    if(typeof window!=="undefined" && window.storage && window.storage.set){
+      const p = window.storage.set(CLAVE_ALMACEN, JSON.stringify(progreso));
+      if(p && typeof p.catch==="function") p.catch(()=>{});
+    }
+  }catch(e){}
+}
+function llaveJuego(mi,n){ return mi+"-"+n; }
+function estaHecho(nivel,mi,n){ return !!(progreso[nivel.id] && progreso[nivel.id][llaveJuego(mi,n)]); }
+function marcarHecho(nivel,mi,n){
+  if(!progreso[nivel.id]) progreso[nivel.id]={};
+  progreso[nivel.id][llaveJuego(mi,n)]=true;
+  guardarProgreso();
+}
+function totalJuegos(nivel){ return nivel.mecanicas.reduce((s,m)=>s+m.juegos.length,0); }
+function hechosNivel(nivel){ return progreso[nivel.id]?Object.keys(progreso[nivel.id]).length:0; }
+
+const app = document.getElementById("app");
+function irArriba(){ window.scrollTo({top:0,behavior:"auto"}); }
+
+/* ===== Vista: inicio ===== */
+function renderInicio(){
+  let tarjetas = NIVELES.map((nv,i)=>{
+    const tot = totalJuegos(nv), hec = hechosNivel(nv), pct = Math.round(100*hec/tot);
+    return `<button class="t-nivel" style="--acento:${nv.color}" onclick="renderNivel(${i})">
+      <span class="eti">Nivel ${nv.id} · ${nv.edad}</span>
+      <h2>${nv.tema}</h2>
+      <p class="tema">${nv.nombre} · ${tot} juegos en 4 mecánicas</p>
+      <div class="prog"><span class="pista-prog"><i style="width:${pct}%"></i></span><span>${hec}/${tot}</span></div>
+    </button>`;
+  }).join("");
+  app.innerHTML = `
+  <header class="barra"><span class="marca">FUNDIPRODE · <span>Derechos en Línea</span></span></header>
+  <section class="heroe">
+    <p class="lema">Escuela Itinerante de Derechos · Cuenca, Ecuador</p>
+    <h1>Themis, Thot y Pax<br>Guardianes de los Derechos</h1>
+    <p class="baja">40 juegos para aprender los derechos de niñas, niños y adolescentes en Ecuador. Elige tu nivel, decide en cada historia y mantén en equilibrio la balanza de Pax.</p>
+    <div class="balanza-hero">${balanzaSVG("eq",132)}</div>
+  </section>
+  <div class="tarjetas-nivel">${tarjetas}</div>
+  <details class="guia">
+    <summary>¿Cómo usar este manual?</summary>
+    <p><strong>Elige tu nivel:</strong> este manual tiene dos niveles según la edad: el Nivel 1 para niñas y niños de 6 a 11 años y el Nivel 2 para adolescentes de 12 a 17. Los contenidos para personas adultas viven en el manual de Igualdad de Género y Derechos Laborales. Empieza en el que mejor te describa.</p>
+    <p><strong>Juega a tu ritmo:</strong> cada nivel tiene 20 juegos repartidos en 4 mecánicas: cuentos interactivos donde eliges el final, acertijos para descubrir la respuesta, casos de roles donde tomas decisiones, y frases que clasificas como verdaderas o falsas. Puedes hacerlos en orden o saltar al que más te llame la atención.</p>
+    <p><strong>Aprende con cada respuesta:</strong> al terminar cada juego verás la explicación con el fundamento legal que respalda la decisión correcta, y unas preguntas de reflexión para conversar con quienes te rodean. Si te equivocas, puedes intentarlo de nuevo sin problema.</p>
+    <p><strong>Tu progreso se guarda:</strong> la barra de avance en cada nivel muestra cuántos juegos has completado. ¡Intenta llegar al 100% y equilibrar la balanza de Pax!</p>
+  </details>
+  <p class="nota-pie">Manual de Juegos sobre Derechos de Niñas, Niños y Adolescentes · Versión revisada junio 2026. Material educativo: el principio del derecho importa más que el número del artículo; verifica el artículo en el Registro Oficial, ya que el CNA tiene una reforma en trámite.</p>`;
+  irArriba();
+}
+
+/* ===== Vista: nivel ===== */
+function renderNivel(i){
+  const nv = NIVELES[i];
+  const mecs = nv.mecanicas.map((m,mi)=>{
+    const chips = m.juegos.map((j,ji)=>{
+      const ok = estaHecho(nv,mi,j.n);
+      return `<button class="chip-juego ${ok?"hecho":""}" onclick="renderJuego(${i},${mi},${ji})"><span class="punto"></span>${j.n}. ${j.t}</button>`;
+    }).join("");
+    return `<div class="t-mec">
+      <div class="fila"><span class="insig" style="background:${nv.color}">${m.letra}</span>
+        <div><h3>${m.nombre}</h3><p class="sub">${m.lema}${m.comoDigital?(" · "+m.comoDigital):""}</p></div>
+      </div>
+      <div class="juegos-mini">${chips}</div>
+    </div>`;
+  }).join("");
+  const tot = totalJuegos(nv), hec = hechosNivel(nv), pct = Math.round(100*hec/tot);
+  app.innerHTML = `
+  <header class="barra">
+    <button class="btn-atras" onclick="renderInicio()">&#8592; Inicio</button>
+    <span class="marca">FUNDIPRODE · <span>Derechos en Línea</span></span>
+  </header>
+  <section class="cab-nivel" style="--acento:${nv.color}">
+    <span class="eti">Nivel ${nv.id} · ${nv.nombre} · ${nv.edad}</span>
+    <h1>${nv.tema}</h1>
+    <p class="tema">${nv.enfoque}</p>
+    <div class="prog" style="margin-top:14px;max-width:420px"><span class="pista-prog"><i style="width:${pct}%;background:${nv.color}"></i></span><span style="font-size:14px;color:var(--tinta-suave)">${hec}/${tot} juegos</span></div>
+  </section>
+  <div class="lista-mec">${mecs}</div>
+  ${hec>=tot?`<div class="final">${balanzaSVG("eq",110)}<h2>Nivel completado</h2><p>Equilibraste la balanza en los ${tot} juegos. En la versión MOOC, aquí se emite tu certificado y se registra tu participación para el reporte de impacto de FUNDIPRODE.</p><button class="btn-primario btn-oro" onclick="renderInicio()">Elegir otro nivel</button></div>`:""}`;
+  irArriba();
+}
+
+/* ===== Vista: juego ===== */
+function renderJuego(i,mi,ji){
+  const nv = NIVELES[i], m = nv.mecanicas[mi], j = m.juegos[ji];
+  const puntos = m.juegos.map((g,k)=>{
+    const cls = k===ji?"act":(estaHecho(nv,mi,g.n)?"ok":"");
+    return `<b class="${cls}"></b>`;
+  }).join("");
+  let cuerpo = "";
+  if(m.tipo==="cuento" || m.tipo==="rol"){
+    cuerpo = `<p class="historia">${j.historia}</p>
+    <div class="acciones" id="zona-opciones">
+      ${j.ops.map((o,k)=>`<button class="opcion" id="op-${k}" onclick="responderOpcion(${i},${mi},${ji},${k})"><span class="letra">${String.fromCharCode(65+k)}</span><span>${o}</span></button>`).join("")}
+    </div>`;
+  } else if(m.tipo==="acertijo"){
+    cuerpo = `<p class="historia">${j.historia}</p>
+    <div class="acciones"><button class="btn-primario btn-oro" id="btn-revelar" onclick="revelarAcertijo(${i},${mi},${ji})">Pensé mi respuesta — revelar</button></div>`;
+  } else if(m.tipo==="frase"){
+    cuerpo = `<div class="frase-grande">“${j.frase}”</div>
+    <p class="historia" style="font-size:15px;color:var(--tinta-suave)">¿A qué zona pertenece esta frase?</p>
+    <div class="acciones dos" id="zona-opciones">
+      <button class="opcion zona segura" id="op-ok" onclick="responderFrase(${i},${mi},${ji},'ok')">${(m.zonas||nv.zonas).ok}</button>
+      <button class="opcion zona peligro" id="op-mal" onclick="responderFrase(${i},${mi},${ji},'mal')">${(m.zonas||nv.zonas).mal}</button>
+    </div>`;
+  }
+  app.innerHTML = `
+  <header class="barra">
+    <button class="btn-atras" onclick="renderNivel(${i})">&#8592; Nivel ${nv.id}</button>
+    <span class="marca">FUNDIPRODE · <span>Derechos en Línea</span></span>
+  </header>
+  <article class="marco-juego" style="--acento:${nv.color}">
+    <div class="meta-juego">
+      <span class="mig" style="color:${nv.color}">${m.letra} · ${m.nombre} ${m.lema}</span>
+      <span class="puntos" aria-label="Juego ${ji+1} de ${m.juegos.length}">${puntos}</span>
+    </div>
+    <h2>${j.n} — ${j.t}</h2>
+    ${(j.obj||m.obj)?`<p class="objetivo"><strong>Objetivo:</strong> ${j.obj||m.obj}</p>`:""}
+    ${cuerpo}
+    <div id="retro" role="status" aria-live="polite"></div>
+    <div class="pie-juego" id="pie-juego"></div>
+  </article>`;
+  irArriba();
+}
+
+/* ===== Bloques de retroalimentación ===== */
+function bloqueBrujula(nv,j){
+  if(!j.bruj) return "";
+  if(nv.brujulaOculta){
+    return `<details class="brujula"><summary>Brújula del facilitador — solo para la persona adulta que acompaña</summary><div class="cuerpo"><em>${j.bruj}</em></div></details>`;
+  }
+  return `<div class="bloque-fund"><div class="titf">Brújula del facilitador · Fundamento</div><p>${j.bruj}</p></div>`;
+}
+function bloqueDebrief(j){
+  if(!j.debrief || !j.debrief.length) return "";
+  return `<div class="debrief"><h4>Cierre reflexivo (debrief)</h4><ol>${j.debrief.map(q=>`<li>${q}</li>`).join("")}</ol></div>`;
+}
+function botonSiguiente(i,mi,ji){
+  const nv = NIVELES[i], m = nv.mecanicas[mi];
+  let html = "";
+  if(ji+1 < m.juegos.length){
+    html = `<button class="btn-primario" onclick="renderJuego(${i},${mi},${ji+1})">Siguiente juego &#8594;</button>`;
+  } else if(mi+1 < nv.mecanicas.length){
+    const sig = nv.mecanicas[mi+1];
+    html = `<button class="btn-primario" onclick="renderJuego(${i},${mi+1},0)">Mecánica ${sig.letra}: ${sig.nombre} &#8594;</button>`;
+  } else {
+    html = `<button class="btn-primario btn-oro" onclick="renderNivel(${i})">Ver mi nivel completo &#8594;</button>`;
+  }
+  return `<button class="btn-atras" onclick="renderNivel(${i})">Volver al mapa del nivel</button>` + html;
+}
+
+/* ===== Respuestas: cuento y rol ===== */
+function responderOpcion(i,mi,ji,k){
+  const nv = NIVELES[i], m = nv.mecanicas[mi], j = m.juegos[ji];
+  const retro = document.getElementById("retro");
+  const btn = document.getElementById("op-"+k);
+  if(k === j.correcta){
+    j.ops.forEach((o,x)=>{ const b=document.getElementById("op-"+x); b.disabled=true; if(x===k) b.classList.add("correcta"); });
+    marcarHecho(nv,mi,j.n);
+    const titulo = nv.id<=2 ? "¡Correcto! La balanza de Pax está en equilibrio." : "Decisión correcta: la balanza queda en equilibrio.";
+    retro.innerHTML = `<div class="retro bien"><div class="titulo-retro">${balanzaSVG("eq",56)} ${titulo}</div>${j.desenlace?`<p style="margin-top:6px">${j.desenlace}</p>`:""}</div>${bloqueBrujula(nv,j)}${bloqueDebrief(j)}`;
+    document.getElementById("pie-juego").innerHTML = botonSiguiente(i,mi,ji);
+  } else if(nv.reintento){
+    btn.classList.add("errada","tiembla");
+    setTimeout(()=>btn.classList.remove("tiembla"),400);
+    retro.innerHTML = `<div class="retro casi"><div class="titulo-retro">${balanzaSVG("der",56)} La balanza se inclinó…</div><p>${j.notaError?j.notaError:(nv.id===1?"No pasa nada: los guardianes aprenden intentando. ¿Qué decisión mantendría el equilibrio?":"Piénsalo otra vez: ¿qué decisión protege mejor los derechos en juego?")}</p></div>`;
+  } else {
+    j.ops.forEach((o,x)=>{ const b=document.getElementById("op-"+x); b.disabled=true; if(x===k) b.classList.add("errada"); if(x===j.correcta) b.classList.add("correcta"); });
+    marcarHecho(nv,mi,j.n);
+    retro.innerHTML = `<div class="retro mal"><div class="titulo-retro">${balanzaSVG("der",56)} La balanza se inclinó.</div><p><strong>Respuesta esperada:</strong> ${j.ops[j.correcta]}</p></div>${bloqueBrujula(nv,j)}${bloqueDebrief(j)}`;
+    document.getElementById("pie-juego").innerHTML = botonSiguiente(i,mi,ji);
+  }
+}
+
+/* ===== Respuestas: acertijo ===== */
+function revelarAcertijo(i,mi,ji){
+  const nv = NIVELES[i], m = nv.mecanicas[mi], j = m.juegos[ji];
+  document.getElementById("btn-revelar").style.display="none";
+  marcarHecho(nv,mi,j.n);
+  document.getElementById("retro").innerHTML =
+    `<div class="retro bien"><div class="titulo-retro">${balanzaSVG("eq",56)} Respuesta</div><p class="respuesta-acertijo">${j.resp}</p></div>${bloqueBrujula(nv,j)}${bloqueDebrief(j)}`;
+  document.getElementById("pie-juego").innerHTML = botonSiguiente(i,mi,ji);
+}
+
+/* ===== Respuestas: frases (zonas) ===== */
+function responderFrase(i,mi,ji,zona){
+  const nv = NIVELES[i], m = nv.mecanicas[mi], j = m.juegos[ji];
+  const ok = document.getElementById("op-ok"), mal = document.getElementById("op-mal");
+  ok.disabled = true; mal.disabled = true;
+  const acerto = (zona === j.correcta);
+  (j.correcta==="ok"?ok:mal).classList.add("correcta");
+  if(!acerto) (zona==="ok"?ok:mal).classList.add("errada");
+  marcarHecho(nv,mi,j.n);
+  const titulo = acerto
+    ? (nv.id<=2 ? "¡Correcto! La balanza de Pax está en equilibrio." : "Clasificación correcta.")
+    : "La balanza se inclinó.";
+  document.getElementById("retro").innerHTML =
+    `<div class="retro ${acerto?"bien":"mal"}"><div class="titulo-retro">${balanzaSVG(acerto?"eq":"der",56)} ${titulo}</div><p><strong>Respuesta:</strong> ${j.etiq}</p></div>${bloqueBrujula(nv,j)}${bloqueDebrief(j)}`;
+  document.getElementById("pie-juego").innerHTML = botonSiguiente(i,mi,ji);
+}
+
+window.NIVELES = NIVELES;
+
+/* ===== Arranque ===== */
+(async function(){
+  await cargarProgreso();
+  renderNivel(1);
+})();
+</script>
+</body>
+</html>

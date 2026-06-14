@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Inversión Inmobiliaria Ecuador 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --negro: #000000;
+    --blanco: #ffffff;
+    --cian-claro: #e0f7fa;
+    --cian-medio: #80deea;
+    --cian-fuerte: #00bcd4;
+    --cian-oscuro: #00838f;
+    --cian-header: #00acc1;
+    --fondo-alternado: #f0fbfc;
+    --borde: #b2ebf2;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--cian-fuerte);
+    display: flex; flex-wrap: wrap; gap: 4px;
+    padding: 10px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  nav a {
+    color: var(--negro);
+    background: var(--blanco);
+    border: 2px solid var(--negro);
+    border-radius: 6px;
+    padding: 5px 14px;
+    font-size: 13px; font-weight: 700;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.15s;
+  }
+  nav a:hover { background: var(--cian-claro); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--cian-fuerte) 0%, var(--cian-medio) 60%, var(--cian-claro) 100%);
+    padding: 60px 40px 50px;
+    text-align: center;
+    border-bottom: 4px solid var(--negro);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--negro);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem; color: var(--negro);
+    max-width: 700px; margin: 0 auto 20px;
+  }
+  .hero .tags {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    justify-content: center; margin-top: 16px;
+  }
+  .hero .tag {
+    background: var(--blanco); color: var(--negro);
+    border: 2px solid var(--negro);
+    border-radius: 20px; padding: 6px 18px;
+    font-weight: 700; font-size: 13px;
+  }
+
+  /* PERFILES BADGE */
+  .perfiles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 36px 32px;
+    background: var(--cian-claro);
+    border-bottom: 3px solid var(--cian-fuerte);
+  }
+  .perfil-card {
+    background: var(--blanco);
+    border: 2.5px solid var(--negro);
+    border-radius: 14px;
+    padding: 24px 20px;
+  }
+  .perfil-card .perfil-letra {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700;
+    color: var(--cian-oscuro);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .perfil-card h3 { font-size: 1rem; color: var(--negro); margin-bottom: 8px; }
+  .perfil-card p { font-size: 0.9rem; color: var(--negro); }
+
+  /* SECCIONES */
+  section {
+    padding: 48px 32px;
+    border-bottom: 2px solid var(--borde);
+  }
+  section:nth-child(even) { background: var(--fondo-alternado); }
+  section:nth-child(odd) { background: var(--blanco); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; color: var(--negro);
+    border-left: 6px solid var(--cian-fuerte);
+    padding-left: 16px;
+    margin-bottom: 28px;
+    line-height: 1.3;
+  }
+  .section-subtitle {
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--negro);
+    margin: 28px 0 14px;
+    border-bottom: 2px solid var(--cian-medio);
+    padding-bottom: 6px;
+  }
+
+  /* NOTA / ALERTA */
+  .nota {
+    background: var(--cian-claro);
+    border-left: 5px solid var(--cian-fuerte);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: var(--negro);
+    font-size: 0.93rem;
+  }
+  .nota strong { color: var(--negro); }
+  .alerta {
+    background: #fff9e6;
+    border-left: 5px solid #f9a825;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+    color: var(--negro);
+    font-size: 0.93rem;
+  }
+
+  /* TABLAS */
+  .tabla-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 10px;
+    border: 2px solid var(--negro);
+  }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.88rem; color: var(--negro);
+    min-width: 560px;
+  }
+  thead th {
+    background: var(--cian-fuerte);
+    color: var(--negro);
+    font-weight: 700;
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 2px solid var(--negro);
+  }
+  tbody tr:nth-child(even) { background: var(--cian-claro); }
+  tbody tr:nth-child(odd)  { background: var(--blanco); }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--borde);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* FLUJOGRAMA */
+  .flujo {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0;
+    margin: 28px 0;
+    max-width: 780px; margin-left: auto; margin-right: auto;
+  }
+  .flujo-inicio, .flujo-fin {
+    background: var(--negro);
+    color: var(--blanco);
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-weight: 700; font-size: 0.95rem;
+    text-align: center; width: 100%;
+    max-width: 620px;
+  }
+  .flujo-paso {
+    background: var(--blanco);
+    border: 2.5px solid var(--negro);
+    border-radius: 10px;
+    padding: 14px 20px;
+    width: 100%; max-width: 620px;
+    text-align: left; font-size: 0.9rem;
+    color: var(--negro);
+  }
+  .flujo-paso .paso-num {
+    display: inline-block;
+    background: var(--cian-fuerte);
+    color: var(--negro);
+    font-weight: 700; font-size: 0.85rem;
+    border-radius: 50%; width: 28px; height: 28px;
+    text-align: center; line-height: 28px;
+    margin-right: 10px; flex-shrink: 0;
+  }
+  .flujo-paso .paso-inner { display: flex; align-items: flex-start; gap: 6px; }
+  .flujo-bifurca {
+    background: var(--cian-claro);
+    border: 2.5px solid var(--cian-oscuro);
+    border-radius: 10px;
+    padding: 12px 20px;
+    width: 100%; max-width: 620px;
+    font-size: 0.88rem; color: var(--negro);
+    font-style: italic;
+  }
+  .flujo-arrow {
+    font-size: 1.8rem; color: var(--cian-oscuro);
+    line-height: 1;
+    margin: 4px 0;
+  }
+  .flujo-bifurca-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%; max-width: 620px;
+    margin: 4px 0;
+  }
+  .bifurca-op {
+    background: var(--blanco);
+    border: 2px solid var(--negro);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.87rem; color: var(--negro);
+  }
+  .bifurca-op .op-label {
+    display: inline-block;
+    background: var(--cian-fuerte);
+    color: var(--negro);
+    font-weight: 700; font-size: 0.8rem;
+    border-radius: 4px; padding: 2px 8px;
+    margin-bottom: 6px;
+  }
+
+  /* TARJETAS PRODUCTOS */
+  .productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .producto-card {
+    background: var(--blanco);
+    border: 2.5px solid var(--negro);
+    border-radius: 14px;
+    padding: 20px 18px;
+  }
+  .producto-card .prod-nombre {
+    font-weight: 700; font-size: 1rem;
+    color: var(--negro); margin-bottom: 8px;
+    border-bottom: 2px solid var(--cian-fuerte);
+    padding-bottom: 6px;
+  }
+  .producto-card .prod-tasa {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--cian-oscuro);
+    font-weight: 700;
+  }
+  .producto-card .prod-detalle {
+    font-size: 0.85rem; color: var(--negro); margin-top: 8px;
+  }
+  .prod-badge {
+    display: inline-block;
+    background: var(--cian-fuerte);
+    color: var(--negro);
+    font-size: 0.78rem; font-weight: 700;
+    border-radius: 12px; padding: 3px 10px;
+    margin-bottom: 8px;
+  }
+
+  /* COSTOS */
+  .costos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .costo-item {
+    background: var(--blanco);
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    padding: 16px 14px;
+  }
+  .costo-item .costo-nombre {
+    font-weight: 700; font-size: 0.9rem;
+    color: var(--negro); margin-bottom: 4px;
+  }
+  .costo-item .costo-monto {
+    font-size: 1.1rem; color: var(--cian-oscuro);
+    font-weight: 700; margin-bottom: 4px;
+  }
+  .costo-item .costo-nota {
+    font-size: 0.8rem; color: var(--negro);
+  }
+
+  /* COMPARATIVA FINAL */
+  .comparativa {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px; margin-top: 24px;
+  }
+  .comp-col {
+    border: 2.5px solid var(--negro);
+    border-radius: 14px; overflow: hidden;
+  }
+  .comp-col .comp-header {
+    background: var(--cian-fuerte);
+    color: var(--negro);
+    font-weight: 700; font-size: 0.95rem;
+    padding: 14px 16px;
+    border-bottom: 2px solid var(--negro);
+  }
+  .comp-col .comp-body { padding: 14px 16px; }
+  .comp-col .comp-row {
+    display: flex; justify-content: space-between;
+    gap: 10px; padding: 7px 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 0.87rem;
+  }
+  .comp-col .comp-row:last-child { border-bottom: none; }
+  .comp-col .comp-label { color: var(--negro); font-weight: 600; }
+  .comp-col .comp-val { color: var(--negro); text-align: right; }
+
+  /* RECOMENDACIONES */
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px; margin-top: 24px;
+  }
+  .rec-card {
+    background: var(--blanco);
+    border: 2.5px solid var(--negro);
+    border-radius: 14px;
+    padding: 24px 18px;
+  }
+  .rec-card .rec-perfil {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--cian-fuerte);
+    font-weight: 700; line-height: 1;
+    margin-bottom: 8px;
+  }
+  .rec-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; }
+  .rec-card p { font-size: 0.87rem; color: var(--negro); }
+
+  /* FOOTER */
+  footer {
+    background: var(--negro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 28px 32px;
+    font-size: 0.87rem;
+  }
+  footer a { color: var(--cian-medio); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.9rem; }
+    section { padding: 32px 16px; }
+    .perfiles-grid { padding: 24px 16px; }
+    nav { padding: 8px 12px; }
+    .flujo-bifurca-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#sec0">Marco Legal</a>
+  <a href="#sec1">Remate Judicial</a>
+  <a href="#sec2">Crédito Hipotecario</a>
+  <a href="#sec3">Costos</a>
+  <a href="#sec4">Decisión</a>
+  <a href="#sec5">Comparativa</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Guía Práctica Completa<br>Inversión Inmobiliaria en Ecuador</h1>
+  <p class="subtitle">Para Ecuatorianos en Ecuador, Ecuatorianos en el Exterior y Extranjeros en el Mundo</p>
+  <div class="tags">
+    <span class="tag">Remates Judiciales</span>
+    <span class="tag">Crédito Hipotecario</span>
+    <span class="tag">Tasas 2026</span>
+    <span class="tag">Flujogramas de Decisión</span>
+  </div>
+  <p style="margin-top:22px; font-size:0.85rem; color:var(--negro);">Fuentes: COGEP · Banco Pichincha · BIESS/IESS · BCE · MIT · Verificado a abril 2026</p>
+</div>
+
+<!-- PERFILES -->
+<div class="perfiles-grid">
+  <div class="perfil-card">
+    <div class="perfil-letra">A</div>
+    <h3>Ecuatoriano/a en Ecuador</h3>
+    <p>Cédula activa, domicilio en Ecuador. Acceso pleno a todos los productos financieros del mercado sin restricciones.</p>
+  </div>
+  <div class="perfil-card">
+    <div class="perfil-letra">B</div>
+    <h3>Ecuatoriano/a en el Exterior</h3>
+    <p>Residencia legal fuera de Ecuador (España, EE.UU., Italia, cualquier país). Requiere poder notarial apostillado.</p>
+  </div>
+  <div class="perfil-card">
+    <div class="perfil-letra">C</div>
+    <h3>Extranjero/a (no ecuatoriano)</h3>
+    <p>Residente fuera o dentro de Ecuador. Con plena capacidad legal de compra. Acceso a crédito local sujeto a visa de residencia.</p>
+  </div>
+</div>
+
+<!-- SECCIÓN 0: MARCO LEGAL -->
+<section id="sec0">
+  <h2 class="section-title">Sección 0 — Marco Legal: ¿Quién puede comprar inmuebles en Ecuador?</h2>
+  <p style="margin-bottom:18px;">La Constitución del Ecuador (Art. 66 num. 26) garantiza el derecho a la propiedad <strong>sin distinción de nacionalidad ni residencia</strong>. Tanto ecuatorianos como extranjeros pueden ser propietarios de bienes inmuebles.</p>
+
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspecto</th>
+          <th>Perfil A — En Ecuador</th>
+          <th>Perfil B — En el Exterior</th>
+          <th>Perfil C — Extranjero</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Capacidad legal</strong></td><td>Plena. Sin restricciones de monto ni tipo de bien.</td><td>Plena desde el exterior.</td><td>Plena (igual que ecuatorianos).</td></tr>
+        <tr><td><strong>Representación</strong></td><td>No requerida.</td><td>Poder notarial apostillado en país de residencia.</td><td>Poder notarial apostillado + traducción al español.</td></tr>
+        <tr><td><strong>Acceso a crédito</strong></td><td>Todos los productos del mercado.</td><td>Créditos hipotecarios para migrantes + BIESS si es afiliado voluntario IESS.</td><td>Muy limitado sin visa de residencia. Recomendable compra al contado.</td></tr>
+        <tr><td><strong>Documento identidad</strong></td><td>Cédula ecuatoriana vigente.</td><td>Cédula ecuatoriana (renovable en consulado).</td><td>Pasaporte vigente del país de origen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="nota">
+    <strong>Perfil B — Poder Notarial:</strong> Otorgado ante notario local en tu país, apostillado según Convenio de La Haya. Debe facultar: comprar/vender inmuebles, firmar escrituras, solicitar créditos e inscribir en Registro de la Propiedad. Costo estimado en España: EUR 80–200 en notaría + apostilla en el Ministerio de Justicia.
+  </div>
+  <div class="nota">
+    <strong>Perfil C — Sin visa:</strong> No se necesita visa para <em>comprar</em> una propiedad. Sin embargo, para acceder a crédito hipotecario en banca ecuatoriana prácticamente todos los bancos exigen visa de residencia o cédula de identidad ecuatoriana.
+  </div>
+</section>
+
+<!-- SECCIÓN I: REMATE JUDICIAL -->
+<section id="sec1">
+  <h2 class="section-title">Sección I — Vía A: Remate Judicial en Línea</h2>
+  <p style="margin-bottom:16px;">El remate judicial es la venta pública de bienes del ejecutado para satisfacer una deuda al acreedor (Art. 398 COGEP). En Ecuador <strong>todos los remates son 100% digitales</strong> en la plataforma del Consejo de la Judicatura: <a href="https://www.funcionjudicial.gob.ec" target="_blank" style="color:var(--cian-oscuro);font-weight:700;">www.funcionjudicial.gob.ec</a></p>
+
+  <h3 class="section-subtitle">I.1 Requisitos Legales por Perfil</h3>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr><th>Requisito / Documento</th><th>Perfil A</th><th>Perfil B</th><th>Perfil C</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Documento de identidad</td><td>Cédula ecuatoriana</td><td>Cédula ecuatoriana (renovable en consulado)</td><td>Pasaporte vigente</td></tr>
+        <tr><td>Papeleta de votación</td><td>Obligatoria (o justificativo)</td><td>Exenta si lleva más de 5 años en exterior</td><td>No aplica</td></tr>
+        <tr><td>Representación en Ecuador</td><td>No requerida</td><td>Obligatorio: apoderado con poder apostillado</td><td>Obligatorio: apoderado con poder apostillado y traducido</td></tr>
+        <tr><td>Cuenta bancaria en Ecuador</td><td>Recomendable</td><td>Transferencia SWIFT a BanEcuador</td><td>Transferencia SWIFT a BanEcuador</td></tr>
+        <tr><td>Abogado en Ecuador</td><td>Recomendado</td><td>Altamente recomendado</td><td>Indispensable</td></tr>
+        <tr><td>Historial crediticio limpio</td><td>Si busca financiamiento posterior</td><td>Si busca crédito hipotecario en Ecuador</td><td>Si busca crédito hipotecario en Ecuador</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-subtitle">I.2 Consignación Previa — Montos</h3>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr><th>Concepto</th><th>Perfil A</th><th>Perfil B</th><th>Perfil C</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pago al contado (consignación)</td><td>10% del valor de su postura</td><td>10% vía transferencia SWIFT a BanEcuador</td><td>10% vía transferencia SWIFT a BanEcuador</td></tr>
+        <tr><td>Pago a plazo (consignación)</td><td>15% del valor de su postura</td><td>15% vía transferencia SWIFT</td><td>15% vía transferencia SWIFT</td></tr>
+        <tr><td>Tasa administrativa CJ</td><td>~USD 6.80 por postura (1.7% SBU 2026)</td><td>~USD 6.80 por postura</td><td>~USD 6.80 por postura</td></tr>
+        <tr><td>Cuenta para depósito</td><td>BanEcuador: Cta. 4-00698269-8</td><td>Transferencia SWIFT indicando código de remate</td><td>Transferencia SWIFT indicando código de remate</td></tr>
+        <tr><td>Plazo máximo (a plazo)</td><td>Máximo 5 años desde el día del remate</td><td>Máximo 5 años, cuotas con interés legal BCE</td><td>Máximo 5 años, cuotas con interés legal BCE</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-subtitle">I.3 ¿Se puede financiar con crédito hipotecario un bien de remate?</h3>
+  <div class="nota">El crédito hipotecario NO financia la postura antes del remate. El esquema es: <strong>ganar el remate → obtener auto de adjudicación → solicitar crédito hipotecario</strong> sobre el bien ya adjudicado.</div>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr><th>Esquema</th><th>Perfil A</th><th>Perfil B</th><th>Perfil C</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Al contado</td><td>Sí. El más ágil.</td><td>Sí. Transferir fondos desde exterior previo al remate.</td><td>Sí. Transferir fondos desde exterior previo al remate.</td></tr>
+        <tr><td>Postura a plazo + hipotecario posterior</td><td>Sí. Precalificar hipotecario ANTES del remate.</td><td>Sí. Usar Banco Pichincha producto migrantes. Apoderado gestiona en Ecuador.</td><td>Muy limitado. Solo si tiene visa de residencia y buró crediticio en Ecuador.</td></tr>
+        <tr><td>Crédito de consumo como puente</td><td>Posible. Tasa ~15-17% anual. Muy costoso.</td><td>Banco Pichincha puede analizar en producto migrantes. Caso a caso.</td><td>NO aplica en la práctica sin residencia.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-subtitle">I.4 Flujograma: Proceso Completo de Remate Judicial</h3>
+  <div class="flujo">
+    <div class="flujo-inicio">INICIO: Quiero adquirir un inmueble por REMATE JUDICIAL en Ecuador</div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">1</span><span>Acceder a <strong>www.funcionjudicial.gob.ec</strong> → Remates en Línea → Buscar remates activos o próximos (filtrar por provincia, tipo de bien, fecha)</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">2</span><span>Revisar Aviso de Remate: avalúo pericial, descripción del bien, fotografías, número de señalamiento, juzgado y cuenta bancaria</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">3</span><span><strong>Verificación legal previa (con abogado en Ecuador):</strong> Certificado de gravámenes, validez del proceso judicial, estado físico del inmueble, posibles ocupantes, tercerías coadyuvantes</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-bifurca">¿Tienes apoderado/representante legal en Ecuador?</div>
+    <div class="flujo-bifurca-grid">
+      <div class="bifurca-op"><span class="op-label">NO</span><br>Detente: primero otorga poder notarial especial apostillado. Sin apoderado no puedes actuar desde el exterior.</div>
+      <div class="bifurca-op"><span class="op-label">SÍ</span><br>Continúa. Tu apoderado puede actuar en tu nombre el día del remate si es necesario.</div>
+    </div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">4</span><span><strong>Consignación previa:</strong> Al contado: 10% postura + USD 6.80 tasa CJ · A plazo: 15% postura + USD 6.80 tasa CJ. Perfiles B/C: transferencia SWIFT a BanEcuador indicando código de remate.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-bifurca">¿Cómo vas a pagar el saldo si ganas?</div>
+    <div class="flujo-bifurca-grid">
+      <div class="bifurca-op"><span class="op-label">CONTADO</span><br>Consigna 10%. Si ganas, pagas el 90% restante tras el auto de adjudicación. Sin intereses adicionales.</div>
+      <div class="bifurca-op"><span class="op-label">A PLAZO (hasta 5 años)</span><br>Consigna 15%. Si ganas, pagas cuotas con interés legal BCE. Opcionalmente tramita hipotecario posterior.</div>
+    </div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">5</span><span><strong>Día del remate (00:00h a 24:00h):</strong> Ingresar al sistema con cédula o pasaporte · Registrar datos del postor o apoderado · Ingresar valor de postura (mínimo = 100% del avalúo) · Registrar consignación · Recibir Código de Seguridad</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">6</span><span><strong>Mejora de postura (opcional, mismo día):</strong> Ingresar Código de Seguridad + referencia del depósito · Ingresar monto adicional a mejorar · Las mejoras no pagan tasa administrativa CJ</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">7</span><span><strong>Dentro de 72 horas hábiles:</strong> El secretario extrae el listado cronológico de posturas, valida consignaciones y lo sube al expediente electrónico como acto solemne.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">8</span><span><strong>Audiencia de calificación:</strong> El juez verifica consignaciones, califica posturas. Gana la de mayor valor; en empate, la primera en el tiempo. Dicta el <strong>Auto de Adjudicación</strong>.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-bifurca">¿Eres el postor ganador?</div>
+    <div class="flujo-bifurca-grid">
+      <div class="bifurca-op"><span class="op-label">NO</span><br>Tu consignación se devuelve. Acércate a cualquier agencia BanEcuador con cédula/pasaporte y Código de Postor para retirar el valor.</div>
+      <div class="bifurca-op"><span class="op-label">SÍ</span><br>Procede al pago final y escrituración. Ver paso 9.</div>
+    </div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">9</span><span><strong>Pago final y escrituración:</strong> Al contado: pagar el 90% en plazo fijado por el juez · A plazo: perito liquidador determina cuotas con interés legal · Hipotecario: solicitar crédito con el auto de adjudicación · Escritura de adjudicación ante notario (tu apoderado firma en Ecuador).</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">10</span><span><strong>Registro:</strong> Tu apoderado inscribe la escritura en el Registro de la Propiedad del cantón. Este paso perfecciona la transferencia de dominio.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-fin">INMUEBLE INSCRITO A TU NOMBRE EN EL REGISTRO DE LA PROPIEDAD DE ECUADOR</div>
+  </div>
+  <div class="nota" style="margin-top:20px;"><strong>Ventaja para Perfiles B y C:</strong> El proceso de remate judicial es 100% digital en la plataforma del CJ, lo que permite participar desde cualquier país del mundo sin necesitar estar físicamente presente en Ecuador el día del remate.</div>
+</section>
+
+<!-- SECCIÓN II: CRÉDITO HIPOTECARIO -->
+<section id="sec2">
+  <h2 class="section-title">Sección II — Vía B: Crédito Hipotecario Tradicional</h2>
+  <p style="margin-bottom:16px;">Si prefieres adquirir un inmueble en el mercado libre (constructoras, inmobiliarias o particulares), esta vía ofrece mayor variedad de productos para 2026.</p>
+
+  <h3 class="section-subtitle">II.1 Requisitos Generales por Perfil</h3>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr><th>Requisito</th><th>Perfil A</th><th>Perfil B</th><th>Perfil C</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Documento identidad</td><td>Cédula ecuatoriana vigente</td><td>Cédula ecuatoriana + permiso de residencia del país exterior</td><td>Pasaporte vigente + visa de residencia en Ecuador (para crédito local)</td></tr>
+        <tr><td>Respaldo de ingresos (dependencia)</td><td>3 últimos roles de pago + certificado laboral</td><td>Roles del país de residencia (traducidos si no es español)</td><td>Roles en idioma original + traducción juramentada</td></tr>
+        <tr><td>Respaldo de ingresos (independiente)</td><td>Declaración IVA/IR últimos 3 años + RUC activo</td><td>Declaración fiscal del país de residencia + RUC EC si aplica</td><td>Declaración fiscal país de origen + visa de residencia EC</td></tr>
+        <tr><td>Movimientos bancarios</td><td>Estado de cuenta últimos 3-6 meses</td><td>Estado de cuenta exterior últimos 6 meses</td><td>Estado de cuenta país de origen últimos 6 meses</td></tr>
+        <tr><td>Buró de crédito Ecuador</td><td>Historial limpio obligatorio</td><td>Historial limpio (si tiene créditos previos en EC)</td><td>Si tiene historial en Ecuador, debe estar limpio</td></tr>
+        <tr><td>Poder notarial apostillado</td><td>No requerido</td><td>Obligatorio para firmar escrituras y contratos en EC</td><td>Obligatorio. Documentos traducidos al español</td></tr>
+        <tr><td>Seguro desgravamen + incendio/terremoto</td><td>Obligatorio por normativa BCE</td><td>Obligatorio por normativa BCE</td><td>Obligatorio por normativa BCE</td></tr>
+        <tr><td>Contribución SOLCA</td><td>0.5% sobre monto del crédito</td><td>0.5% sobre monto del crédito</td><td>0.5% sobre monto del crédito</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-subtitle">II.2.A Productos BIESS — Banco del Instituto Ecuatoriano de Seguridad Social</h3>
+  <div class="nota"><strong>¿Quién accede al BIESS?</strong> Exclusivamente afiliados y jubilados del IESS. Los ecuatorianos en el exterior pueden afiliarse como <strong>Afiliados Voluntarios</strong> en www.iess.gob.ec. El Perfil C (extranjero no ecuatoriano) NO puede afiliarse al IESS ni acceder al BIESS.</div>
+
+  <div class="productos-grid">
+    <div class="producto-card">
+      <span class="prod-badge">BIESS Premier</span>
+      <div class="prod-nombre">Vivienda Credicasa</div>
+      <div class="prod-tasa">2.99%</div>
+      <div class="prod-detalle">Hasta USD 65,000 · 25 años · 720+ aportaciones · Vivienda nueva terminada</div>
+    </div>
+    <div class="producto-card">
+      <span class="prod-badge">BIESS</span>
+      <div class="prod-nombre">Vivienda Terminada / Usada</div>
+      <div class="prod-tasa">6.70–8.69%</div>
+      <div class="prod-detalle">Hasta USD 200,000 · 100% avalúo hasta USD 100k · Hasta 25 años</div>
+    </div>
+    <div class="producto-card">
+      <span class="prod-badge">BIESS</span>
+      <div class="prod-nombre">Construcción de Vivienda</div>
+      <div class="prod-tasa">6.70–8.69%</div>
+      <div class="prod-detalle">Hasta USD 200,000 · Desembolsos por avance de obra · Máx. 25 años</div>
+    </div>
+    <div class="producto-card">
+      <span class="prod-badge">BIESS Exterior</span>
+      <div class="prod-nombre">Afiliado Voluntario (Perfil B)</div>
+      <div class="prod-tasa">Desde 6.70%</div>
+      <div class="prod-detalle">Hasta USD 200,000 (80% avalúo) · 36 aportaciones acumuladas · 12 consecutivas · 6 últimas como voluntario</div>
+    </div>
+  </div>
+
+  <h3 class="section-subtitle">II.2.B Crédito Miti-Miti (Programa MIT) — Primera Vivienda Subsidiada</h3>
+  <div class="nota"><strong>El Estado subsidia el 50% del interés.</strong> El programa Tu Casa Miti-Miti permite que la tasa final sea del 4.87%–4.99% anual porque el Estado asume la mitad del costo del crédito. Es el producto más accesible del mercado para primera vivienda.</div>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr><th>Condición</th><th>Perfil A (Ecuador)</th><th>Perfil B/C (Exterior)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Tasa final al beneficiario</td><td>4.87% anual (Banco Pichincha 2026)</td><td>4.87% si cumple requisitos</td></tr>
+        <tr><td>Financiamiento</td><td>95% del valor de la vivienda</td><td>95% — entrada mínima 5%</td></tr>
+        <tr><td>Plazo</td><td>20 a 25 años</td><td>20 a 25 años</td></tr>
+        <tr><td>Límite de ingresos familiar</td><td>Máx. 6.34 SBU (~USD 2,858/mes en 2026)</td><td>Mismo límite. Ingresos del exterior considerados.</td></tr>
+        <tr><td>Precio máximo vivienda VIS</td><td>Hasta USD 85,796</td><td>Hasta USD 85,796</td></tr>
+        <tr><td>Precio máximo vivienda VIP</td><td>Hasta USD 110,378</td><td>Hasta USD 110,378</td></tr>
+        <tr><td>Ciudadanía / Residencia</td><td>Ecuatoriano/a en Ecuador o exterior</td><td>Ec. exterior: SÍ · Extranjero con visa resid. permanente: SÍ · Extranjero sin visa: NO</td></tr>
+        <tr><td>Aplica para remates judiciales</td><td>NO. Solo vivienda nueva de proyectos MIT.</td><td>NO. Solo vivienda nueva de proyectos MIT.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-subtitle">II.2.C Crédito Hipotecario Convencional — Banca Privada (mercado libre)</h3>
+  <div class="tabla-wrapper">
+    <table>
+      <thead>
+        <tr><th>Banco / Institución</th><th>Tasa 2026</th><th>Financ.</th><th>Plazo</th><th>Perfil habilitado</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Banco Pichincha — Hipotecario estándar</strong></td><td>7.50%–10.90%</td><td>Hasta 80%</td><td>20 años</td><td>Perfiles A, B. Tiene producto específico para migrantes.</td></tr>
+        <tr><td>Banco Pichincha — Producto Migrantes</td><td>~8.45%</td><td>Hasta 70%</td><td>3–10 años</td><td>Perfil B. Monto USD 3k–100k. Requiere poder apostillado y residencia exterior verificable.</td></tr>
+        <tr><td><strong>Banco del Pacífico</strong></td><td>6.50%–8.00%</td><td>Hasta 80%</td><td>20 años</td><td>Perfiles A, B. 6.5% solo para score buró 900 pts. Banco público (accionista CFN).</td></tr>
+        <tr><td>Produbanco</td><td>7.50%–8.50%</td><td>Hasta 80%</td><td>20 años</td><td>Perfiles A, B. Requiere cuenta activa. Proceso online disponible.</td></tr>
+        <tr><td><strong>Banco de Guayaquil</strong></td><td>8.00%–9.50%</td><td>Hasta 80%</td><td>20 años</td><td>Perfiles A, B. Flexibilidad para migrantes. Evalúa ingresos del exterior.</td></tr>
+        <tr><td>Mutualista Pichincha</td><td>~10.93%</td><td>Hasta 70–80%</td><td>15–20 años</td><td>Perfiles A, B. Producto específico para ecuatorianos en EE.UU. y España.</td></tr>
+        <tr><td><strong>Mutualista Azuay (Cuenca)</strong></td><td>~9.80%</td><td>Hasta 70%</td><td>15 años</td><td>Perfil A principalmente. Banco local de Cuenca. Participa en Miti-Miti.</td></tr>
+        <tr><td>Extranjero sin residencia en EC</td><td>Sin acceso</td><td>—</td><td>—</td><td>Perfil C sin visa: NO aplica. Debe comprar al contado o financiarse en su país de origen.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="nota"><strong>Promedio banca privada enero 2026:</strong> La tasa promedio fue 8.4% anual, según el Banco Central del Ecuador, representando una caída de más de 2 puntos porcentuales frente al 10.5% de enero de 2025. Fuente: BCE y Primicias.ec, febrero 2026.</div>
+
+  <h3 class="section-subtitle">II.3 Flujograma: Crédito Hipotecario — Proceso Post-Aprobación</h3>
+  <div class="flujo">
+    <div class="flujo-inicio">INICIO: Quiero adquirir un inmueble en Ecuador por CRÉDITO HIPOTECARIO</div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">1</span><span><strong>Precalificación en línea:</strong> Usa el simulador del banco para estimar cuota, monto aprobable y documentos requeridos. No compromete el crédito.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">2</span><span><strong>Presentar solicitud formal:</strong> Entregar documentación completa (en persona, correo certificado o digital). Perfil B y C: entregar vía apoderado o correo + online.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">3</span><span><strong>Avalúo bancario:</strong> El banco designa un perito avaluador propio. Costo: USD 200–400. Puede diferir del precio de venta o del precio catastral.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">4</span><span><strong>Aprobación crediticia:</strong> El comité de crédito evalúa capacidad de pago, historial buró, relación cuota/ingreso (máximo ~30–40% de los ingresos). Plazo: 15–30 días hábiles.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">5</span><span><strong>Instrumentación legal:</strong> El banco asigna su estudio jurídico para redactar el contrato de compraventa y la hipoteca. Perfil B: apoderado firma en Ecuador.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">6</span><span><strong>Firma de escrituras ante notario:</strong> Escritura de compraventa + constitución de hipoteca se firman simultáneamente. El banco desembolsa directamente al vendedor.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-paso"><div class="paso-inner"><span class="paso-num">7</span><span><strong>Inscripción en el Registro de la Propiedad:</strong> La escritura de hipoteca se inscribe en el cantón. Este paso perfecciona el crédito y la propiedad.</span></div></div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-fin">INMUEBLE A TU NOMBRE + HIPOTECA VIGENTE. Pagas cuotas mensuales según tabla de amortización.</div>
+  </div>
+</section>
+
+<!-- SECCIÓN III: COSTOS -->
+<section id="sec3">
+  <h2 class="section-title">Sección III — Costos Adicionales en Toda Adquisición</h2>
+  <div class="costos-grid">
+    <div class="costo-item"><div class="costo-nombre">Impuesto Alcabala</div><div class="costo-monto">1% del valor del inmueble</div><div class="costo-nota">Pago en Municipio antes de la escritura. Lo paga el comprador.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Derechos Registro de la Propiedad</div><div class="costo-monto">0.1%–0.3% del valor</div><div class="costo-nota">Se paga al inscribir la escritura.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Honorarios notariales</div><div class="costo-monto">USD 200–500</div><div class="costo-nota">Varía según notaría y complejidad del acto.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Certificado de gravámenes</div><div class="costo-monto">USD 5–20</div><div class="costo-nota">Imprescindible para verificar hipotecas o embargos previos.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Avalúo bancario</div><div class="costo-monto">USD 200–400</div><div class="costo-nota">Solo si hay crédito hipotecario. A veces incluido por el banco.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Contribución SOLCA</div><div class="costo-monto">0.5% del monto del crédito</div><div class="costo-nota">Solo aplica en créditos hipotecarios. Impuesto obligatorio para oncología.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Seguro desgravamen</div><div class="costo-monto">~0.03% del saldo/mes</div><div class="costo-nota">Obligatorio. Cubre saldo en caso de muerte o invalidez.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Seguro incendio y terremoto</div><div class="costo-monto">~0.02%–0.04% valor/año</div><div class="costo-nota">Obligatorio por normativa BCE. Se cobra mensualmente.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Abogado particular</div><div class="costo-monto">USD 500–1,500</div><div class="costo-nota">No obligatorio por ley pero muy recomendado, especialmente para Perfiles B y C.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Notaría en exterior + apostilla (Perfiles B, C)</div><div class="costo-monto">EUR 80–300 aprox.</div><div class="costo-nota">Variable según país. España: notaría EUR 60–100 + apostilla EUR 30–50 en Ministerio de Justicia.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Tasa servicio CJ (solo remates)</div><div class="costo-monto">USD 6.80 por postura</div><div class="costo-nota">1.7% del SBU. Se paga al registrar cada postura. Las mejoras están exentas.</div></div>
+    <div class="costo-item"><div class="costo-nombre">Impuesto predial anual</div><div class="costo-monto">Variable por municipio</div><div class="costo-nota">Anual una vez que eres propietario. Cuenca: relativamente bajo.</div></div>
+  </div>
+</section>
+
+<!-- SECCIÓN IV: DIAGRAMA MAESTRO -->
+<section id="sec4">
+  <h2 class="section-title">Sección IV — Diagrama Maestro de Decisión</h2>
+  <p style="margin-bottom:24px;">Este flujograma integra ambas vías (remate + crédito) y los tres perfiles para que puedas identificar tu ruta óptima.</p>
+
+  <div class="flujo">
+    <div class="flujo-inicio">QUIERO ADQUIRIR UN INMUEBLE EN ECUADOR</div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-bifurca">¿Cuál es mi nacionalidad y situación?</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;width:100%;max-width:780px;margin:4px 0;">
+      <div class="bifurca-op"><span class="op-label">PERFIL A</span><br>Ecuatoriano/a residente en Ecuador</div>
+      <div class="bifurca-op"><span class="op-label">PERFIL B</span><br>Ecuatoriano/a residente en el exterior (cualquier país)</div>
+      <div class="bifurca-op"><span class="op-label">PERFIL C</span><br>Extranjero/a (no ecuatoriano), en cualquier parte del mundo</div>
+    </div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-bifurca">¿Qué tipo de adquisición busco?</div>
+    <div class="flujo-bifurca-grid">
+      <div class="bifurca-op"><span class="op-label">VÍA A: REMATE JUDICIAL</span><br>Busco precio por debajo del mercado. Tengo capital o acceso rápido a crédito.</div>
+      <div class="bifurca-op"><span class="op-label">VÍA B: CRÉDITO HIPOTECARIO</span><br>Busco proceso predecible, vivienda nueva o usada de mercado libre.</div>
+    </div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-bifurca-grid">
+      <div class="bifurca-op">
+        <span class="op-label">Sub-decisión REMATE</span><br>
+        <strong>Al contado (10% consignación):</strong> Perfiles A, B, C: transfiere fondos a BanEcuador. Ganas: pagas saldo tras auto de adjudicación.<br><br>
+        <strong>A plazo + hipotecario posterior (15% consignación):</strong> Perfil A: precalifica hipotecario antes del remate. Perfil B: Banco Pichincha Migrantes. Perfil C con visa: caso a caso. Perfil C sin visa: solo al contado.
+      </div>
+      <div class="bifurca-op">
+        <span class="op-label">Sub-decisión CRÉDITO</span><br>
+        <strong>BIESS (A y B afiliados IESS):</strong> Tasas 2.99%–8.69%. Proceso digital. Mejor opción del mercado.<br><br>
+        <strong>Miti-Miti (A, B y C con visa):</strong> Solo primera vivienda, proyectos MIT. 4.87%, 5% entrada.<br><br>
+        <strong>Hipotecario convencional (A y B):</strong> 7.5%–10.9%. Hasta 80% financiamiento. Hasta 20 años.<br><br>
+        <strong>Al contado (todos los perfiles):</strong> Sin crédito. Transferir fondos desde exterior. Escritura directa.
+      </div>
+    </div>
+    <div class="flujo-arrow">▼</div>
+    <div class="flujo-fin">ESCRITURA INSCRITA EN EL REGISTRO DE LA PROPIEDAD = INMUEBLE A TU NOMBRE EN ECUADOR</div>
+  </div>
+</section>
+
+<!-- SECCIÓN V: COMPARATIVA FINAL -->
+<section id="sec5">
+  <h2 class="section-title">Sección V — Resumen Comparativo y Recomendaciones Finales</h2>
+
+  <div class="comparativa">
+    <div class="comp-col">
+      <div class="comp-header">Vía A — Remate Judicial</div>
+      <div class="comp-body">
+        <div class="comp-row"><span class="comp-label">Tasa / Costo financiero</span><span class="comp-val">Interés legal BCE a plazo (~8–10%). Contado: sin interés.</span></div>
+        <div class="comp-row"><span class="comp-label">Entrada mínima</span><span class="comp-val">15% (a plazo) o capital total</span></div>
+        <div class="comp-row"><span class="comp-label">Disponible desde exterior</span><span class="comp-val">SÍ — 100% digital con apoderado</span></div>
+        <div class="comp-row"><span class="comp-label">Plazo de financiamiento</span><span class="comp-val">Máx. 5 años (si es a plazo)</span></div>
+        <div class="comp-row"><span class="comp-label">Acceso Perfil C sin visa</span><span class="comp-val">SÍ (solo al contado)</span></div>
+        <div class="comp-row"><span class="comp-label">Complejidad del proceso</span><span class="comp-val">Alta: requiere abogado y conocimiento legal</span></div>
+        <div class="comp-row"><span class="comp-label">Riesgo principal</span><span class="comp-val">Ocupantes, cargas ocultas, proceso impugnado</span></div>
+        <div class="comp-row"><span class="comp-label">Tiempo hasta escritura</span><span class="comp-val">2–6 meses desde el día del remate</span></div>
+      </div>
+    </div>
+    <div class="comp-col">
+      <div class="comp-header">Vía B — Crédito BIESS</div>
+      <div class="comp-body">
+        <div class="comp-row"><span class="comp-label">Tasa / Costo financiero</span><span class="comp-val">2.99%–8.69% (las más bajas del mercado)</span></div>
+        <div class="comp-row"><span class="comp-label">Entrada mínima</span><span class="comp-val">5% (Premier/Miti-Miti) — 20% regular</span></div>
+        <div class="comp-row"><span class="comp-label">Disponible desde exterior</span><span class="comp-val">SÍ — Perfiles A y B afiliados voluntarios</span></div>
+        <div class="comp-row"><span class="comp-label">Plazo de financiamiento</span><span class="comp-val">Hasta 25 años</span></div>
+        <div class="comp-row"><span class="comp-label">Acceso Perfil C sin visa</span><span class="comp-val">NO</span></div>
+        <div class="comp-row"><span class="comp-label">Complejidad del proceso</span><span class="comp-val">Media: sistema digital BIESS es ágil</span></div>
+        <div class="comp-row"><span class="comp-label">Riesgo principal</span><span class="comp-val">Mora en aportes interrumpe crédito</span></div>
+        <div class="comp-row"><span class="comp-label">Tiempo hasta escritura</span><span class="comp-val">1–3 meses desde solicitud</span></div>
+      </div>
+    </div>
+    <div class="comp-col">
+      <div class="comp-header">Vía B — Hipotecario Banca Privada</div>
+      <div class="comp-body">
+        <div class="comp-row"><span class="comp-label">Tasa / Costo financiero</span><span class="comp-val">7.5%–10.9% según banco y perfil</span></div>
+        <div class="comp-row"><span class="comp-label">Entrada mínima</span><span class="comp-val">20%–30%</span></div>
+        <div class="comp-row"><span class="comp-label">Disponible desde exterior</span><span class="comp-val">SÍ para A y B. Limitado para C.</span></div>
+        <div class="comp-row"><span class="comp-label">Plazo de financiamiento</span><span class="comp-val">Hasta 20 años</span></div>
+        <div class="comp-row"><span class="comp-label">Acceso Perfil C sin visa</span><span class="comp-val">NO en Ecuador. Comprar al contado.</span></div>
+        <div class="comp-row"><span class="comp-label">Complejidad del proceso</span><span class="comp-val">Media-alta: documentación extensa para migrantes</span></div>
+        <div class="comp-row"><span class="comp-label">Riesgo principal</span><span class="comp-val">Tasa variable, rechazo por capacidad de pago</span></div>
+        <div class="comp-row"><span class="comp-label">Tiempo hasta escritura</span><span class="comp-val">1–2 meses desde solicitud</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-subtitle">Recomendaciones por Perfil</h3>
+  <div class="rec-grid">
+    <div class="rec-card">
+      <div class="rec-perfil">A</div>
+      <h3>Ecuatoriano/a en Ecuador</h3>
+      <p>Evalúa primero BIESS si eres afiliado (tasas imbatibles), luego Miti-Miti si es primera vivienda. Para inversión o segunda propiedad, estudia remates activos en la plataforma del CJ.</p>
+    </div>
+    <div class="rec-card">
+      <div class="rec-perfil">B</div>
+      <h3>Ecuatoriano/a en el Exterior</h3>
+      <p>Abre cuenta en Banco Pichincha, afíliate al IESS como voluntario si aún no lo has hecho, obtén el poder apostillado en tu país de residencia y designa un apoderado. Puedes participar en remates y solicitar crédito hipotecario para migrantes de forma remota.</p>
+    </div>
+    <div class="rec-card">
+      <div class="rec-perfil">C</div>
+      <h3>Extranjero/a (no ecuatoriano)</h3>
+      <p>La ruta más eficiente es comprar al contado. Si planeas residir en Ecuador, tramita primero la visa de residencia para acceder al sistema financiero local y ampliar tus opciones de financiamiento.</p>
+    </div>
+  </div>
+
+  <div class="alerta" style="margin-top:32px;">
+    <strong>Aviso Legal:</strong> Documento elaborado con fines informativos. No constituye asesoría legal formal. Tasas y condiciones verificadas a abril 2026.
+  </div>
+</section>
+
+<footer>
+  <p><strong>Ab. Byron Molina | LexEC Pro | Cuenca, Ecuador | Abril 2026</strong></p>
+  <p style="margin-top:8px; color:#b2ebf2;">Guía Práctica Inversión Inmobiliaria Ecuador 2026 — Todos los derechos reservados</p>
+</footer>
+
+</body>
+</html>
