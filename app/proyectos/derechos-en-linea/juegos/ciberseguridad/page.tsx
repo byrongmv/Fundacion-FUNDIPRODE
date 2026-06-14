@@ -22,6 +22,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ShieldCheck,
   Scale,
@@ -185,6 +186,11 @@ export default function JuegoCiberseguridad() {
     return (
       <div className={s.scope}>
         <div className={s.wrap}>
+          <div className={`${s.topbar} ${s.reveal} ${s.d1}`}>
+            <Link href="/proyectos/derechos-en-linea" className={s.btnGhost}>
+              <ArrowLeft size={18} aria-hidden /> Volver a Derechos en Línea
+            </Link>
+          </div>
           <header className={`${s.panel} ${s.hero} ${s.reveal} ${s.d1}`}>
             <Brackets />
             <p className={`${s.hudLabel} ${s.lema}`}>
@@ -318,6 +324,9 @@ export default function JuegoCiberseguridad() {
                 <button className={s.btnGhost} onClick={volverInicio}>
                   <ArrowLeft size={18} aria-hidden /> Elegir otra misión
                 </button>
+                <Link href="/proyectos/derechos-en-linea" className={s.btnGhost}>
+                  Salir a Derechos en Línea
+                </Link>
               </div>
             </div>
           </div>
@@ -337,9 +346,14 @@ export default function JuegoCiberseguridad() {
       <div className={s.wrap}>
         {/* Barra superior: volver + progreso 1..5 */}
         <div className={`${s.topbar} ${s.reveal} ${s.d1}`}>
-          <button className={s.btnGhost} onClick={volverInicio}>
-            <ArrowLeft size={18} aria-hidden /> Misiones
-          </button>
+          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+            <Link href="/proyectos/derechos-en-linea" className={s.btnGhost}>
+              <ArrowLeft size={18} aria-hidden /> Derechos en Línea
+            </Link>
+            <button className={s.btnGhost} onClick={volverInicio}>
+              Misiones
+            </button>
+          </div>
           <div
             className={s.pasos}
             role="img"
