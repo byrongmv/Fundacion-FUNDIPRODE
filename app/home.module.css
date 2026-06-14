@@ -1,14 +1,16 @@
 /* =============================================================================
-   Home — sección "Nuestros Proyectos" unificada al diseño tech/HUD.
-   Mismos tokens y patrones que la Sala de Juicios: fondo #06283D con
-   degradados y rejilla, marcos angulares (corner-brackets), glows verde/azul,
-   dorado para realces, Poppins/Inter. Cuadrícula lista para crecer.
+   Home — diseño tech/HUD azul profundo unificado.
+   Tokens y patrones compartidos con la Sala de Juicios y Derechos en Línea:
+   fondo #06283D, marcos angulares (corner-brackets), glows verde/azul, dorado
+   para realces, Poppins/Inter. Contraste claro sobre oscuro.
    ========================================================================== */
 
-.proyectos {
+.home {
   --hud-bg: #06283d;
   --hud-bg-2: #041d2c;
+  --hud-bg-3: #0a3550;
   --verde: #4d8f6b;
+  --verde-dark: #2e6b4f;
   --azul: #0089fe;
   --oro: #c99a3a;
   --oro-claro: #e0b73e;
@@ -17,6 +19,438 @@
   --linea: rgba(120, 190, 230, 0.16);
 
   position: relative;
+  color: var(--txt);
+  background-color: var(--hud-bg);
+  font-family: var(--font-body, "Inter"), system-ui, sans-serif;
+}
+
+/* Botones HUD reutilizables */
+.btnPrimario,
+.btnOro,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.9rem 1.8rem;
+  min-height: 52px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+.btnPrimario {
+  color: #042016;
+  background: linear-gradient(135deg, var(--verde), var(--verde-dark));
+  border: 1px solid color-mix(in srgb, var(--verde) 60%, transparent);
+  box-shadow: 0 0 20px rgba(77, 143, 107, 0.35);
+}
+.btnOro {
+  color: var(--hud-bg);
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+  border: 1px solid color-mix(in srgb, var(--oro) 60%, transparent);
+  box-shadow: 0 0 20px rgba(201, 154, 58, 0.35);
+}
+.btnPrimario:hover,
+.btnOro:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+.btnPrimario:focus-visible,
+.btnOro:focus-visible,
+.btnGhost:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   HERO principal
+--------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 8rem 1rem;
+  text-align: center;
+  background:
+    radial-gradient(circle 420px at 12% 8%, rgba(0, 137, 254, 0.2), transparent 70%),
+    radial-gradient(circle 420px at 88% 92%, rgba(77, 143, 107, 0.18), transparent 70%),
+    linear-gradient(165deg, var(--hud-bg) 0%, var(--hud-bg-2) 100%);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 25%, transparent 78%);
+  opacity: 0.4;
+}
+.heroInner {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+.heroTitulo {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  color: var(--txt);
+  text-shadow: 0 0 40px rgba(0, 137, 254, 0.3);
+}
+.heroLogo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.heroLogo img {
+  border-radius: 9999px;
+  box-shadow: 0 0 36px rgba(201, 154, 58, 0.32);
+  border: 2px solid color-mix(in srgb, var(--oro) 40%, transparent);
+}
+.heroEti {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  margin-bottom: 2rem;
+}
+.heroSub {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  line-height: 1.25;
+  color: var(--txt);
+  margin-bottom: 1.25rem;
+}
+.heroDesc {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.6;
+  color: var(--txt-soft);
+}
+.heroBotones {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+@media (min-width: 640px) {
+  .heroBotones {
+    flex-direction: row;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Sección genérica clara-sobre-oscuro
+--------------------------------------------------------------------------- */
+.seccion {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 6rem 1rem;
+}
+.seccionAlt {
+  background: linear-gradient(180deg, var(--hud-bg-2) 0%, var(--hud-bg) 100%);
+}
+.contenedor {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.head {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.head h2 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  letter-spacing: -0.01em;
+  color: var(--txt);
+  margin-bottom: 0.8rem;
+}
+.head h2 b {
+  color: var(--verde);
+  text-shadow: 0 0 22px rgba(77, 143, 107, 0.45);
+}
+.head p {
+  max-width: 38rem;
+  margin: 0 auto;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--txt-soft);
+}
+.head p .resalte {
+  color: var(--oro-claro);
+  font-weight: 600;
+}
+
+/* Panel HUD genérico con corner-brackets */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(10, 53, 80, 0.5), rgba(8, 40, 62, 0.62));
+  border: 1px solid var(--linea);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.panel::before {
+  top: 9px;
+  left: 9px;
+  border-top: 2px solid color-mix(in srgb, var(--azul) 70%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--azul) 70%, transparent);
+}
+.panel::after {
+  bottom: 9px;
+  right: 9px;
+  border-bottom: 2px solid color-mix(in srgb, var(--verde) 70%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--verde) 70%, transparent);
+}
+
+/* Rejilla de features */
+.tresCol {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 5rem;
+}
+@media (min-width: 768px) {
+  .tresCol {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.featureCard {
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.featureCard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--azul) 45%, transparent);
+  box-shadow: 0 12px 30px rgba(2, 14, 23, 0.45), 0 0 20px rgba(0, 137, 254, 0.16);
+}
+.featureIcono {
+  font-size: 2.6rem;
+  margin-bottom: 1.1rem;
+}
+.featureCard h3 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--txt);
+  margin-bottom: 0.7rem;
+}
+.featureCard p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--txt-soft);
+}
+
+/* Guías de aprendizaje (personajes) */
+.subHead {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  text-align: center;
+  color: var(--txt);
+  margin-bottom: 2.5rem;
+}
+.guiaCard {
+  padding: 1.8rem;
+  text-align: center;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.guiaCard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--oro) 50%, transparent);
+  box-shadow: 0 12px 30px rgba(2, 14, 23, 0.45), 0 0 22px rgba(201, 154, 58, 0.2);
+}
+.guiaImg {
+  position: relative;
+  height: 11rem;
+  width: 11rem;
+  margin: 0 auto 1.3rem;
+}
+.guiaImg::after {
+  content: "";
+  position: absolute;
+  inset: 12% 12% 8%;
+  z-index: -1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(0, 137, 254, 0.25), transparent 70%);
+  filter: blur(6px);
+}
+.guiaCard h4 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--oro-claro);
+  margin-bottom: 0.5rem;
+}
+.guiaCard p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--txt-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   Quiénes somos
+--------------------------------------------------------------------------- */
+.cita {
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-left: 4px solid var(--oro);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+}
+.cita p {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--txt);
+}
+.cita strong {
+  color: var(--oro-claro);
+}
+.presidente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  padding: 1.8rem;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .presidente {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+.presidenteAvatar {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 9999px;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--hud-bg);
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+  box-shadow: 0 0 18px rgba(201, 154, 58, 0.3);
+}
+.presidente h3 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--txt);
+}
+.presidenteCargo {
+  color: var(--oro-claro);
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin-bottom: 0.8rem;
+}
+.presidenteContacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--txt-soft);
+}
+@media (min-width: 640px) {
+  .presidenteContacto {
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+}
+.presidenteContacto a {
+  color: var(--txt-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.presidenteContacto a:hover {
+  color: var(--azul);
+}
+
+/* ---------------------------------------------------------------------------
+   Footer
+--------------------------------------------------------------------------- */
+.footer {
+  background: var(--hud-bg-2);
+  border-top: 1px solid var(--linea);
+  padding: 3.5rem 1rem;
+}
+.footerInner {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+.footerTop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) {
+  .footerTop {
+    flex-direction: row;
+  }
+}
+.footerLogo img {
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+.footerLogo:hover img {
+  opacity: 1;
+}
+.footerNav {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.9rem;
+}
+.footerNav a {
+  color: var(--txt-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footerNav a:hover {
+  color: var(--txt);
+}
+.footerNav a:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 3px;
+}
+.footerCopy {
+  border-top: 1px solid var(--linea);
+  padding-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--txt-soft);
+  opacity: 0.7;
+}
+
+/* ===========================================================================
+   Sección "Nuestros Proyectos" (ya unificada en el paso anterior)
+   =========================================================================== */
+.proyectos {
+  position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: 6rem 1rem;
@@ -24,10 +458,7 @@
     radial-gradient(ellipse 75% 55% at 12% 0%, rgba(0, 137, 254, 0.16), transparent 58%),
     radial-gradient(ellipse 70% 55% at 92% 25%, rgba(77, 143, 107, 0.15), transparent 55%),
     linear-gradient(180deg, var(--hud-bg) 0%, var(--hud-bg-2) 100%);
-  color: var(--txt);
-  font-family: var(--font-body, "Inter"), system-ui, sans-serif;
 }
-
 .proyectos::before {
   content: "";
   position: absolute;
@@ -40,42 +471,15 @@
   mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 82%);
   opacity: 0.45;
 }
-
 .wrap {
   max-width: 72rem;
   margin: 0 auto;
 }
-
-.head {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-.head h2 {
-  font-family: var(--font-title, "Poppins"), sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
-  letter-spacing: -0.01em;
-  color: var(--txt);
-  margin-bottom: 0.7rem;
-}
-.head h2 b {
-  color: var(--verde);
-  text-shadow: 0 0 22px rgba(77, 143, 107, 0.45);
-}
-.head p {
-  max-width: 36rem;
-  margin: 0 auto;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--txt-soft);
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
   gap: 1.25rem;
 }
-
 .card {
   position: relative;
   display: flex;
@@ -100,8 +504,6 @@
   outline: 3px solid var(--azul);
   outline-offset: 3px;
 }
-
-/* Corner-brackets HUD */
 .card::before,
 .card::after {
   content: "";
@@ -129,7 +531,6 @@
 .card:focus-visible::after {
   border-color: var(--oro-claro);
 }
-
 .proximoFila {
   display: flex;
   justify-content: flex-end;
@@ -146,7 +547,6 @@
   padding: 0.22rem 0.6rem;
   border-radius: 9999px;
 }
-
 .logoBox {
   position: relative;
   height: 5rem;
@@ -158,7 +558,6 @@
   border: 1px solid var(--linea);
   box-shadow: 0 4px 16px rgba(2, 14, 23, 0.4);
 }
-
 .nombre {
   font-family: var(--font-title, "Poppins"), sans-serif;
   font-weight: 700;
@@ -168,7 +567,6 @@
   color: var(--txt);
   margin-bottom: 0.5rem;
 }
-
 .desc {
   font-size: 0.86rem;
   line-height: 1.55;
@@ -176,7 +574,6 @@
   color: var(--txt-soft);
   margin-bottom: 1.2rem;
 }
-
 .ver {
   margin-top: auto;
   display: inline-flex;
@@ -199,7 +596,9 @@
   filter: brightness(1.07);
 }
 
-/* Revelado escalonado */
+/* ---------------------------------------------------------------------------
+   Revelado escalonado + movimiento reducido
+--------------------------------------------------------------------------- */
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -222,7 +621,12 @@
 @media (prefers-reduced-motion: reduce) {
   .card,
   .ver,
-  .reveal {
+  .reveal,
+  .featureCard,
+  .guiaCard,
+  .btnPrimario,
+  .btnOro,
+  .btnGhost {
     transition: none;
     animation: none;
   }
@@ -231,7 +635,11 @@
     transform: none;
   }
   .card:hover,
-  .card:focus-visible {
+  .card:focus-visible,
+  .featureCard:hover,
+  .guiaCard:hover,
+  .btnPrimario:hover,
+  .btnOro:hover {
     transform: none;
   }
 }
