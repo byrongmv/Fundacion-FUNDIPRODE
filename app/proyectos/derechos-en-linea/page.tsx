@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import ModulosMooc from "./ModulosMooc";
 import SalaJuegos from "./SalaJuegos";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
@@ -150,6 +151,9 @@ export default function DerechosEnLineaPage() {
         </div>
       </section>
 
+      {/* ===== MÓDULOS MOOC (cursos integrados, sin paso extra) ===== */}
+      <ModulosMooc />
+
       {/* ===== SALA DE JUICIOS (juegos interactivos) ===== */}
       <SalaJuegos />
 
@@ -162,12 +166,6 @@ export default function DerechosEnLineaPage() {
             Aprende, practica y certifica tu conocimiento.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
-            <Link
-              href="/proyectos/derechos-en-linea/moocs"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-3 rounded-full transition-all duration-200 shadow-md hover:scale-105 active:scale-95"
-            >
-              Ver todos los módulos →
-            </Link>
             <Link
               href="/agenda?proyecto=derechos-en-linea"
               className="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-8 py-3 rounded-full transition-all duration-200 shadow-md hover:scale-105 active:scale-95"

@@ -1,0 +1,383 @@
+/* =============================================================================
+   Módulos MOOC — sección de cursos de "Derechos en Línea", integrada en la
+   página del proyecto. Estética tech/HUD coherente con la Sala de Juicios.
+   Paleta oficial del Manual de Marca FUNDIPRODE. Tipografía Poppins/Inter.
+   La restricción Premium real se aplica en el visor; aquí es presentación.
+   ========================================================================== */
+
+.seccion {
+  --hud-bg: #06283d;
+  --hud-bg-2: #041d2c;
+  --hud-bg-3: #0a3550;
+  --verde: #4d8f6b;
+  --azul: #0089fe;
+  --oro: #c99a3a;
+  --oro-claro: #e0b73e;
+  --txt: #eef6fb;
+  --txt-soft: #9fc0d6;
+  --linea: rgba(120, 190, 230, 0.16);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 5.5rem 1rem 5rem;
+  background:
+    radial-gradient(ellipse 75% 55% at 85% 0%, rgba(77, 143, 107, 0.16), transparent 58%),
+    radial-gradient(ellipse 70% 55% at 8% 30%, rgba(0, 137, 254, 0.15), transparent 55%),
+    linear-gradient(195deg, var(--hud-bg-2) 0%, var(--hud-bg) 55%, var(--hud-bg-2) 100%);
+  color: var(--txt);
+  font-family: var(--font-body, "Inter"), system-ui, sans-serif;
+}
+
+/* Rejilla HUD de baja opacidad */
+.seccion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 82%);
+  opacity: 0.45;
+}
+
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+/* ---------- Encabezado ---------- */
+.head {
+  text-align: center;
+  margin-bottom: 1.6rem;
+}
+
+.eti {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  border: 1px solid color-mix(in srgb, var(--oro) 45%, transparent);
+  border-radius: 9999px;
+  padding: 0.35rem 0.95rem;
+  background: rgba(201, 154, 58, 0.08);
+}
+
+.head h2 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  letter-spacing: -0.01em;
+  margin: 1rem 0 0.6rem;
+  color: var(--txt);
+}
+
+.head h2 b {
+  color: var(--azul);
+  text-shadow: 0 0 22px rgba(0, 137, 254, 0.45);
+}
+
+.head p {
+  max-width: 34rem;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--txt-soft);
+}
+
+/* ---------- Leyenda de acceso ---------- */
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.6rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--linea);
+}
+
+.badgeLibre {
+  color: var(--verde);
+  background: rgba(77, 143, 107, 0.12);
+  border-color: color-mix(in srgb, var(--verde) 45%, transparent);
+}
+
+.badgePremium {
+  color: var(--oro-claro);
+  background: rgba(201, 154, 58, 0.1);
+  border-color: color-mix(in srgb, var(--oro) 45%, transparent);
+}
+
+/* ---------- Lista de módulos ---------- */
+.lista {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.modulo {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.6rem;
+  background: linear-gradient(180deg, rgba(10, 53, 80, 0.5), rgba(8, 40, 62, 0.62));
+  border: 1px solid var(--linea);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.modulo:hover {
+  border-color: color-mix(in srgb, var(--azul) 45%, transparent);
+  box-shadow: 0 12px 34px rgba(2, 14, 23, 0.45), 0 0 22px rgba(0, 137, 254, 0.16);
+}
+
+/* Corner-brackets HUD */
+.modulo::before,
+.modulo::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.modulo::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid color-mix(in srgb, var(--azul) 70%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--azul) 70%, transparent);
+}
+.modulo::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid color-mix(in srgb, var(--verde) 70%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--verde) 70%, transparent);
+}
+
+/* Cabecera del módulo */
+.modHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.modIndex {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--hud-bg);
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+  border-radius: 8px;
+  box-shadow: 0 0 16px rgba(201, 154, 58, 0.3);
+}
+
+.modIcono {
+  flex-shrink: 0;
+  font-size: 1.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.4));
+}
+
+.modNombre {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.25;
+  margin: 0 0 0.3rem;
+  color: var(--txt);
+}
+
+.modDesc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--txt-soft);
+  margin: 0;
+}
+
+/* ---------- Fila de niveles ---------- */
+.niveles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .niveles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.nivel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  text-align: center;
+  min-height: 76px;
+  padding: 0.7rem 0.5rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.nivel:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* Nivel accesible (libre o premium activo) */
+.nivelLibre {
+  color: #042016;
+  background: linear-gradient(135deg, var(--verde) 0%, #3d7a59 100%);
+  border: 1px solid color-mix(in srgb, var(--verde) 55%, transparent);
+  box-shadow: 0 0 16px rgba(77, 143, 107, 0.3);
+}
+.nivelLibre:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(2, 14, 23, 0.4), 0 0 20px rgba(77, 143, 107, 0.45);
+}
+
+/* Nivel bloqueado (Premium, sin acceso): nuevo diseño, conserva candado */
+.nivelLock {
+  color: var(--txt-soft);
+  background: rgba(4, 21, 33, 0.5);
+  border: 1px dashed color-mix(in srgb, var(--oro) 45%, transparent);
+}
+.nivelLock:hover {
+  transform: translateY(-3px);
+  border-color: var(--oro-claro);
+  box-shadow: 0 8px 20px rgba(2, 14, 23, 0.4), 0 0 18px rgba(201, 154, 58, 0.22);
+}
+
+.nivelNum {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.nivelLock .candado {
+  color: var(--oro-claro);
+}
+
+.nivelAud {
+  font-family: var(--font-body, "Inter"), sans-serif;
+  font-weight: 500;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  opacity: 0.9;
+}
+.nivelLibre .nivelAud {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Etiqueta "Premium" mini en la esquina del nivel bloqueado */
+.miniPremium {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-family: var(--font-body, "Inter"), sans-serif;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+}
+
+/* ---------- Pie: CTA Premium ---------- */
+.pie {
+  margin-top: 2.2rem;
+  text-align: center;
+}
+
+.piePremium {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--hud-bg);
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  min-height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+  box-shadow: 0 0 20px rgba(201, 154, 58, 0.35);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+.piePremium:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+}
+.piePremium:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.pieNota {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--txt-soft);
+}
+
+/* ---------- Revelado escalonado ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: subirMod 0.6s ease forwards;
+}
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.13s; }
+.d3 { animation-delay: 0.21s; }
+.d4 { animation-delay: 0.29s; }
+.d5 { animation-delay: 0.37s; }
+.d6 { animation-delay: 0.45s; }
+
+@keyframes subirMod {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modulo,
+  .nivel,
+  .piePremium,
+  .reveal {
+    transition: none;
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .nivelLibre:hover,
+  .nivelLock:hover,
+  .piePremium:hover {
+    transform: none;
+  }
+}
