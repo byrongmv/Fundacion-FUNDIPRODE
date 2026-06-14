@@ -43,9 +43,12 @@ const JUEGOS: Juego[] = [
     categoria: "Niñez y adolescencia",
     titulo: "Guardianes NNA",
     descripcion:
-      "Los derechos de niñas, niños y adolescentes, explicados para jugarse y defenderse.",
-    chips: ["Próximamente"],
-    disponible: false,
+      "Los derechos de niñas, niños y adolescentes, explicados para jugarse y defenderse. De la niñez al liderazgo.",
+    chips: ["4 niveles", "20 casos", "6 a +18 años"],
+    href: "/proyectos/derechos-en-linea/juegos/nna",
+    imagen: `${IMG}/Pax.png`,
+    alt: "Pax, el mensajero de la paz, personaje del juego",
+    disponible: true,
   },
   {
     slug: "genero-laboral",
