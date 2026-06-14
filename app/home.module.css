@@ -1,0 +1,237 @@
+/* =============================================================================
+   Home — sección "Nuestros Proyectos" unificada al diseño tech/HUD.
+   Mismos tokens y patrones que la Sala de Juicios: fondo #06283D con
+   degradados y rejilla, marcos angulares (corner-brackets), glows verde/azul,
+   dorado para realces, Poppins/Inter. Cuadrícula lista para crecer.
+   ========================================================================== */
+
+.proyectos {
+  --hud-bg: #06283d;
+  --hud-bg-2: #041d2c;
+  --verde: #4d8f6b;
+  --azul: #0089fe;
+  --oro: #c99a3a;
+  --oro-claro: #e0b73e;
+  --txt: #eef6fb;
+  --txt-soft: #9fc0d6;
+  --linea: rgba(120, 190, 230, 0.16);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 6rem 1rem;
+  background:
+    radial-gradient(ellipse 75% 55% at 12% 0%, rgba(0, 137, 254, 0.16), transparent 58%),
+    radial-gradient(ellipse 70% 55% at 92% 25%, rgba(77, 143, 107, 0.15), transparent 55%),
+    linear-gradient(180deg, var(--hud-bg) 0%, var(--hud-bg-2) 100%);
+  color: var(--txt);
+  font-family: var(--font-body, "Inter"), system-ui, sans-serif;
+}
+
+.proyectos::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 82%);
+  opacity: 0.45;
+}
+
+.wrap {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.head h2 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  letter-spacing: -0.01em;
+  color: var(--txt);
+  margin-bottom: 0.7rem;
+}
+.head h2 b {
+  color: var(--verde);
+  text-shadow: 0 0 22px rgba(77, 143, 107, 0.45);
+}
+.head p {
+  max-width: 36rem;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--txt-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--txt);
+  background: linear-gradient(180deg, rgba(10, 53, 80, 0.5), rgba(8, 40, 62, 0.62));
+  border: 1px solid var(--linea);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-5px);
+  border-color: color-mix(in srgb, var(--oro) 50%, transparent);
+  box-shadow: 0 14px 38px rgba(2, 14, 23, 0.55), 0 0 24px rgba(0, 137, 254, 0.2);
+  outline: none;
+}
+.card:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* Corner-brackets HUD */
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  transition: border-color 0.28s ease;
+}
+.card::before {
+  top: 9px;
+  left: 9px;
+  border-top: 2px solid color-mix(in srgb, var(--azul) 75%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--azul) 75%, transparent);
+}
+.card::after {
+  bottom: 9px;
+  right: 9px;
+  border-bottom: 2px solid color-mix(in srgb, var(--verde) 75%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--verde) 75%, transparent);
+}
+.card:hover::before,
+.card:focus-visible::before,
+.card:hover::after,
+.card:focus-visible::after {
+  border-color: var(--oro-claro);
+}
+
+.proximoFila {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.4rem;
+}
+.badgeProximo {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--oro-claro);
+  background: rgba(201, 154, 58, 0.1);
+  border: 1px solid color-mix(in srgb, var(--oro) 45%, transparent);
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.logoBox {
+  position: relative;
+  height: 5rem;
+  width: 5rem;
+  margin: 0 auto 1.1rem;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--linea);
+  box-shadow: 0 4px 16px rgba(2, 14, 23, 0.4);
+}
+
+.nombre {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--txt);
+  margin-bottom: 0.5rem;
+}
+
+.desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--txt-soft);
+  margin-bottom: 1.2rem;
+}
+
+.ver {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #042016;
+  padding: 0.65rem 1rem;
+  min-height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--verde), #3d7a59);
+  box-shadow: 0 0 16px rgba(77, 143, 107, 0.32);
+  transition: gap 0.2s ease, filter 0.2s ease;
+}
+.card:hover .ver {
+  gap: 0.7rem;
+  filter: brightness(1.07);
+}
+
+/* Revelado escalonado */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: subirHome 0.6s ease forwards;
+}
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.12s; }
+.d3 { animation-delay: 0.19s; }
+.d4 { animation-delay: 0.26s; }
+.d5 { animation-delay: 0.33s; }
+.d6 { animation-delay: 0.40s; }
+
+@keyframes subirHome {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .ver,
+  .reveal {
+    transition: none;
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
+}

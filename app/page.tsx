@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import s from "./home.module.css";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -218,34 +219,36 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          PROYECTOS
+          PROYECTOS (diseño tech/HUD)
       =================================================== */}
-      <section id="proyectos" className="py-24 px-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-4 tracking-tight">
-            Nuestros Proyectos
-          </h2>
-          <p className="text-center text-gray-600 mb-14 max-w-2xl mx-auto leading-relaxed">
-            Seis iniciativas diseñadas para transformar la educación en derechos
-            en el Ecuador.
-          </p>
+      <section id="proyectos" className={s.proyectos}>
+        <div className={s.wrap}>
+          <div className={`${s.head} ${s.reveal} ${s.d1}`}>
+            <h2>
+              Nuestros <b>Proyectos</b>
+            </h2>
+            <p>
+              Seis iniciativas diseñadas para transformar la educación en
+              derechos en el Ecuador.
+            </p>
+          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {proyectos.map((p) => (
-              <div
-                key={p.nombre}
-                className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                {p.proximo && (
-                  <div className="flex justify-end mb-2">
-                    <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full">
-                      Próximamente
+          <div className={s.grid}>
+            {proyectos.map((p, i) => {
+              const delay = [s.d1, s.d2, s.d3, s.d4, s.d5, s.d6][i] ?? s.d6;
+              return (
+                <Link
+                  key={p.nombre}
+                  href={p.href}
+                  className={`${s.card} ${s.reveal} ${delay}`}
+                  aria-label={`Ver proyecto ${p.nombre}`}
+                >
+                  {p.proximo && (
+                    <span className={s.proximoFila}>
+                      <span className={s.badgeProximo}>Próximamente</span>
                     </span>
-                  </div>
-                )}
-
-                <div className="flex justify-center mb-5">
-                  <div className="relative h-20 w-20 bg-gray-50 rounded-xl shadow-sm overflow-hidden">
+                  )}
+                  <span className={s.logoBox}>
                     <Image
                       src={p.imagen}
                       alt={p.nombre}
@@ -253,23 +256,15 @@ export default function HomePage() {
                       sizes="80px"
                       className="object-contain p-1"
                     />
-                  </div>
-                </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">
-                  {p.nombre}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-5">
-                  {p.descripcion}
-                </p>
-                <Link
-                  href={p.href}
-                  className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-600 text-sm font-semibold transition-colors group"
-                >
-                  Ver proyecto
-                  <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                  </span>
+                  <h3 className={s.nombre}>{p.nombre}</h3>
+                  <p className={s.desc}>{p.descripcion}</p>
+                  <span className={s.ver}>
+                    Ver proyecto <span aria-hidden="true">→</span>
+                  </span>
                 </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
