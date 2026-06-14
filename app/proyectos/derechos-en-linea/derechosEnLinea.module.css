@@ -1,0 +1,506 @@
+/* =============================================================================
+   Página "Derechos en Línea" — unificación al diseño tech/HUD azul profundo.
+   Mismos tokens y patrones que la Sala de Juicios y los Módulos MOOC:
+   fondo #06283D con degradados y rejilla, marcos angulares (corner-brackets),
+   glows verde/azul, dorado para realces, Poppins/Inter.
+   Solo afecta a hero, redes, niveles, CTA, contacto y pie (ModulosMooc y
+   SalaJuegos traen su propio estilo HUD).
+   ========================================================================== */
+
+.pagina {
+  --hud-bg: #06283d;
+  --hud-bg-2: #041d2c;
+  --hud-bg-3: #0a3550;
+  --verde: #4d8f6b;
+  --verde-dark: #2e6b4f;
+  --azul: #0089fe;
+  --oro: #c99a3a;
+  --oro-claro: #e0b73e;
+  --txt: #eef6fb;
+  --txt-soft: #9fc0d6;
+  --linea: rgba(120, 190, 230, 0.16);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--txt);
+  font-family: var(--font-body, "Inter"), system-ui, sans-serif;
+  background-color: var(--hud-bg);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 12% 0%, rgba(0, 137, 254, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 95% 8%, rgba(77, 143, 107, 0.15), transparent 55%),
+    linear-gradient(180deg, var(--hud-bg-2) 0%, var(--hud-bg) 22%, var(--hud-bg) 100%);
+}
+
+/* Rejilla HUD global de baja opacidad */
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 50% at 50% 0%, #000 25%, transparent 75%);
+  opacity: 0.4;
+}
+
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+/* Corner-brackets HUD reutilizables (esquina sup-izq y esquina inf-der) */
+.panel {
+  position: relative;
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.panel::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid color-mix(in srgb, var(--azul) 70%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--azul) 70%, transparent);
+}
+.panel::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid color-mix(in srgb, var(--verde) 70%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--verde) 70%, transparent);
+}
+
+/* ---------- HERO / cabecera ---------- */
+.hero {
+  padding: 3.5rem 1rem 3rem;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azul);
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: color 0.2s ease, gap 0.2s ease;
+}
+.volver:hover {
+  color: var(--txt);
+  gap: 0.6rem;
+}
+
+.heroCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 1.8rem;
+  background: linear-gradient(180deg, rgba(10, 53, 80, 0.5), rgba(8, 40, 62, 0.62));
+  border: 1px solid var(--linea);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+@media (min-width: 768px) {
+  .heroCard {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+}
+
+.logoBox {
+  flex-shrink: 0;
+  position: relative;
+  height: 7rem;
+  width: 7rem;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--oro) 45%, transparent);
+  box-shadow: 0 0 24px rgba(201, 154, 58, 0.22);
+}
+
+.eti {
+  display: inline-block;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--oro-claro);
+  margin-bottom: 0.5rem;
+}
+
+.heroTitulo {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6rem;
+  color: var(--txt);
+}
+.heroTitulo span {
+  color: var(--verde);
+  text-shadow: 0 0 24px rgba(77, 143, 107, 0.45);
+}
+
+.heroLema {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--txt);
+  margin-bottom: 0.6rem;
+}
+
+.heroDesc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--txt-soft);
+  max-width: 38rem;
+}
+
+/* ---------- Redes sociales ---------- */
+.redes {
+  padding: 1.4rem 1rem;
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  background: rgba(4, 21, 33, 0.4);
+}
+.redesInner {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.redesTitulo {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--txt-soft);
+}
+.red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--txt);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  min-height: 40px;
+  border-radius: 9999px;
+  background: rgba(120, 190, 230, 0.08);
+  border: 1px solid var(--linea);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.red svg {
+  width: 1rem;
+  height: 1rem;
+}
+.red:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--azul) 55%, transparent);
+  box-shadow: 0 0 16px rgba(0, 137, 254, 0.25);
+}
+.red:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* ---------- Niveles de Aprendizaje ---------- */
+.niveles {
+  padding: 5rem 1rem;
+}
+.seccionHead {
+  text-align: center;
+  margin-bottom: 2.6rem;
+}
+.seccionHead h2 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  letter-spacing: -0.01em;
+  color: var(--txt);
+  margin-bottom: 0.6rem;
+}
+.seccionHead p {
+  max-width: 34rem;
+  margin: 0 auto;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--txt-soft);
+}
+
+.nivelesGrid {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (min-width: 640px) {
+  .nivelesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.nivelCard {
+  padding: 1.5rem;
+  background: linear-gradient(180deg, rgba(10, 53, 80, 0.5), rgba(8, 40, 62, 0.62));
+  border: 1px solid var(--linea);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.nivelCard:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--azul) 45%, transparent);
+  box-shadow: 0 12px 30px rgba(2, 14, 23, 0.45), 0 0 20px rgba(0, 137, 254, 0.16);
+}
+
+.nivelTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.8rem;
+}
+.nivelTopIzq {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.nivelNum {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--hud-bg);
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+  border-radius: 8px;
+  box-shadow: 0 0 14px rgba(201, 154, 58, 0.3);
+}
+.nivelNombre {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--txt);
+}
+.badgeRec {
+  flex-shrink: 0;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--hud-bg);
+  background: var(--verde);
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+.nivelDesc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--txt-soft);
+  margin-bottom: 0.9rem;
+}
+.badgeAcceso {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--linea);
+}
+.gratuito {
+  color: var(--verde);
+  background: rgba(77, 143, 107, 0.12);
+  border-color: color-mix(in srgb, var(--verde) 45%, transparent);
+}
+.premium {
+  color: var(--oro-claro);
+  background: rgba(201, 154, 58, 0.1);
+  border-color: color-mix(in srgb, var(--oro) 45%, transparent);
+}
+
+/* ---------- CTA "¿Listo para comenzar?" ---------- */
+.cta {
+  padding: 5rem 1rem;
+}
+.ctaCard {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: linear-gradient(180deg, rgba(10, 53, 80, 0.5), rgba(8, 40, 62, 0.66));
+  border: 1px solid var(--linea);
+  clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+}
+.ctaCard h2 {
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--txt);
+  margin-bottom: 0.8rem;
+}
+.ctaCard p {
+  max-width: 34rem;
+  margin: 0 auto 2rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--txt-soft);
+}
+.ctaBotones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+.btnPrimario,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.8rem 1.6rem;
+  min-height: 48px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+.btnPrimario {
+  color: #042016;
+  background: linear-gradient(135deg, var(--verde), var(--verde-dark));
+  border: 1px solid color-mix(in srgb, var(--verde) 60%, transparent);
+  box-shadow: 0 0 18px rgba(77, 143, 107, 0.32);
+}
+.btnPrimario:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+}
+.btnGhost {
+  color: var(--txt);
+  background: transparent;
+  border: 1.5px solid color-mix(in srgb, var(--azul) 55%, transparent);
+}
+.btnGhost:hover {
+  transform: translateY(-2px);
+  background: rgba(0, 137, 254, 0.1);
+}
+.btnPrimario:focus-visible,
+.btnGhost:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------- Contacto ---------- */
+.contacto {
+  padding: 2.5rem 1rem;
+  border-top: 1px solid var(--linea);
+  background: rgba(4, 21, 33, 0.4);
+}
+.contactoInner {
+  max-width: 64rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .contactoInner {
+    flex-direction: row;
+  }
+}
+.contactoTexto {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--txt);
+}
+.btnContacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-title, "Poppins"), sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #042016;
+  text-decoration: none;
+  padding: 0.65rem 1.3rem;
+  min-height: 44px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+  box-shadow: 0 0 16px rgba(201, 154, 58, 0.3);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.btnContacto:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.btnContacto:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------- Pie legal ---------- */
+.pie {
+  padding: 1.6rem 1rem;
+  text-align: center;
+}
+.pie p {
+  font-size: 0.75rem;
+  color: var(--txt-soft);
+  opacity: 0.7;
+}
+
+/* ---------- Revelado escalonado ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: subirDel 0.6s ease forwards;
+}
+.d1 { animation-delay: 0.05s; }
+.d2 { animation-delay: 0.14s; }
+.d3 { animation-delay: 0.23s; }
+
+@keyframes subirDel {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .nivelCard,
+  .red,
+  .btnPrimario,
+  .btnGhost,
+  .btnContacto,
+  .volver {
+    transition: none;
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .nivelCard:hover,
+  .red:hover,
+  .btnPrimario:hover,
+  .btnGhost:hover,
+  .btnContacto:hover {
+    transform: none;
+  }
+}
