@@ -42,3 +42,6 @@ next-env.d.ts
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# Respaldo de los HTML de cursos antes del rediseño tech/HUD
+/.backup-cursos-html/

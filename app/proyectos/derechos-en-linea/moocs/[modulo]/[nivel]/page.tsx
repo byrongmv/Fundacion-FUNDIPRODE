@@ -70,8 +70,8 @@ export default function ModuloViewer({
   // Spinner mientras Clerk carga o redirige
   if (!isLoaded || !isSignedIn) {
     return (
-      <div className="fixed inset-0 z-50 bg-white flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+      <div className="fixed inset-0 z-50 bg-[#06283D] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#0089FE] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -79,11 +79,11 @@ export default function ModuloViewer({
   // Módulo o nivel inválido
   if (!moduloData || !isValidNivel) {
     return (
-      <div className="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center gap-4 px-4">
-        <p className="text-gray-500">Módulo o nivel no encontrado.</p>
+      <div className="fixed inset-0 z-50 bg-[#06283D] flex flex-col items-center justify-center gap-4 px-4">
+        <p className="text-[#9FC0D6]">Módulo o nivel no encontrado.</p>
         <Link
           href="/proyectos/derechos-en-linea/moocs"
-          className="text-emerald-700 hover:underline text-sm"
+          className="text-[#0089FE] hover:underline text-sm"
         >
           ← Volver a los módulos
         </Link>
@@ -96,13 +96,13 @@ export default function ModuloViewer({
   const iframeSrc = `${JUEGOS}/${moduloData.archivo}-nivel-${nivelNum}.html`;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-white">
+    <div className="fixed inset-0 z-50 flex flex-col bg-[#06283D]">
 
-      {/* ── Header mínimo ── */}
-      <header className="flex items-center gap-3 px-4 h-12 bg-emerald-900 text-white flex-shrink-0">
+      {/* ── Header mínimo (tech/HUD) ── */}
+      <header className="flex items-center gap-3 px-4 h-12 bg-[#041d2c] text-[#EEF6FB] border-b border-[#0089FE]/30 flex-shrink-0">
         <Link
           href="/proyectos/derechos-en-linea/moocs"
-          className="flex items-center gap-1 text-emerald-300 hover:text-white text-sm font-medium transition-colors flex-shrink-0"
+          className="flex items-center gap-1 text-[#0089FE] hover:text-white text-sm font-medium transition-colors flex-shrink-0"
         >
           <svg
             className="w-4 h-4"
@@ -116,11 +116,11 @@ export default function ModuloViewer({
           Volver
         </Link>
 
-        <div className="w-px h-5 bg-emerald-700 flex-shrink-0" />
+        <div className="w-px h-5 bg-white/15 flex-shrink-0" />
 
         <div className="flex-1 min-w-0 flex items-center gap-2">
           <span className="text-sm font-semibold truncate">{moduloData.nombre}</span>
-          <span className="hidden sm:inline bg-emerald-700 text-emerald-200 text-xs px-2 py-0.5 rounded-full flex-shrink-0">
+          <span className="hidden sm:inline bg-white/10 text-[#9FC0D6] border border-white/10 text-xs px-2 py-0.5 rounded-full flex-shrink-0">
             Nivel {nivelNum} — {NIVEL_LABEL[nivelStr]}
           </span>
         </div>
@@ -141,26 +141,26 @@ export default function ModuloViewer({
           allow="fullscreen"
         />
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center gap-6 px-4 bg-gray-50">
-          <div className="bg-white rounded-2xl border border-amber-200 p-8 max-w-sm w-full text-center shadow-sm">
+        <div className="flex-1 flex flex-col items-center justify-center gap-6 px-4 bg-[#06283D]">
+          <div className="bg-[#0a3550]/60 rounded-2xl border border-[#C9A227]/40 p-8 max-w-sm w-full text-center shadow-[0_0_30px_rgba(2,14,23,0.5)]">
             <div className="text-5xl mb-4">🔒</div>
-            <h2 className="text-xl font-bold text-gray-900 mb-2">Contenido Premium</h2>
-            <p className="text-gray-500 text-sm leading-relaxed mb-1">
+            <h2 className="text-xl font-bold text-[#EEF6FB] mb-2">Contenido Premium</h2>
+            <p className="text-[#9FC0D6] text-sm leading-relaxed mb-1">
               Activa Premium para acceder a este nivel.
             </p>
-            <p className="text-gray-400 text-xs mb-6">
+            <p className="text-[#9FC0D6]/70 text-xs mb-6">
               Nivel {nivelNum} — {NIVEL_LABEL[nivelStr]}
             </p>
             <div className="flex flex-col gap-3">
               <Link
                 href="/pago"
-                className="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors shadow-sm"
+                className="bg-gradient-to-br from-[#E0B73E] to-[#C9A227] text-[#06283D] font-semibold px-6 py-3 rounded-xl transition-all hover:brightness-110 shadow-[0_0_20px_rgba(201,154,58,0.35)]"
               >
                 Ver planes Premium →
               </Link>
               <Link
                 href="/proyectos/derechos-en-linea/moocs"
-                className="text-gray-400 hover:text-gray-600 text-sm transition-colors"
+                className="text-[#9FC0D6] hover:text-white text-sm transition-colors"
               >
                 ← Volver a los módulos
               </Link>
