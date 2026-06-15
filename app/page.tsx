@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import h from "./destacadoHud.module.css";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -231,45 +232,74 @@ export default function HomePage() {
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {proyectos.map((p) => (
-              <div
-                key={p.nombre}
-                className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-              >
-                {p.proximo && (
-                  <div className="flex justify-end mb-2">
-                    <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full">
-                      Próximamente
-                    </span>
-                  </div>
-                )}
+            {proyectos.map((p) => {
+              const destacado = p.href === "/proyectos/derechos-en-linea";
 
-                <div className="flex justify-center mb-5">
-                  <div className="relative h-20 w-20 bg-gray-50 rounded-xl shadow-sm overflow-hidden">
-                    <Image
-                      src={p.imagen}
-                      alt={p.nombre}
-                      fill
-                      sizes="80px"
-                      className="object-contain p-1"
-                    />
-                  </div>
-                </div>
-                <h3 className="text-base font-bold text-gray-900 mb-2">
-                  {p.nombre}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-5">
-                  {p.descripcion}
-                </p>
-                <Link
-                  href={p.href}
-                  className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-600 text-sm font-semibold transition-colors group"
+              // "Derechos en Línea": MISMO estilo tech/HUD de la Sala de Juicios
+              // (fondo azul profundo, corner-brackets, glow, acento dorado).
+              // Ocupa la misma celda de la cuadrícula: no cambia tamaño.
+              if (destacado) {
+                return (
+                  <Link key={p.nombre} href={p.href} className={h.cardHud}>
+                    <div className={h.logoBox}>
+                      <Image
+                        src={p.imagen}
+                        alt={p.nombre}
+                        fill
+                        sizes="80px"
+                        className="object-contain p-1"
+                      />
+                    </div>
+                    <h3 className={h.nombre}>{p.nombre}</h3>
+                    <p className={h.desc}>{p.descripcion}</p>
+                    <span className={h.ver}>
+                      Ver proyecto <span aria-hidden="true">→</span>
+                    </span>
+                  </Link>
+                );
+              }
+
+              // Las otras 5: estilo institucional original, sin cambios.
+              return (
+                <div
+                  key={p.nombre}
+                  className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                 >
-                  Ver proyecto
-                  <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-                </Link>
-              </div>
-            ))}
+                  {p.proximo && (
+                    <div className="flex justify-end mb-2">
+                      <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full">
+                        Próximamente
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="flex justify-center mb-5">
+                    <div className="relative h-20 w-20 bg-gray-50 rounded-xl shadow-sm overflow-hidden">
+                      <Image
+                        src={p.imagen}
+                        alt={p.nombre}
+                        fill
+                        sizes="80px"
+                        className="object-contain p-1"
+                      />
+                    </div>
+                  </div>
+                  <h3 className="text-base font-bold text-gray-900 mb-2">
+                    {p.nombre}
+                  </h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-5">
+                    {p.descripcion}
+                  </p>
+                  <Link
+                    href={p.href}
+                    className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-600 text-sm font-semibold transition-colors group"
+                  >
+                    Ver proyecto
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

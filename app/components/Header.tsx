@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useAuth, UserButton } from "@clerk/nextjs";
 import DonateModal from "./DonateModal";
+import h from "../destacadoHud.module.css";
 
 const proyectos = [
   {
@@ -82,16 +83,40 @@ export default function Header() {
                     onClick={() => setProyectosOpen(false)}
                   />
                   <div className="absolute top-full left-0 mt-2 w-56 bg-white border border-gray-100 rounded-2xl shadow-xl py-1 z-40">
-                    {proyectos.map((p) => (
-                      <Link
-                        key={p.nombre}
-                        href={p.href}
-                        onClick={() => setProyectosOpen(false)}
-                        className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
-                      >
-                        {p.nombre}
-                      </Link>
-                    ))}
+                    {proyectos.map((p) => {
+                      const destacado =
+                        p.href === "/proyectos/derechos-en-linea";
+
+                      // "Derechos en Línea": resaltado con el mismo look HUD de
+                      // su área (azul profundo, glow, corner-bracket dorado).
+                      if (destacado) {
+                        return (
+                          <Link
+                            key={p.nombre}
+                            href={p.href}
+                            onClick={() => setProyectosOpen(false)}
+                            className={h.enlaceHud}
+                          >
+                            <span className={h.estrella} aria-hidden="true">
+                              ✦
+                            </span>
+                            {p.nombre}
+                          </Link>
+                        );
+                      }
+
+                      // Resto de proyectos: estilo institucional del menú.
+                      return (
+                        <Link
+                          key={p.nombre}
+                          href={p.href}
+                          onClick={() => setProyectosOpen(false)}
+                          className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-emerald-50 hover:text-emerald-800 transition-colors"
+                        >
+                          {p.nombre}
+                        </Link>
+                      );
+                    })}
                   </div>
                 </>
               )}
