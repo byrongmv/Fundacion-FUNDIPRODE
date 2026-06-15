@@ -22,6 +22,8 @@ type Juego = {
   imagen?: string;
   alt?: string;
   disponible: boolean;
+  /** Señal de bloqueo Premium parcial (Nivel 1 gratis; niveles 2-4 Premium) */
+  premium?: boolean;
 };
 
 // Para añadir un juego nuevo, agrega un objeto aquí (la cuadrícula se ajusta sola).
@@ -55,9 +57,13 @@ const JUEGOS: Juego[] = [
     categoria: "Género y trabajo",
     titulo: "Igualdad en juego",
     descripcion:
-      "Derechos de género en el entorno laboral: igualdad, acoso y no discriminación.",
-    chips: ["Próximamente"],
-    disponible: false,
+      "Derechos de género en el entorno laboral: igualdad, acoso, maternidad y no discriminación. Nivel 1 gratis; niveles avanzados Premium.",
+    chips: ["4 niveles", "20 casos", "Nivel 1 gratis"],
+    href: "/proyectos/derechos-en-linea/juegos/genero-laboral",
+    imagen: `${IMG}/Themis.png`,
+    alt: "Themis, la defensora, personaje del juego",
+    disponible: true,
+    premium: true,
   },
   {
     slug: "ambiental",
@@ -109,10 +115,17 @@ export default function SalaJuegos() {
                   key={j.slug}
                   href={j.href}
                   className={`${s.card} ${s.reveal} ${delay}`}
-                  aria-label={`Jugar ${j.titulo}. Categoría ${j.categoria}.`}
+                  aria-label={`Jugar ${j.titulo}. Categoría ${j.categoria}.${
+                    j.premium ? " Nivel 1 gratis; niveles 2 a 4 Premium." : ""
+                  }`}
                 >
                   <span className={s.thumb}>
                     <span className={s.halo} aria-hidden />
+                    {j.premium && (
+                      <span className={s.premiumBadge}>
+                        <Lock size={11} aria-hidden /> Niveles 2-4 Premium
+                      </span>
+                    )}
                     {j.imagen && (
                       <Image
                         src={j.imagen}
