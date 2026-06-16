@@ -1,0 +1,111 @@
+/* =============================================================================
+   "Tus Guías de Aprendizaje" — efectos visuales pro.
+   Sección INSTITUCIONAL: fondo claro y verdes del Manual de Marca
+   (--color-primary #4D8F6B, verde sol #E1FAB8). NADA de HUD/azul aquí.
+   Solo se AÑADEN efectos; el tamaño, textos y estructura no cambian.
+   ========================================================================== */
+
+.card {
+  position: relative;
+  overflow: visible;
+}
+
+/* ---------- Spotlight que sigue el cursor (verde sol, sutil) ---------- */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem; /* = rounded-2xl, para no desbordar las esquinas */
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(225, 250, 184, 0.55),
+    rgba(225, 250, 184, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card:hover::before {
+  opacity: 1;
+}
+
+/* El contenido (avatar, textos) queda por encima del spotlight */
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Avatar: flote + glow verde al hover ---------- */
+.avatar {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+/* Resplandor verde detrás del avatar */
+.avatar::after {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(77, 143, 107, 0.5),
+    rgba(77, 143, 107, 0) 70%
+  );
+  filter: blur(14px);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Dispositivos con cursor: el efecto vive en el hover */
+@media (hover: hover) {
+  .card:hover .avatar {
+    transform: translateY(-10px) scale(1.06);
+  }
+  .card:hover .avatar::after {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* Táctil (sin cursor que seguir): flote permanente sutil + glow base,
+   y refuerzo del glow al tocar */
+@media (hover: none) {
+  .avatar {
+    animation: flote 3.2s ease-in-out infinite;
+  }
+  .avatar::after {
+    opacity: 0.55;
+    transform: scale(1.06);
+  }
+  .card:active .avatar::after {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes flote {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Accesibilidad: sin movimiento para quien lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .avatar,
+  .avatar::after {
+    transition: none;
+    animation: none;
+  }
+  .card:hover .avatar {
+    transform: none;
+  }
+}
