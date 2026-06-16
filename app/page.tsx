@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import h from "./destacadoHud.module.css";
+import GuiasAprendizaje from "./components/GuiasAprendizaje";
+import ConoceFundiprode from "./components/ConoceFundiprode";
+import HeroPlasma from "./components/HeroPlasma";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -55,12 +58,12 @@ export default function HomePage() {
       {/* ===================================================
           HERO
       =================================================== */}
-      <section className="relative bg-gradient-to-br from-emerald-600 via-emerald-800 to-emerald-950 text-white py-32 px-4 overflow-hidden">
-        {/* Decorative blobs */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-500/10 rounded-full -translate-x-1/2 -translate-y-1/2 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-900/30 rounded-full translate-x-1/2 translate-y-1/2 blur-3xl pointer-events-none" />
+      <section className="relative bg-[#143626] text-white py-32 px-4 overflow-hidden">
+        {/* Fondo animado: corriente de luz verde (WebGL, versión sobria).
+            Degrada a estático en móvil / sin WebGL / reduced-motion. */}
+        <HeroPlasma />
 
-        <div className="relative max-w-4xl mx-auto text-center">
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
           <h1 className="text-5xl sm:text-7xl font-extrabold mb-4 tracking-tight drop-shadow-lg">
             FUNDIPRODE
           </h1>
@@ -105,6 +108,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ===================================================
+          CONOCE FUNDIPRODE (Container Scroll 3D)
+      =================================================== */}
+      <ConoceFundiprode />
 
       {/* ===================================================
           PLATAFORMA
@@ -156,65 +164,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <h3 className="text-2xl font-bold text-center text-gray-900 mb-10 tracking-tight">
-            Tus Guías de Aprendizaje
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="border border-emerald-200 rounded-2xl p-6 text-center hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400 transition-all duration-300">
-              <div className="relative h-44 w-44 mx-auto mb-5">
-                <Image
-                  src={`${IMG}/Pax.png`}
-                  alt="Pax — el ave de la justicia"
-                  fill
-                  sizes="176px"
-                  className="object-contain"
-                />
-              </div>
-              <h4 className="text-lg font-bold text-emerald-700 mb-2">Pax</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                El ave de la justicia. Tu compañero en el viaje hacia el
-                conocimiento de los derechos. Pax te guía con sabiduría y
-                valentía por cada módulo.
-              </p>
-            </div>
-
-            <div className="border border-emerald-200 rounded-2xl p-6 text-center hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400 transition-all duration-300">
-              <div className="relative h-44 w-44 mx-auto mb-5">
-                <Image
-                  src={`${IMG}/Themis.png`}
-                  alt="Themis — diosa de la ley"
-                  fill
-                  sizes="176px"
-                  className="object-contain"
-                />
-              </div>
-              <h4 className="text-lg font-bold text-emerald-700 mb-2">
-                Themis
-              </h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                La diosa de la ley y la justicia. Themis te enseña los
-                principios fundamentales del derecho con rigor, claridad y
-                vocación pedagógica.
-              </p>
-            </div>
-
-            <div className="border border-emerald-200 rounded-2xl p-6 text-center hover:shadow-xl hover:-translate-y-1 hover:border-emerald-400 transition-all duration-300">
-              <div className="relative h-44 w-44 mx-auto mb-5">
-                <Image
-                  src={`${IMG}/Thot.png`}
-                  alt="Thot — dios del conocimiento"
-                  fill
-                  sizes="176px"
-                  className="object-contain"
-                />
-              </div>
-              <h4 className="text-lg font-bold text-emerald-700 mb-2">Thot</h4>
-              <p className="text-gray-600 text-sm leading-relaxed">
-                El dios del conocimiento y la escritura. Thot transforma
-                conceptos complejos en aprendizaje claro, práctico y memorable.
-              </p>
-            </div>
-          </div>
+          <GuiasAprendizaje />
         </div>
       </section>
 

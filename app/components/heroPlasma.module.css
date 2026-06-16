@@ -1,0 +1,46 @@
+/* =============================================================================
+   Fondo animado del hero "FUNDIPRODE" — corriente de luz verde (WebGL).
+   Versión SOBRIA: líneas onduladas lentas, bajo contraste, base verde profunda.
+   Colores 100% del Manual de Marca FUNDIPRODE:
+     #143626 (verde profundo oscurecido, base)  #2E6B4F (verde profundo)
+     #4D8F6B (verde FUNDIPRODE)                  #E1FAB8 (verde sol, acento)
+   El canvas solo se pinta en escritorio capaz; en móvil / sin WebGL /
+   datos reducidos se muestra el degradado de respaldo (.wrap), sin GPU.
+   ========================================================================== */
+
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  /* Degradado de respaldo: mismo look que el shader, cero GPU.
+     Se ve en móvil, si no hay WebGL, o mientras el canvas carga. */
+  background: radial-gradient(125% 95% at 50% 0%, #2e6b4f 0%, #1d4633 48%, #143626 100%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+/* El canvas solo aparece (fundido) cuando el shader está activo y dibujado. */
+.canvas[data-active="true"] {
+  opacity: 1;
+}
+
+/* Scrim de legibilidad: oscurece el centro (tras el texto) y los bordes
+   superior/inferior, garantizando contraste del texto blanco pase lo que
+   pase con la animación. Va POR ENCIMA del canvas y por DEBAJO del texto. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 58% at 50% 50%, rgba(8, 28, 20, 0.55) 0%, rgba(8, 28, 20, 0.22) 48%, rgba(8, 28, 20, 0) 82%),
+    linear-gradient(180deg, rgba(8, 28, 20, 0.40) 0%, rgba(8, 28, 20, 0) 28%, rgba(8, 28, 20, 0) 68%, rgba(8, 28, 20, 0.48) 100%);
+}
