@@ -45,3 +45,10 @@ next-env.d.ts
 
 # Respaldo de los HTML de cursos antes del rediseño tech/HUD
 /.backup-cursos-html/
+
+# Configuración MCP: contiene la GEMINI_API_KEY, no debe subirse al repo
+/.mcp.json
+
+# Configuración de Claude: puede contener tokens, no debe subirse al repo
+/.claude.json
+.claude.json
