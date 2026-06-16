@@ -52,3 +52,6 @@ next-env.d.ts
 # Configuración de Claude: puede contener tokens, no debe subirse al repo
 /.claude.json
 .claude.json
+
+# Herramientas de diseño instaladas (reinstalables, no son código del proyecto)
+/.claude/skills/
