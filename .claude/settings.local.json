@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "mcp__clerk__list_clerk_sdk_snippets"
-    ]
-  }
-}

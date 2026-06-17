@@ -53,5 +53,8 @@ next-env.d.ts
 /.claude.json
 .claude.json
 
+# Configuración local de herramientas MCP (puede contener claves privadas)
+/.claude/settings.local.json
+
 # Herramientas de diseño instaladas (reinstalables, no son código del proyecto)
 /.claude/skills/
