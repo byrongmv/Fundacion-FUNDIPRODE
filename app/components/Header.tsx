@@ -29,15 +29,16 @@ export default function Header() {
   return (
     <>
       <header className="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-md">
-        <div className="flex items-center justify-between w-full" style={{ minHeight: "100px", paddingLeft: 0 }}>
-          {/* Logotipo — pegado al borde izquierdo */}
+        <div className="flex items-center justify-between w-full min-h-[60px] sm:min-h-[80px] md:min-h-[100px] pr-3 sm:pr-4" style={{ paddingLeft: 0 }}>
+          {/* Logotipo — pegado al borde izquierdo. Tamaño responsivo para no
+              desbordar en móvil (antes estaba fijo a 600x100px). */}
           <Link href="/" className="flex items-center flex-shrink-0" style={{ margin: 0, padding: 0 }}>
             <Image
               src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/nuevo%20logo%20fundiprode.png"
               alt="FUNDIPRODE"
               width={600}
               height={100}
-              style={{ width: "600px", height: "100px", objectFit: "contain", display: "block" }}
+              className="block w-auto h-11 sm:h-16 md:h-[100px] max-w-[60vw] object-contain"
               priority
             />
           </Link>
@@ -147,7 +148,7 @@ export default function Header() {
             {/* Botón Donar — siempre visible */}
             <button
               onClick={() => setDonateOpen(true)}
-              className="bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+              className="inline-flex items-center justify-center min-h-[44px] bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
             >
               💛 <span className="hidden sm:inline">Donar</span>
             </button>
@@ -159,13 +160,13 @@ export default function Header() {
               <>
                 <Link
                   href="/sign-in"
-                  className="hidden sm:inline-flex text-sm font-medium text-emerald-700 hover:text-emerald-900 border-2 border-emerald-600 hover:border-emerald-800 px-3 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+                  className="hidden sm:inline-flex items-center justify-center min-h-[44px] text-sm font-medium text-emerald-700 hover:text-emerald-900 border-2 border-emerald-600 hover:border-emerald-800 px-3 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
                 >
                   Acceso Gratuito
                 </Link>
                 <Link
                   href="/pago"
-                  className="text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
+                  className="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
                 >
                   Premium ★
                 </Link>
@@ -174,7 +175,7 @@ export default function Header() {
 
             {/* Toggle menú móvil */}
             <button
-              className="md:hidden text-gray-600 hover:text-gray-900 p-1"
+              className="md:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-gray-600 hover:text-gray-900"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Menú"
             >
@@ -250,14 +251,14 @@ export default function Header() {
                 <Link
                   href="/sign-in"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center text-sm font-medium text-emerald-700 border border-emerald-600 px-3 py-2 rounded-lg"
+                  className="flex-1 inline-flex items-center justify-center min-h-[44px] text-center text-sm font-medium text-emerald-700 border border-emerald-600 px-3 py-2 rounded-lg"
                 >
                   Acceso Gratuito
                 </Link>
                 <Link
                   href="/pago"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 text-center text-sm font-semibold bg-emerald-600 text-white px-3 py-2 rounded-lg"
+                  className="flex-1 inline-flex items-center justify-center min-h-[44px] text-center text-sm font-semibold bg-emerald-600 text-white px-3 py-2 rounded-lg"
                 >
                   Premium ★
                 </Link>

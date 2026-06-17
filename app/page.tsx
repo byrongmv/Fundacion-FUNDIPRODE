@@ -240,7 +240,7 @@ export default function HomePage() {
               />
             </Link>
 
-            <nav className="flex gap-8 text-sm text-gray-400">
+            <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400">
               <Link href="/" className="hover:text-white transition-colors">
                 Inicio
               </Link>

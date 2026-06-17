@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import s from "./carruselProyectos.module.css";
@@ -192,6 +192,25 @@ export default function CarruselProyectos({
     setActivo((prev) => (prev + delta + TOTAL) % TOTAL);
   }, []);
 
+  // Swipe táctil para móvil: arrastrar el dedo navega entre proyectos.
+  // Se guarda el X inicial y, al soltar, se compara con un umbral. El gesto
+  // pausa el autoplay (vía `foco`) y se reanuda al terminar. No interfiere
+  // con el scroll vertical (solo reacciona a desplazamientos horizontales).
+  const touchX = useRef<number | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchX.current = e.touches[0].clientX;
+    setFoco(true);
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    const UMBRAL = 40; // px mínimos para contar como swipe
+    if (dx <= -UMBRAL) rotar(1); // arrastrar hacia la izquierda → siguiente
+    else if (dx >= UMBRAL) rotar(-1); // hacia la derecha → anterior
+    touchX.current = null;
+    setFoco(false);
+  };
+
   // Navegación con teclado (flechas izquierda/derecha).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -247,6 +266,8 @@ export default function CarruselProyectos({
       onMouseLeave={() => setHover(false)}
       onFocus={() => setFoco(true)}
       onBlur={() => setFoco(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
     >
       {/* Capa(s) de imagen de fondo gigante — opcional, una por proyecto.
           Solo se renderiza si existe el archivo correspondiente. */}
