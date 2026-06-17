@@ -1,0 +1,26 @@
+FONDOS DEL CARRUSEL "NUESTROS PROYECTOS"
+========================================
+
+Coloca aquí las 6 imágenes de fondo del carrusel 3D. Se conectan SOLAS
+cuando el archivo existe (no hay que editar código). Si una falta, ese
+proyecto muestra el texto gigante en su lugar.
+
+NOMBRES EXACTOS (uno por proyecto) — sin tildes, en minúsculas:
+
+  derechos.jpg     -> Derechos en Línea (MOOCs)   (azul HUD #06283D)
+  escuela.jpg      -> Escuela Itinerante          (verde #4D8F6B)
+  mueve.jpg        -> Mueve y Emprende 360°        (dorado #C99A3A)
+  yanapay.jpg      -> Yanapay Digital              (azul digital #0089FE)
+  mediacion.jpg    -> Centro de Mediación          (verde oscuro #2E6B4F)
+  guardianes.jpg   -> Guardianes                   (azul profundo #0B3D5C)
+
+FORMATOS ACEPTADOS: .jpg, .jpeg, .png o .webp
+(ej. "yanapay.webp" también funciona; se detecta por el nombre antes del punto)
+
+RECOMENDACIONES:
+- Horizontal 16:9 (ej. 1920x1080).
+- Sobrias/atmosféricas, en el tono de color de cada proyecto.
+- Van DETRÁS de las tarjetas al 28% de opacidad, así que deja el centro
+  despejado y sin texto.
+
+Tras copiar los archivos, recarga la página principal (/) y aparecerán.

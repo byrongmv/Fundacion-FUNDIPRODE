@@ -1,58 +1,58 @@
+import fs from "fs";
+import path from "path";
 import Link from "next/link";
 import Image from "next/image";
-import h from "./destacadoHud.module.css";
 import GuiasAprendizaje from "./components/GuiasAprendizaje";
 import ConoceFundiprode from "./components/ConoceFundiprode";
 import HeroPlasma from "./components/HeroPlasma";
+import CarruselProyectos from "./components/CarruselProyectos";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
-const proyectos = [
-  {
-    nombre: "Derechos en Línea (MOOCs)",
-    imagen: `${IMG}/Logo%20proyecto%20derechos%20en%20linea.jpeg`,
-    descripcion: "Cursos online interactivos sobre derechos ciudadanos.",
-    href: "/proyectos/derechos-en-linea",
-    proximo: false,
-  },
-  {
-    nombre: "Escuela Itinerante",
-    imagen: `${IMG}/Logo%20Proyecto%20Escuela%20Itinerante%20de%20Derechos.jpeg`,
-    descripcion: "Formación jurídica presencial en comunidades rurales.",
-    href: "/proyectos/escuela-itinerante",
-    proximo: false,
-  },
-  {
-    nombre: "Mueve y Emprende 360°",
-    imagen: `${IMG}/Logo%20Proyecto%20Mueve.jpeg`,
-    descripcion: "Emprendimiento, derechos laborales y cultura de paz.",
-    href: "/proyectos/mueve-emprende",
-    proximo: false,
-  },
-  {
-    nombre: "Yanapay Digital",
-    imagen: `${IMG}/Logo%20Proyecto%20Yanapay%20Digital.jpeg`,
-    descripcion: "Apoyo digital y acceso a justicia para comunidades vulnerables.",
-    href: "/proyectos/yanapay-digital",
-    proximo: false,
-  },
-  {
-    nombre: "Centro de Mediación",
-    imagen: `${IMG}/Logo%20Proyecto%20Centro%20de%20Mediacion%20FUNDIPRODE.jpeg`,
-    descripcion: "Resolución alternativa de conflictos con enfoque comunitario.",
-    href: "/proyectos/centro-mediacion",
-    proximo: true,
-  },
-  {
-    nombre: "Guardianes",
-    imagen: `${IMG}/Logo%20Proyecto%20Guardianes.jpeg`,
-    descripcion: "Red de defensa de derechos en zonas rurales y periurbanas.",
-    href: "/proyectos/guardianes",
-    proximo: true,
-  },
-];
+// Detecta qué imágenes de fondo del carrusel existen en /public, por
+// convención de nombre (derechos / escuela / mueve / yanapay / mediacion /
+// guardianes, con extensión .jpg/.jpeg/.png/.webp). Si una no existe, ese
+// proyecto usa su texto gigante. Así, al copiar las imágenes basta recargar
+// la portada: no hay que tocar código.
+function leerFondosCarrusel(): Record<string, string> {
+  const slugs = [
+    "derechos",
+    "escuela",
+    "mueve",
+    "yanapay",
+    "mediacion",
+    "guardianes",
+  ];
+  const dir = path.join(
+    process.cwd(),
+    "public",
+    "Imagenes Fase 1 WEB FUNDIPRODE",
+    "fondos-carrusel",
+  );
+  const mapa: Record<string, string> = {};
+  let archivos: string[] = [];
+  try {
+    archivos = fs.readdirSync(dir);
+  } catch {
+    return mapa; // la carpeta aún no existe: sin fondos
+  }
+  for (const slug of slugs) {
+    const encontrado = archivos.find(
+      (f) =>
+        /\.(jpe?g|png|webp)$/i.test(f) &&
+        f.slice(0, f.lastIndexOf(".")).toLowerCase() === slug,
+    );
+    if (encontrado) {
+      mapa[slug] =
+        "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/fondos-carrusel/" +
+        encodeURIComponent(encontrado);
+    }
+  }
+  return mapa;
+}
 
 export default function HomePage() {
+  const fondosCarrusel = leerFondosCarrusel();
   return (
     <div className="font-sans">
       {/* ===================================================
@@ -169,90 +169,11 @@ export default function HomePage() {
       </section>
 
       {/* ===================================================
-          PROYECTOS
+          PROYECTOS — Carrusel 3D giratorio (sección oficial).
+          Reemplaza la antigua cuadrícula. La versión anterior quedó
+          respaldada en backups/page.tsx.proyectos-grid.2026-06-17.bak
       =================================================== */}
-      <section id="proyectos" className="py-24 px-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-4 tracking-tight">
-            Nuestros Proyectos
-          </h2>
-          <p className="text-center text-gray-600 mb-14 max-w-2xl mx-auto leading-relaxed">
-            Seis iniciativas diseñadas para transformar la educación en derechos
-            en el Ecuador.
-          </p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {proyectos.map((p) => {
-              const destacado = p.href === "/proyectos/derechos-en-linea";
-
-              // "Derechos en Línea": MISMO estilo tech/HUD de la Sala de Juicios
-              // (fondo azul profundo, corner-brackets, glow, acento dorado).
-              // Ocupa la misma celda de la cuadrícula: no cambia tamaño.
-              if (destacado) {
-                return (
-                  <Link key={p.nombre} href={p.href} className={h.cardHud}>
-                    <div className={h.logoBox}>
-                      <Image
-                        src={p.imagen}
-                        alt={p.nombre}
-                        fill
-                        sizes="80px"
-                        className="object-contain p-1"
-                      />
-                    </div>
-                    <h3 className={h.nombre}>{p.nombre}</h3>
-                    <p className={h.desc}>{p.descripcion}</p>
-                    <span className={h.ver}>
-                      Ver proyecto <span aria-hidden="true">→</span>
-                    </span>
-                  </Link>
-                );
-              }
-
-              // Las otras 5: estilo institucional original, sin cambios.
-              return (
-                <div
-                  key={p.nombre}
-                  className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-                >
-                  {p.proximo && (
-                    <div className="flex justify-end mb-2">
-                      <span className="bg-amber-100 text-amber-700 text-xs font-semibold px-2.5 py-1 rounded-full">
-                        Próximamente
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex justify-center mb-5">
-                    <div className="relative h-20 w-20 bg-gray-50 rounded-xl shadow-sm overflow-hidden">
-                      <Image
-                        src={p.imagen}
-                        alt={p.nombre}
-                        fill
-                        sizes="80px"
-                        className="object-contain p-1"
-                      />
-                    </div>
-                  </div>
-                  <h3 className="text-base font-bold text-gray-900 mb-2">
-                    {p.nombre}
-                  </h3>
-                  <p className="text-gray-600 text-sm leading-relaxed mb-5">
-                    {p.descripcion}
-                  </p>
-                  <Link
-                    href={p.href}
-                    className="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-600 text-sm font-semibold transition-colors group"
-                  >
-                    Ver proyecto
-                    <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <CarruselProyectos fondos={fondosCarrusel} />
 
       {/* ===================================================
           QUIÉNES SOMOS

@@ -1,0 +1,338 @@
+/* =====================================================================
+   Carrusel 3D giratorio — "Nuestros Proyectos" (FUNDIPRODE)
+   Mecánica tipo TOONHUB adaptada a la marca:
+   - tarjeta central grande y nítida
+   - laterales pequeñas, desplazadas y desenfocadas
+   - fondo que cambia de color por proyecto (transición 650ms)
+   - texto gigante de fondo (nombre del proyecto)
+   El color de fondo y acento llegan por variables CSS inline:
+   --bg, --acento, --texto.
+   ===================================================================== */
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 640px;
+  padding: 4rem 1rem 5rem;
+  overflow: hidden;
+  /* Transición suave del color de fondo al rotar (≈650ms, como la referencia) */
+  background-color: var(--bg, #143626);
+  transition: background-color 650ms cubic-bezier(0.4, 0, 0.2, 1);
+  isolation: isolate;
+}
+
+/* Capa de imagen de fondo (NanoBanana, opcional). Se desvanece entre proyectos. */
+.bgImagen {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+.bgImagen[data-activa="true"] {
+  opacity: 0.28;
+}
+.bgImagen :global(img) {
+  object-fit: cover;
+}
+
+/* Velo para asegurar legibilidad sobre la imagen/fondo */
+.velo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+}
+
+/* Texto gigante de fondo (nombre del proyecto) */
+.textoFondo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+  width: 130%;
+  text-align: center;
+  font-family: var(--font-title), "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(3.5rem, 16vw, 13rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--texto, #ffffff);
+  opacity: 0.07;
+  user-select: none;
+  transition: opacity 650ms ease;
+}
+
+/* Encabezado de la sección */
+.encabezado {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto 1.5rem;
+  color: var(--texto, #ffffff);
+}
+.titulo {
+  font-family: var(--font-title), "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+}
+.subtitulo {
+  font-family: var(--font-body), "Inter", sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* Escenario 3D */
+.escenario {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  height: 420px;
+  margin: 2rem auto 0;
+  perspective: 1600px;
+  perspective-origin: 50% 45%;
+}
+
+.pista {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* Cada tarjeta-proyecto */
+.tarjeta {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 360px;
+  margin-left: -140px;
+  margin-top: -180px;
+  border-radius: 1.5rem;
+  /* Transición de la rotación/posición 3D */
+  transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 650ms ease, opacity 650ms ease;
+  transform-style: preserve-3d;
+  will-change: transform, filter, opacity;
+}
+
+/* Cuerpo de la tarjeta (central=div, laterales=button) */
+.cuerpo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  padding: 2rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.55);
+  color: var(--texto, #ffffff);
+  font-family: var(--font-body), "Inter", sans-serif;
+  text-decoration: none;
+  overflow: hidden;
+}
+/* Las laterales son botones clickeables (rotan al centro) */
+button.cuerpo {
+  cursor: pointer;
+}
+
+.logoBox {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.logoBox :global(img) {
+  object-fit: contain;
+  padding: 6px;
+}
+
+.badge {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--acento, #c99a3a);
+  color: #11261c;
+}
+
+.nombre {
+  font-family: var(--font-title), "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  margin: 1.25rem 0 0.65rem;
+}
+.desc {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin: 0 0 1.25rem;
+  flex-grow: 1;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: var(--acento, #c99a3a);
+  color: #11261c;
+  font-family: var(--font-title), "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: transform 200ms ease, filter 200ms ease;
+}
+.cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+.cta .flecha {
+  transition: transform 200ms ease;
+}
+.cta:hover .flecha {
+  transform: translateX(3px);
+}
+
+/* La línea decorativa de acento bajo el logo (solo central) */
+.acentoLinea {
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--acento, #c99a3a);
+  margin: 1rem 0 0;
+}
+
+/* ---- Botones de flecha para navegar ---- */
+.flechaNav {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--texto, #ffffff);
+  cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease;
+}
+.flechaNav:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-50%) scale(1.08);
+}
+.flechaNav:active {
+  transform: translateY(-50%) scale(0.95);
+}
+.flechaIzq {
+  left: 1rem;
+}
+.flechaDer {
+  right: 1rem;
+}
+
+/* ---- Puntos indicadores ---- */
+.dots {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background 250ms ease, width 250ms ease;
+}
+.dot[data-activo="true"] {
+  width: 26px;
+  background: var(--acento, #c99a3a);
+}
+
+/* =====================================================================
+   RESPONSIVE / MÓVIL
+   En pantallas pequeñas el efecto 3D se simplifica: la tarjeta central
+   ocupa el ancho y las laterales se acercan y se atenúan más, evitando
+   desbordes y manteniendo el swipe/flechas usables.
+   ===================================================================== */
+@media (max-width: 768px) {
+  .escenario {
+    height: 380px;
+    perspective: 1000px;
+  }
+  .tarjeta {
+    width: 230px;
+    height: 320px;
+    margin-left: -115px;
+    margin-top: -160px;
+  }
+  .flechaNav {
+    width: 44px;
+    height: 44px;
+  }
+  .flechaIzq {
+    left: 0.4rem;
+  }
+  .flechaDer {
+    right: 0.4rem;
+  }
+  .textoFondo {
+    font-size: clamp(3rem, 22vw, 7rem);
+  }
+}
+
+/* Respeta usuarios que prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .tarjeta,
+  .bgImagen,
+  .textoFondo {
+    transition-duration: 1ms;
+  }
+}
