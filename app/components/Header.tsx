@@ -4,7 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useAuth, UserButton } from "@clerk/nextjs";
+import { useAuth, useUser, UserButton } from "@clerk/nextjs";
 import DonateModal from "./DonateModal";
 import h from "../destacadoHud.module.css";
 
@@ -22,6 +22,14 @@ const proyectos = [
 
 export default function Header() {
   const { isSignedIn } = useAuth();
+  const { user } = useUser();
+  // Admin: rol "admin" en Clerk o correo del administrador.
+  const esAdmin =
+    user?.publicMetadata?.role === "admin" ||
+    (user?.emailAddresses?.some(
+      (e) => e.emailAddress === "byrongmv@gmail.com",
+    ) ??
+      false);
   const [proyectosOpen, setProyectosOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -135,6 +143,20 @@ export default function Header() {
               Contacto
             </Link>
             <Link
+              href="/blog"
+              className="text-gray-600 hover:text-emerald-600 text-sm font-medium transition-colors"
+            >
+              Blog
+            </Link>
+            {esAdmin && (
+              <Link
+                href="/admin/blog"
+                className="text-amber-700 hover:text-amber-900 text-sm font-semibold transition-colors"
+              >
+                Admin Blog
+              </Link>
+            )}
+            <Link
               href="/agenda"
               className="text-white bg-emerald-600 hover:bg-emerald-700 text-sm font-semibold px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
             >
@@ -238,6 +260,22 @@ export default function Header() {
             >
               Contacto
             </Link>
+            <Link
+              href="/blog"
+              onClick={() => setMobileOpen(false)}
+              className="block text-gray-700 hover:text-emerald-700 py-2 text-sm font-medium"
+            >
+              Blog
+            </Link>
+            {esAdmin && (
+              <Link
+                href="/admin/blog"
+                onClick={() => setMobileOpen(false)}
+                className="block text-amber-700 hover:text-amber-900 py-2 text-sm font-semibold"
+              >
+                Admin Blog
+              </Link>
+            )}
             <Link
               href="/agenda"
               onClick={() => setMobileOpen(false)}
