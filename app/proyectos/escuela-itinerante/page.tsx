@@ -68,7 +68,10 @@ export default function EscuelaItinerantePage() {
       </section>
 
       {/* ===== VIDEO DEL PROYECTO ===== */}
-      <VideoProyecto proyecto="Escuela Itinerante" />
+      <VideoProyecto
+        proyecto="Escuela Itinerante"
+        videoUrl="https://www.youtube.com/embed/RlTKMcPK9y8"
+      />
 
       {/* ===== METODOLOGÍA ===== */}
       <section className="py-20 px-4 bg-gray-50">

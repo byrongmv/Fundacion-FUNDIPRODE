@@ -48,7 +48,10 @@ export default function GuardianesPage() {
       </section>
 
       {/* ===== VIDEO DEL PROYECTO ===== */}
-      <VideoProyecto proyecto="Guardianes" />
+      <VideoProyecto
+        proyecto="Guardianes"
+        videoUrl="https://www.youtube.com/embed/aiVRlzM84E8"
+      />
 
       {/* ===== VISIÓN ===== */}
       <section className="py-20 px-4 bg-gray-50">

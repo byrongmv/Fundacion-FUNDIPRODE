@@ -174,7 +174,10 @@ export default function HomePage() {
       {/* ===================================================
           VIDEO PLACEHOLDER
       =================================================== */}
-      <VideoProyecto proyecto="la plataforma" />
+      <VideoProyecto
+        proyecto="FUNDIPRODE"
+        videoUrl="https://www.youtube.com/embed/E8jg88Q81pA"
+      />
 
       {/* ===================================================
           PROYECTOS — Carrusel 3D giratorio (sección oficial).

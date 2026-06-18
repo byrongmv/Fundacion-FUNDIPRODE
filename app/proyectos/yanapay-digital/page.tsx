@@ -68,7 +68,10 @@ export default function YanapayDigitalPage() {
       </section>
 
       {/* ===== VIDEO DEL PROYECTO ===== */}
-      <VideoProyecto proyecto="Yanapay Digital" />
+      <VideoProyecto
+        proyecto="Yanapay Digital"
+        videoUrl="https://www.youtube.com/embed/-dc7qzk-JlQ"
+      />
 
       {/* ===== SERVICIOS ===== */}
       <section className="py-20 px-4 bg-gray-50">

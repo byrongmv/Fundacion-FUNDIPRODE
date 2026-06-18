@@ -68,7 +68,10 @@ export default function MuevEmprendePage() {
       </section>
 
       {/* ===== VIDEO DEL PROYECTO ===== */}
-      <VideoProyecto proyecto="Mueve y Emprende 360°" />
+      <VideoProyecto
+        proyecto="Mueve y Emprende 360°"
+        videoUrl="https://www.youtube.com/embed/MZI_hgbiI3g"
+      />
 
       {/* ===== EJES ===== */}
       <section className="py-20 px-4 bg-gray-50">

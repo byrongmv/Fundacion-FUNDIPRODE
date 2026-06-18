@@ -43,11 +43,15 @@ export default function AuthSidePanel({
         </p>
       </div>
 
-      {/* Placeholder de video (el real se agregará después) */}
-      <div className="aspect-video w-full max-w-md rounded-2xl border-2 border-dashed border-[#4D8F6B] bg-emerald-50/50 flex items-center justify-center text-center px-4">
-        <span className="font-[family-name:var(--font-body)] text-sm font-medium text-[#4D8F6B]">
-          [ Video de la plataforma — próximamente ]
-        </span>
+      {/* Video de la plataforma (Short vertical 9:16) */}
+      <div className="w-full max-w-[280px]">
+        <iframe
+          src="https://www.youtube.com/embed/ye7mlsXy510"
+          title="FUNDIPRODE - Derechos en Línea"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          style={{ width: "100%", aspectRatio: "9/16", borderRadius: "12px", border: "none" }}
+        />
       </div>
 
       {/* Beneficios */}

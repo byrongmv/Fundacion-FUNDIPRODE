@@ -68,7 +68,10 @@ export default async function DerechosEnLineaPage() {
       </section>
 
       {/* ===== VIDEO DEL PROYECTO ===== */}
-      <VideoProyecto proyecto="Derechos en Línea" />
+      <VideoProyecto
+        proyecto="Derechos en Línea"
+        videoUrl="https://www.youtube.com/embed/3uz1VDaGzXg"
+      />
 
       {/* ===== PROGRESO DEL USUARIO (al inicio de la sección; solo autenticados) ===== */}
       {resumen && (

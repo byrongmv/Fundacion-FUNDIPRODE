@@ -48,7 +48,10 @@ export default function CentroMediacionPage() {
       </section>
 
       {/* ===== VIDEO DEL PROYECTO ===== */}
-      <VideoProyecto proyecto="Centro de Mediación" />
+      <VideoProyecto
+        proyecto="Centro de Mediación"
+        videoUrl="https://www.youtube.com/embed/0nzPR2313yU"
+      />
 
       {/* ===== ESTADO ===== */}
       <section className="py-20 px-4 bg-gray-50">
