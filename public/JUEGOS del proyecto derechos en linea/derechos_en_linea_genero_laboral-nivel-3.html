@@ -513,6 +513,7 @@ function irArriba(){ window.scrollTo({top:0,behavior:"auto"}); }
 function renderInicio(){
   let tarjetas = NIVELES.map((nv,i)=>{
     const tot = totalJuegos(nv), hec = hechosNivel(nv), pct = Math.round(100*hec/tot);
+  if (hec >= tot && !window.__progresoGuardado && typeof window.registrarAvanceFundiprode === "function") { window.__progresoGuardado = true; window.registrarAvanceFundiprode("genero_laboral_mooc", "mooc", nv.id, 100, tot); }
     return `<button class="t-nivel" style="--acento:${nv.color}" onclick="renderNivel(${i})">
       <span class="eti">Nivel ${nv.id} · ${nv.edad}</span>
       <h2>${nv.tema}</h2>
@@ -556,6 +557,7 @@ function renderNivel(i){
     </div>`;
   }).join("");
   const tot = totalJuegos(nv), hec = hechosNivel(nv), pct = Math.round(100*hec/tot);
+  if (hec >= tot && !window.__progresoGuardado && typeof window.registrarAvanceFundiprode === "function") { window.__progresoGuardado = true; window.registrarAvanceFundiprode("genero_laboral_mooc", "mooc", nv.id, 100, tot); }
   app.innerHTML = `
   <header class="barra">
     <button class="btn-atras" onclick="window.top.location.href='/proyectos/derechos-en-linea'">&#8592; Inicio</button>
@@ -699,5 +701,6 @@ window.NIVELES = NIVELES;
   renderNivel(2);
 })();
 </script>
+<script src="/js/guardar-progreso.js"></script>
 </body>
 </html>

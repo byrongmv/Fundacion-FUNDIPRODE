@@ -6,6 +6,8 @@ import GuiasAprendizaje from "./components/GuiasAprendizaje";
 import ConoceFundiprode from "./components/ConoceFundiprode";
 import HeroPlasma from "./components/HeroPlasma";
 import CarruselProyectos from "./components/CarruselProyectos";
+import SeccionDerechosEnLinea from "./components/SeccionDerechosEnLinea";
+import VideoProyecto from "./components/VideoProyecto";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -164,9 +166,17 @@ export default function HomePage() {
             </div>
           </div>
 
+          {/* Espacio de video de la plataforma (entre Innovación y Guías) */}
+          <VideoProyecto proyecto="la plataforma" />
+
           <GuiasAprendizaje />
         </div>
       </section>
+
+      {/* ===================================================
+          DERECHOS EN LÍNEA (banner + cómo funciona)
+      =================================================== */}
+      <SeccionDerechosEnLinea />
 
       {/* ===================================================
           PROYECTOS — Carrusel 3D giratorio (sección oficial).

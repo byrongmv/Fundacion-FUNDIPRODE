@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import VideoProyecto from "@/app/components/VideoProyecto";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -65,6 +66,9 @@ export default function EscuelaItinerantePage() {
           </div>
         </div>
       </section>
+
+      {/* ===== VIDEO DEL PROYECTO ===== */}
+      <VideoProyecto proyecto="Escuela Itinerante" />
 
       {/* ===== METODOLOGÍA ===== */}
       <section className="py-20 px-4 bg-gray-50">

@@ -58,3 +58,6 @@ next-env.d.ts
 
 # Herramientas de diseño instaladas (reinstalables, no son código del proyecto)
 /.claude/skills/
+
+# Progreso de usuarios (datos personales generados en runtime, no versionar)
+/data/progreso.json

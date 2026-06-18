@@ -1,48 +1,45 @@
 import Link from "next/link";
 import Image from "next/image";
+import { auth } from "@clerk/nextjs/server";
+import { leerTodoProgreso, calcularResumen } from "@/lib/progreso";
 import ModulosMooc from "./ModulosMooc";
 import SalaJuegos from "./SalaJuegos";
+import BloqueProgresoSeccion from "./BloqueProgresoSeccion";
+import VideoProyecto from "@/app/components/VideoProyecto";
 import s from "./derechosEnLinea.module.css";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
-const niveles = [
-  {
-    numero: 1,
-    nombre: "Ciudadano Consciente",
-    descripcion: "Fundamentos constitucionales y derechos básicos del ciudadano ecuatoriano.",
-    acceso: "Gratuito",
-  },
-  {
-    numero: 2,
-    nombre: "Defensor Local",
-    descripcion: "Mecanismos de protección, acciones constitucionales y recursos legales.",
-    acceso: "Gratuito",
-  },
-  {
-    numero: 3,
-    nombre: "Activista Jurídico",
-    descripcion: "Derechos de género, laborales, ambientales y derechos digitales.",
-    acceso: "Premium",
-  },
-  {
-    numero: 4,
-    nombre: "Guardián de Derechos",
-    descripcion: "Litigio estratégico, protección de NNA y derechos de comunidades vulnerables.",
-    acceso: "Premium",
-  },
-];
+export default async function DerechosEnLineaPage() {
+  const { userId } = await auth();
 
-export default function DerechosEnLineaPage() {
+  // Resumen de progreso para el bloque de la sección (solo si hay sesión).
+  let resumen = null;
+  if (userId) {
+    const todo = await leerTodoProgreso();
+    resumen = calcularResumen(todo.filter((r) => r.userId === userId));
+  }
+
   return (
     <div className={s.pagina}>
 
       {/* ===== HERO / cabecera ===== */}
       <section className={s.hero}>
         <div className={s.wrap}>
-          <Link href="/#proyectos" className={s.volver}>
-            <span aria-hidden="true">←</span> Todos los proyectos
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/#proyectos" className={s.volver}>
+              <span aria-hidden="true">←</span> Todos los proyectos
+            </Link>
+            {/* "Mis Logros": solo para usuarios autenticados */}
+            {userId && (
+              <Link
+                href="/proyectos/derechos-en-linea/mi-perfil"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#C99A3A] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:brightness-110"
+              >
+                🏆 Mis Logros
+              </Link>
+            )}
+          </div>
           <div className={`${s.panel} ${s.heroCard} ${s.reveal} ${s.d1}`}>
             <div className={s.logoBox}>
               <Image
@@ -69,6 +66,19 @@ export default function DerechosEnLineaPage() {
           </div>
         </div>
       </section>
+
+      {/* ===== VIDEO DEL PROYECTO ===== */}
+      <VideoProyecto proyecto="Derechos en Línea" />
+
+      {/* ===== PROGRESO DEL USUARIO (al inicio de la sección; solo autenticados) ===== */}
+      {resumen && (
+        <BloqueProgresoSeccion
+          porcentaje={resumen.porcentaje}
+          nivelesCompletados={resumen.nivelesCompletados}
+          nivelesActivos={resumen.nivelesActivos}
+          insigniasObtenidas={resumen.insigniasObtenidas}
+        />
+      )}
 
       {/* ===== REDES SOCIALES ===== */}
       <section className={s.redes}>
@@ -107,38 +117,6 @@ export default function DerechosEnLineaPage() {
             </svg>
             TikTok
           </a>
-        </div>
-      </section>
-
-      {/* ===== NIVELES DE APRENDIZAJE ===== */}
-      <section className={s.niveles}>
-        <div className={s.wrap}>
-          <div className={s.seccionHead}>
-            <h2>Niveles de Aprendizaje</h2>
-            <p>Avanza a tu propio ritmo. Cada nivel está diseñado para construir sobre el anterior.</p>
-          </div>
-
-          <div className={s.nivelesGrid}>
-            {niveles.map((nivel) => (
-              <div key={nivel.numero} className={`${s.panel} ${s.nivelCard}`}>
-                <div className={s.nivelTop}>
-                  <div className={s.nivelTopIzq}>
-                    <span className={s.nivelNum}>{nivel.numero}</span>
-                    <h3 className={s.nivelNombre}>{nivel.nombre}</h3>
-                  </div>
-                  <span className={s.badgeRec}>RECOMENDADA</span>
-                </div>
-                <p className={s.nivelDesc}>{nivel.descripcion}</p>
-                <span
-                  className={`${s.badgeAcceso} ${
-                    nivel.acceso === "Gratuito" ? s.gratuito : s.premium
-                  }`}
-                >
-                  {nivel.acceso === "Premium" ? "★ Premium" : nivel.acceso}
-                </span>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

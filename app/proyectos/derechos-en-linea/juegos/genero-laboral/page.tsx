@@ -195,10 +195,31 @@ export default function JuegoGeneroLaboral() {
     setEstado({ elegida: null, acertado: null });
   }
 
+  // Guarda el progreso al completar un nivel (100%). El usuario se identifica
+  // en el servidor por la sesión de Clerk; si no hay sesión (p. ej. Nivel 1
+  // sin login), el POST responde 401 y se ignora silenciosamente.
+  function guardarProgresoNivel(indiceNivel: number) {
+    const total = NIVELES[indiceNivel].casos.length;
+    fetch("/api/progreso", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        modulo: "genero_laboral",
+        tipo: "juego",
+        nivel: indiceNivel + 1,
+        puntaje: 100,
+        totalPreguntas: total,
+        respuestasCorrectas: total,
+        completado: true,
+      }),
+    }).catch((err) => console.error("No se pudo guardar el progreso", err));
+  }
+
   function avanzar() {
     if (!nivel) return;
     if (casoIdx + 1 >= nivel.casos.length) {
       setNivelTerminado(true);
+      if (nivelIdx !== null) guardarProgresoNivel(nivelIdx);
     } else {
       setCasoIdx((c) => c + 1);
       setEstado({ elegida: null, acertado: null });
