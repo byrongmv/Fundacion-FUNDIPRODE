@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Poppins, Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import Header from "./components/Header";
+import WhatsAppButton from "./components/WhatsAppButton";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -51,6 +52,7 @@ export default function RootLayout({
         <ClerkProvider>
           <Header />
           <main className="flex-1">{children}</main>
+          <WhatsAppButton />
         </ClerkProvider>
       </body>
     </html>

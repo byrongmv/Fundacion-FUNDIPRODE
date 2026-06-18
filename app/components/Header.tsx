@@ -30,15 +30,14 @@ export default function Header() {
     <>
       <header className="bg-white border-b border-gray-100 sticky top-0 z-40 shadow-md">
         <div className="flex items-center justify-between w-full min-h-[60px] sm:min-h-[80px] md:min-h-[100px] pr-3 sm:pr-4" style={{ paddingLeft: 0 }}>
-          {/* Logotipo — pegado al borde izquierdo. Tamaño responsivo para no
-              desbordar en móvil (antes estaba fijo a 600x100px). */}
-          <Link href="/" className="flex items-center flex-shrink-0" style={{ margin: 0, padding: 0 }}>
+          {/* Logotipo circular de FUNDIPRODE (tamaño responsivo). */}
+          <Link href="/" className="flex items-center flex-shrink-0" style={{ margin: 0 }}>
             <Image
-              src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/nuevo%20logo%20fundiprode.png"
+              src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/logo%20redondo%20fundiprode.png"
               alt="FUNDIPRODE"
-              width={600}
-              height={100}
-              className="block w-auto h-11 sm:h-16 md:h-[100px] max-w-[60vw] object-contain"
+              width={120}
+              height={120}
+              className="block ml-3 sm:ml-4 h-11 w-11 sm:h-14 sm:w-14 md:h-16 md:w-16 rounded-full object-contain"
               priority
             />
           </Link>
@@ -145,13 +144,13 @@ export default function Header() {
 
           {/* Zona de acciones: Donar + Auth */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Botón Donar — siempre visible */}
-            <button
-              onClick={() => setDonateOpen(true)}
+            {/* Botón de apoyo — siempre visible, lleva a la landing /donar */}
+            <Link
+              href="/donar"
               className="inline-flex items-center justify-center min-h-[44px] bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold px-3 sm:px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95"
             >
-              💛 <span className="hidden sm:inline">Donar</span>
-            </button>
+              💛 <span className="hidden sm:inline">Apoya nuestra causa</span>
+            </Link>
 
             {/* Auth: UserButton si hay sesión, o botones de acceso */}
             {isSignedIn ? (

@@ -4,9 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import GuiasAprendizaje from "./components/GuiasAprendizaje";
 import ConoceFundiprode from "./components/ConoceFundiprode";
-import HeroPlasma from "./components/HeroPlasma";
+import HeroPrincipal from "./components/HeroPrincipal";
 import CarruselProyectos from "./components/CarruselProyectos";
 import SeccionDerechosEnLinea from "./components/SeccionDerechosEnLinea";
+import SeccionInsignias from "./components/SeccionInsignias";
+import SeccionImpacto from "./components/SeccionImpacto";
 import VideoProyecto from "./components/VideoProyecto";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
@@ -58,63 +60,62 @@ export default function HomePage() {
   return (
     <div className="font-sans">
       {/* ===================================================
-          HERO
+          HERO (nuevo diseño)
       =================================================== */}
-      <section className="relative bg-[#143626] text-white py-32 px-4 overflow-hidden">
-        {/* Fondo animado: corriente de luz verde (WebGL, versión sobria).
-            Degrada a estático en móvil / sin WebGL / reduced-motion. */}
-        <HeroPlasma />
-
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl sm:text-7xl font-extrabold mb-4 tracking-tight drop-shadow-lg">
-            FUNDIPRODE
-          </h1>
-
-          <div className="flex justify-center mb-6">
-            <Image
-              src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/logo%20redondo%20fundiprode.png"
-              alt="Logo FUNDIPRODE"
-              width={120}
-              height={120}
-              className="rounded-full shadow-2xl ring-4 ring-white/20"
-              priority
-            />
-          </div>
-
-          <p className="text-emerald-300 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-8">
-            Fundación de Difusión y Promulgación de Derechos
-          </p>
-
-          <h2 className="text-2xl sm:text-3xl font-bold mb-5 text-white leading-snug">
-            Aprende tus Derechos.&nbsp;Online.&nbsp;Interactivo.
-          </h2>
-
-          <p className="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
-            Sabes que tienes derechos, pero ¿sabes cómo aplicarlos? Esta brecha
-            frena la consolidación de una verdadera cultura de respeto.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/sign-in"
-              className="bg-white text-emerald-800 hover:bg-emerald-50 font-semibold px-8 py-4 rounded-full text-lg transition-all duration-200 shadow-lg hover:scale-105 active:scale-95"
-            >
-              Acceso Gratuito
-            </Link>
-            <Link
-              href="/pago"
-              className="bg-amber-500 hover:bg-amber-400 text-white font-semibold px-8 py-4 rounded-full text-lg transition-all duration-200 shadow-lg hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
-            >
-              Acceso Premium ★
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HeroPrincipal />
 
       {/* ===================================================
           CONOCE FUNDIPRODE (Container Scroll 3D)
       =================================================== */}
       <ConoceFundiprode />
+
+      {/* ===================================================
+          QUIÉNES SOMOS
+      =================================================== */}
+      <section id="quienes-somos" className="py-24 px-4 bg-white">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12 tracking-tight">
+            Quiénes Somos
+          </h2>
+
+          <blockquote className="bg-gradient-to-br from-emerald-50 to-emerald-100/50 border-l-4 border-emerald-600 rounded-r-2xl px-8 py-10 mb-10 shadow-sm">
+            <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
+              "Nacimos de un sueño compartido el{" "}
+              <strong className="text-emerald-800">26 de mayo de 2024</strong>{" "}
+              en la ciudad de Cuenca. FUNDIPRODE fue creada por un grupo de
+              jóvenes abogados que decidimos que ya no bastaba con mirar; era
+              momento de actuar frente a la desigualdad y el profundo
+              desconocimiento en los rincones rurales y urbanos de nuestro
+              país."
+            </p>
+          </blockquote>
+
+          <div className="border border-emerald-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm hover:shadow-md transition-all duration-300">
+            <div className="bg-gradient-to-br from-emerald-500 to-emerald-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0 shadow-md">
+              BM
+            </div>
+            <div>
+              <h3 className="font-bold text-gray-900 text-lg">
+                Mgtr. Byron Molina Vera
+              </h3>
+              <p className="text-emerald-700 font-semibold text-sm mb-3">
+                Presidente — FUNDIPRODE
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 text-sm text-gray-600">
+                <a
+                  href="mailto:byrongmv@gmail.com"
+                  className="hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
+                >
+                  ✉️ byrongmv@gmail.com
+                </a>
+                <span className="flex items-center gap-1.5">
+                  📞 099 515 8295
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ===================================================
           PLATAFORMA
@@ -166,17 +167,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Espacio de video de la plataforma (entre Innovación y Guías) */}
-          <VideoProyecto proyecto="la plataforma" />
-
           <GuiasAprendizaje />
         </div>
       </section>
 
       {/* ===================================================
-          DERECHOS EN LÍNEA (banner + cómo funciona)
+          VIDEO PLACEHOLDER
       =================================================== */}
-      <SeccionDerechosEnLinea />
+      <VideoProyecto proyecto="la plataforma" />
 
       {/* ===================================================
           PROYECTOS — Carrusel 3D giratorio (sección oficial).
@@ -186,52 +184,19 @@ export default function HomePage() {
       <CarruselProyectos fondos={fondosCarrusel} />
 
       {/* ===================================================
-          QUIÉNES SOMOS
+          DERECHOS EN LÍNEA (banner + cómo funciona)
       =================================================== */}
-      <section id="quienes-somos" className="py-24 px-4 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-12 tracking-tight">
-            Quiénes Somos
-          </h2>
+      <SeccionDerechosEnLinea />
 
-          <blockquote className="bg-gradient-to-br from-emerald-50 to-emerald-100/50 border-l-4 border-emerald-600 rounded-r-2xl px-8 py-10 mb-10 shadow-sm">
-            <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
-              "Nacimos de un sueño compartido el{" "}
-              <strong className="text-emerald-800">26 de mayo de 2024</strong>{" "}
-              en la ciudad de Cuenca. FUNDIPRODE fue creada por un grupo de
-              jóvenes abogados que decidimos que ya no bastaba con mirar; era
-              momento de actuar frente a la desigualdad y el profundo
-              desconocimiento en los rincones rurales y urbanos de nuestro
-              país."
-            </p>
-          </blockquote>
+      {/* ===================================================
+          ¿QUÉ PUEDES GANAR? (insignias)
+      =================================================== */}
+      <SeccionInsignias />
 
-          <div className="border border-emerald-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-5 shadow-sm hover:shadow-md transition-all duration-300">
-            <div className="bg-gradient-to-br from-emerald-500 to-emerald-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold flex-shrink-0 shadow-md">
-              BM
-            </div>
-            <div>
-              <h3 className="font-bold text-gray-900 text-lg">
-                Mgtr. Byron Molina Vera
-              </h3>
-              <p className="text-emerald-700 font-semibold text-sm mb-3">
-                Presidente — FUNDIPRODE
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3 text-sm text-gray-600">
-                <a
-                  href="mailto:byrongmv@gmail.com"
-                  className="hover:text-emerald-700 flex items-center gap-1.5 transition-colors"
-                >
-                  ✉️ byrongmv@gmail.com
-                </a>
-                <span className="flex items-center gap-1.5">
-                  📞 099 515 8295
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ===================================================
+          IMPACTO + TESTIMONIOS + FAQ
+      =================================================== */}
+      <SeccionImpacto />
 
       {/* ===================================================
           FOOTER

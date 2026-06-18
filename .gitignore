@@ -61,3 +61,6 @@ next-env.d.ts
 
 # Progreso de usuarios (datos personales generados en runtime, no versionar)
 /data/progreso.json
+
+# Donantes pioneros (datos personales generados en runtime, no versionar)
+/data/donantes.json
