@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import VideoProyecto from "@/app/components/VideoProyecto";
+import ImpactoProposito from "@/app/components/ImpactoProposito";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -129,6 +130,31 @@ export default function MuevEmprendePage() {
           </div>
         </div>
       </section>
+
+      {/* ===== IMPACTO Y PROPÓSITO ===== */}
+      <ImpactoProposito
+        proyecto="FUNDIPRODE Emprende"
+        icono="Rocket"
+        acento="dorado"
+        beneficia="Emprendimientos y proyectos sociales de Cuenca con potencial económico, y las comunidades donde operan, que merecen un desarrollo que respete el derecho a un ambiente sano, la seguridad y la vida digna."
+        impacta="Acompaña a los emprendimientos para que crezcan de forma sostenible y legal, integrando el enfoque de derechos desde el diseño del proyecto junto al aliado técnico Impacto Verde Corporativo, reduciendo riesgos y aumentando su legitimidad social."
+        contexto={{
+          texto:
+            "En Cuenca existe un ecosistema emprendedor activo, pero con brechas en el cumplimiento de obligaciones en materia de derechos humanos y ambientales. Muchas iniciativas prometedoras desconocen estas obligaciones, lo que limita su sostenibilidad y aceptación social.",
+        }}
+        odsPrincipales={[
+          "ODS 8 · Trabajo Decente y Crecimiento Económico",
+          "ODS 12 · Producción y Consumo Responsables",
+          "ODS 16 · Paz, Justicia e Instituciones Sólidas",
+        ]}
+        odsTransversales={[
+          "ODS 11 · Comunidades Sostenibles",
+          "ODS 13 · Acción por el Clima",
+          "ODS 17 · Alianzas",
+        ]}
+        cta="Acompañamos tu proyecto con derechos y sostenibilidad"
+        ctaHref="/contacto"
+      />
 
       {/* Pie informativo legal */}
       <div className="py-6 px-4 text-center">

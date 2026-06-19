@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import VideoProyecto from "@/app/components/VideoProyecto";
+import ImpactoProposito from "@/app/components/ImpactoProposito";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -120,6 +121,31 @@ export default function GuardianesPage() {
           </a>
         </div>
       </section>
+
+      {/* ===== IMPACTO Y PROPÓSITO ===== */}
+      <ImpactoProposito
+        proyecto="Guardianes — Gestión Responsable Comunitaria"
+        icono="ShieldCheck"
+        acento="dorado"
+        beneficia="Habitantes de las zonas urbanas de Cuenca, colectivos, instituciones y empresas que quieren participar activamente en el cuidado de su ciudad: su seguridad, su ambiente y su convivencia."
+        impacta="Transforma la actitud ciudadana pasiva en acción organizada, creando una red de guardianes urbanos conectada mediante una app y un chatbot, que articula a la ciudadanía con instituciones como ETAPA EP, EMAC EP, la Guardia Ciudadana y Bomberos."
+        contexto={{
+          texto:
+            "Ecuador atraviesa una crisis de confianza institucional: según Ipsos Ecuador, los ciudadanos declaran abiertamente su desconfianza en las instituciones públicas, indistintamente de la edad y del nivel socioeconómico. Recuperar la corresponsabilidad ciudadana es clave para fortalecer el tejido social.",
+          fuente: "Ipsos Ecuador",
+        }}
+        odsPrincipales={[
+          "ODS 11 · Ciudades y Comunidades Sostenibles",
+          "ODS 16 · Paz, Justicia e Instituciones Sólidas",
+          "ODS 17 · Alianzas para lograr los Objetivos",
+        ]}
+        odsTransversales={[
+          "ODS 3 · Salud y Bienestar",
+          "ODS 13 · Acción por el Clima",
+        ]}
+        cta="Conviértete en un Guardián de tu comunidad"
+        ctaHref="/contacto"
+      />
 
       {/* Pie informativo legal */}
       <div className="py-6 px-4 text-center">

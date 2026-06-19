@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import VideoProyecto from "@/app/components/VideoProyecto";
+import ImpactoProposito from "@/app/components/ImpactoProposito";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -116,6 +117,29 @@ export default function CentroMediacionPage() {
           </a>
         </div>
       </section>
+
+      {/* ===== IMPACTO Y PROPÓSITO ===== */}
+      <ImpactoProposito
+        proyecto="Centro de Mediación FUNDIPRODE"
+        icono="Handshake"
+        acento="verde"
+        beneficia="Familias, vecinos, comunidades, trabajadores y organizaciones de Cuenca que enfrentan conflictos y buscan resolverlos de forma rápida, justa y pacífica, sin un largo proceso judicial."
+        impacta="Acerca la justicia a las personas mediante el diálogo y la mediación, descongestiona los juzgados y fortalece una cultura de paz donde los conflictos se resuelven con acuerdos, no con confrontación."
+        contexto={{
+          dato: "650.000+",
+          texto:
+            "causas represadas existen en Ecuador. Miles de procesos que podrían resolverse por vías de diálogo esperan años en los archivos judiciales.",
+          fuente: "Primicias / Consejo de la Judicatura",
+        }}
+        odsPrincipales={[
+          "ODS 16 · Paz, Justicia e Instituciones Sólidas",
+          "ODS 10 · Reducción de las Desigualdades",
+          "ODS 11 · Comunidades Sostenibles",
+        ]}
+        odsTransversales={["ODS 5 · Igualdad de Género", "ODS 17 · Alianzas"]}
+        cta="Conoce cómo la mediación puede ayudarte"
+        ctaHref="/contacto"
+      />
 
       {/* Pie informativo legal */}
       <div className="py-6 px-4 text-center">

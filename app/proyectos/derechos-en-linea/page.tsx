@@ -6,6 +6,7 @@ import ModulosMooc from "./ModulosMooc";
 import SalaJuegos from "./SalaJuegos";
 import BloqueProgresoSeccion from "./BloqueProgresoSeccion";
 import VideoProyecto from "@/app/components/VideoProyecto";
+import ImpactoProposito from "@/app/components/ImpactoProposito";
 import s from "./derechosEnLinea.module.css";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
@@ -174,6 +175,28 @@ export default async function DerechosEnLineaPage() {
           </a>
         </div>
       </section>
+
+      {/* ===== IMPACTO Y PROPÓSITO ===== */}
+      <ImpactoProposito
+        proyecto="Derechos en Línea"
+        icono="Gamepad2"
+        acento="dorado"
+        tema="hud"
+        beneficia="Niñas, niños, adolescentes y personas adultas del Ecuador que quieren conocer y ejercer sus derechos, especialmente quienes tienen menos acceso a formación jurídica formal."
+        impacta="Convierte el aprendizaje de los derechos en una experiencia digital, interactiva y accesible con juegos, MOOCs y los guías Thot, Themis y Pax, gratuita en su primer nivel, cerrando la brecha entre tener un derecho y saber ejercerlo."
+        contexto={{
+          texto:
+            "La mayoría de las personas sabe que tiene derechos, pero desconoce cómo se aplican en su vida diaria, laboral o social. Esa brecha de conocimiento impide construir una verdadera cultura de respeto y corresponsabilidad.",
+        }}
+        odsPrincipales={[
+          "ODS 4 · Educación de Calidad",
+          "ODS 16 · Paz, Justicia e Instituciones Sólidas",
+          "ODS 10 · Reducción de las Desigualdades",
+        ]}
+        odsTransversales={["ODS 5 · Igualdad de Género", "ODS 17 · Alianzas"]}
+        cta="Empieza gratis y descubre tus derechos jugando"
+        ctaHref="/sign-up"
+      />
 
       {/* ===== Pie informativo legal ===== */}
       <div className={s.pie}>

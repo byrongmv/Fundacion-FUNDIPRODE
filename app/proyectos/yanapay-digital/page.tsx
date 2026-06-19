@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import VideoProyecto from "@/app/components/VideoProyecto";
+import ImpactoProposito from "@/app/components/ImpactoProposito";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -132,6 +133,34 @@ export default function YanapayDigitalPage() {
           </div>
         </div>
       </section>
+
+      {/* ===== IMPACTO Y PROPÓSITO ===== */}
+      <ImpactoProposito
+        proyecto="Yanapay Digital"
+        icono="Languages"
+        acento="verde"
+        beneficia="Comunidades amazónicas y rurales del Azuay y el oriente ecuatoriano, portadoras de saberes ancestrales sobre medicina tradicional, agricultura sostenible, gastronomía y cosmovisión, en riesgo de perderse."
+        impacta="Crea una plataforma intercultural donde las comunidades registran, enseñan y comparten sus saberes con herramientas digitales accesibles, defendiendo el derecho a la identidad cultural y convirtiendo el conocimiento ancestral en motor de vida digna."
+        contexto={{
+          dato: "14",
+          texto:
+            "lenguas indígenas existen en Ecuador y todas enfrentan algún grado de amenaza. Según la ONU, cada dos semanas desaparece una lengua en el mundo, llevándose un patrimonio cultural irremplazable; dos lenguas ecuatorianas ya se extinguieron.",
+          fuente:
+            "Instituto de Idiomas, Ciencias y Saberes Ancestrales — IICSA / UNESCO",
+        }}
+        odsPrincipales={[
+          "ODS 4 · Educación de Calidad",
+          "ODS 10 · Reducción de las Desigualdades",
+          "ODS 11 · Comunidades Sostenibles",
+        ]}
+        odsTransversales={[
+          "ODS 13 · Acción por el Clima",
+          "ODS 15 · Vida de Ecosistemas Terrestres",
+          "ODS 17 · Alianzas",
+        ]}
+        cta="Ayúdanos a preservar la memoria viva de nuestros pueblos"
+        ctaHref="/contacto"
+      />
 
       {/* Pie informativo legal */}
       <div className="py-6 px-4 text-center">

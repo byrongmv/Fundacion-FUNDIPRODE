@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import VideoProyecto from "@/app/components/VideoProyecto";
+import ImpactoProposito from "@/app/components/ImpactoProposito";
 
 const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
@@ -139,6 +140,34 @@ export default function EscuelaItinerantePage() {
           </div>
         </div>
       </section>
+
+      {/* ===== IMPACTO Y PROPÓSITO ===== */}
+      <ImpactoProposito
+        proyecto="Escuela Itinerante de Derechos"
+        icono="Users"
+        acento="verde"
+        beneficia="Comunidades rurales del cantón Cuenca —niñez, jóvenes, mujeres y personas adultas mayores— que tienen menos acceso a formación jurídica y a los mecanismos de protección de derechos."
+        impacta="Lleva la educación en derechos directamente a las comunidades, formando promotores locales que se quedan como multiplicadores del conocimiento, previniendo conflictos y fortaleciendo el acceso a la justicia desde el territorio."
+        contexto={{
+          dato: "70%",
+          texto:
+            "de los abogados considera que el principal obstáculo en sus consultorías es tener que explicar a las personas cómo se les está afectando. La carencia de cultura jurídica es un factor determinante que dificulta prevenir conflictos.",
+          fuente:
+            "diagnósticos de campo y encuestas a profesionales del derecho",
+        }}
+        odsPrincipales={[
+          "ODS 4 · Educación de Calidad",
+          "ODS 16 · Paz, Justicia e Instituciones Sólidas",
+          "ODS 10 · Reducción de las Desigualdades",
+        ]}
+        odsTransversales={[
+          "ODS 5 · Igualdad de Género",
+          "ODS 11 · Comunidades Sostenibles",
+          "ODS 17 · Alianzas",
+        ]}
+        cta="Súmate como aliado o voluntario"
+        ctaHref="/contacto"
+      />
 
       {/* Pie informativo legal */}
       <div className="py-6 px-4 text-center">
