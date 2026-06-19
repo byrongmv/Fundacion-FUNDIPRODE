@@ -75,12 +75,27 @@ export default async function DerechosEnLineaPage() {
 
       {/* ===== PROGRESO DEL USUARIO (al inicio de la sección; solo autenticados) ===== */}
       {resumen && (
-        <BloqueProgresoSeccion
-          porcentaje={resumen.porcentaje}
-          nivelesCompletados={resumen.nivelesCompletados}
-          nivelesActivos={resumen.nivelesActivos}
-          insigniasObtenidas={resumen.insigniasObtenidas}
-        />
+        <>
+          {/* Thot da la bienvenida al usuario autenticado */}
+          <div className="flex items-center justify-center gap-3 px-4 pt-12">
+            <Image
+              src={`${IMG}/Thot.png`}
+              alt="Thot"
+              width={96}
+              height={96}
+              className="h-20 w-auto avatar-float sm:h-24"
+            />
+            <p className="font-[family-name:var(--font-title)] text-lg sm:text-xl font-bold text-gray-900">
+              ¡Hola! Continúa tu aventura
+            </p>
+          </div>
+          <BloqueProgresoSeccion
+            porcentaje={resumen.porcentaje}
+            nivelesCompletados={resumen.nivelesCompletados}
+            nivelesActivos={resumen.nivelesActivos}
+            insigniasObtenidas={resumen.insigniasObtenidas}
+          />
+        </>
       )}
 
       {/* ===== REDES SOCIALES ===== */}

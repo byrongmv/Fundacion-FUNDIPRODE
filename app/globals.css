@@ -22,3 +22,36 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* ===== Animaciones de avatares (solo CSS) ===== */
+@keyframes avatarFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes avatarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.avatar-float {
+  animation: avatarFloat 3s ease-in-out infinite;
+}
+.avatar-fadein {
+  animation: avatarFadeIn 0.7s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-float,
+  .avatar-fadein {
+    animation: none;
+  }
+}

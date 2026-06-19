@@ -43,6 +43,15 @@ export default function AuthSidePanel({
         </p>
       </div>
 
+      {/* Themis (justicia), embajadora de la pantalla de acceso */}
+      <Image
+        src="/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/Themis.png"
+        alt="Themis"
+        width={120}
+        height={120}
+        className="h-[100px] w-auto avatar-fadein"
+      />
+
       {/* Video de la plataforma (Short vertical 9:16) */}
       <div className="w-full max-w-[280px]">
         <iframe

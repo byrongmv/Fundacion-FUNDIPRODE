@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+
+const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 import {
   Leaf,
   Monitor,
@@ -116,9 +119,24 @@ export default function MiPerfilCliente({ resumen }: { resumen: ResumenPerfil })
 
         {/* ===== B · VITRINA DE INSIGNIAS (agrupadas por módulo) ===== */}
         <section className="mb-10">
-          <h2 className="mb-5 font-[family-name:var(--font-title)] text-lg font-semibold text-gray-900">
-            Vitrina de insignias
-          </h2>
+          {/* Pax (logros) anima a coleccionar insignias */}
+          <div className="mb-5 flex items-center gap-3">
+            <Image
+              src={`${IMG}/Pax.png`}
+              alt="Pax"
+              width={96}
+              height={96}
+              className="h-20 w-auto avatar-float sm:h-24"
+            />
+            <div>
+              <h2 className="font-[family-name:var(--font-title)] text-lg font-semibold text-gray-900">
+                Vitrina de insignias
+              </h2>
+              <p className="font-[family-name:var(--font-body)] text-sm font-semibold text-[#C99A3A]">
+                ¡Colecciona todas las insignias!
+              </p>
+            </div>
+          </div>
           <div className="space-y-6">
             {resumen.gruposInsignias.map((g) => {
               const IconoMod = ICONOS[g.icono] ?? Shield;

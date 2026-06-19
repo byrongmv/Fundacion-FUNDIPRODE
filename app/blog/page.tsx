@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { listarPublicados } from "@/lib/blog";
 
+const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
+
 export const metadata = {
   title: "Blog — FUNDIPRODE",
 };
@@ -18,7 +20,21 @@ export default async function BlogPage() {
 
   return (
     <div className="min-h-dvh bg-white px-4 py-16">
-      <div className="mx-auto max-w-6xl">
+      <div className="relative mx-auto max-w-6xl">
+        {/* Thot (aprendizaje) con bocadillo — esquina superior derecha */}
+        <div className="absolute right-0 top-0 z-10 hidden items-center gap-2 sm:flex">
+          <span className="relative rounded-xl bg-[#4D8F6B] px-3 py-1.5 text-xs font-semibold text-white shadow-md after:absolute after:right-[-6px] after:top-1/2 after:-translate-y-1/2 after:border-y-[6px] after:border-l-[6px] after:border-y-transparent after:border-l-[#4D8F6B] after:content-['']">
+            ¡Nuevas novedades!
+          </span>
+          <Image
+            src={`${IMG}/Thot.png`}
+            alt="Thot"
+            width={56}
+            height={56}
+            className="h-14 w-auto avatar-float"
+          />
+        </div>
+
         <header className="mb-12 text-center">
           <h1 className="font-[family-name:var(--font-title)] text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">
             Blog y Novedades

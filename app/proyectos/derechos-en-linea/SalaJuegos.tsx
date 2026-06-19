@@ -68,20 +68,28 @@ const JUEGOS: Juego[] = [
   {
     slug: "ambiental",
     categoria: "Derecho ambiental",
-    titulo: "Defensores del agua",
+    titulo: "Defensores del Agua",
     descripcion:
-      "Naturaleza, agua y economía circular: derechos ambientales en acción.",
-    chips: ["Próximamente"],
-    disponible: false,
+      "Agua, ambiente sano y derechos de la naturaleza: en cada caso decides qué derecho está en juego y de quién es. Nivel 1 gratis; niveles avanzados Premium.",
+    chips: ["4 niveles", "20 casos", "Nivel 1 gratis"],
+    href: "/proyectos/derechos-en-linea/juegos/ambiental",
+    imagen: `${IMG}/Pax.png`,
+    alt: "Pax, el mensajero de la paz, personaje del juego",
+    disponible: true,
+    premium: true,
   },
   {
     slug: "mecanismos",
     categoria: "Mecanismos de protección",
-    titulo: "Ruta de la justicia",
+    titulo: "Ruta de la Justicia",
     descripcion:
-      "Acciones constitucionales y vías reales para exigir y proteger tus derechos.",
-    chips: ["Próximamente"],
-    disponible: false,
+      "Acciones constitucionales y vías reales para exigir y proteger tus derechos: en cada caso decides qué mecanismo corresponde y a qué institución acudir. Nivel 1 gratis; niveles avanzados Premium.",
+    chips: ["4 niveles", "20 casos", "Nivel 1 gratis"],
+    href: "/proyectos/derechos-en-linea/juegos/mecanismos",
+    imagen: `${IMG}/Themis.png`,
+    alt: "Themis, la defensora, personaje del juego",
+    disponible: true,
+    premium: true,
   },
 ];
 

@@ -63,13 +63,13 @@ export const MODULOS: Modulo[] = [
   { slug: "ciberseguridad", nombre: "El Juicio de Themis", tipo: "juego", activo: true, icono: "Monitor" },
   { slug: "nna", nombre: "Guardianes NNA", tipo: "juego", activo: true, icono: "Baby" },
   { slug: "genero_laboral", nombre: "Igualdad en juego", tipo: "juego", activo: true, icono: "Scale" },
-  { slug: "ambiental_juego", nombre: "Defensores del Agua", tipo: "juego", activo: false, icono: "Leaf" },
-  { slug: "mecanismos_juego", nombre: "Ruta de la Justicia", tipo: "juego", activo: false, icono: "Shield" },
+  { slug: "ambiental_juego", nombre: "Defensores del Agua", tipo: "juego", activo: true, icono: "Leaf" },
+  { slug: "mecanismos_juego", nombre: "Ruta de la Justicia", tipo: "juego", activo: true, icono: "Shield" },
 ];
 
 export const MODULOS_ACTIVOS = MODULOS.filter((m) => m.activo);
-// Niveles activos disponibles en toda la plataforma (8 módulos activos × 4).
-export const NIVELES_ACTIVOS = MODULOS_ACTIVOS.length * NIVELES_POR_MODULO; // 32
+// Niveles activos disponibles en toda la plataforma (10 módulos activos × 4).
+export const NIVELES_ACTIVOS = MODULOS_ACTIVOS.length * NIVELES_POR_MODULO; // 40
 
 export function nombreModulo(slug: string): string {
   return MODULOS.find((m) => m.slug === slug)?.nombre ?? slug;
@@ -111,7 +111,7 @@ export type FilaHistorial = {
 };
 
 export type ResumenPerfil = {
-  nivelesActivos: number; // 32
+  nivelesActivos: number; // 40
   nivelesCompletados: number;
   porcentaje: number;
   insigniasObtenidas: number; // niveles + especiales obtenidas
@@ -140,14 +140,14 @@ export function calcularResumen(registros: RegistroProgreso[]): ResumenPerfil {
 
   const niveles = [1, 2, 3, 4];
 
-  // Niveles activos completados (sobre 32).
+  // Niveles activos completados (sobre 40).
   let nivelesCompletados = 0;
   for (const m of MODULOS_ACTIVOS) {
     for (const n of niveles) if (nivelCompletado(m.slug, n)) nivelesCompletados++;
   }
   const porcentaje = Math.round((100 * nivelesCompletados) / NIVELES_ACTIVOS);
 
-  // CERTIFICADO ÚNICO: los 32 niveles activos completados en PRIMER intento
+  // CERTIFICADO ÚNICO: los 40 niveles activos completados en PRIMER intento
   // con puntaje ≥70 cada uno.
   const certificadoHabilitado = MODULOS_ACTIVOS.every((m) =>
     niveles.every((n) => nivelPrimerIntentoOk(m.slug, n)),
@@ -186,7 +186,7 @@ export function calcularResumen(registros: RegistroProgreso[]): ResumenPerfil {
       icono: "Award",
       obtenida: certificadoHabilitado,
       requisito:
-        "Completa los 32 niveles con ≥70% en tu primer intento para desbloquear",
+        "Completa los 40 niveles con ≥70% en tu primer intento para desbloquear",
     },
     {
       id: "guardian-moocs",
@@ -201,7 +201,7 @@ export function calcularResumen(registros: RegistroProgreso[]): ResumenPerfil {
       icono: "Gamepad2",
       obtenida: juegosCompletos,
       requisito:
-        "Completa todos los niveles de los 3 juegos disponibles para desbloquear",
+        "Completa todos los niveles de los 5 juegos disponibles para desbloquear",
     },
     {
       id: "guardian-elite",

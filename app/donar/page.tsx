@@ -1,5 +1,8 @@
+import Image from "next/image";
 import { Heart, Users, Award, Shield } from "lucide-react";
 import FormularioDonante from "./FormularioDonante";
+
+const IMG = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE";
 
 export const metadata = {
   title: "Apoya nuestra causa — FUNDIPRODE",
@@ -17,9 +20,19 @@ export default function DonarPage() {
       {/* ===== HERO ===== */}
       <section className="bg-[#4D8F6B] px-4 py-20 text-center text-white">
         <div className="mx-auto max-w-3xl">
-          <h1 className="font-[family-name:var(--font-title)] text-4xl sm:text-5xl font-extrabold tracking-tight">
-            Sé parte del cambio
-          </h1>
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+            {/* Themis, embajadora de la causa */}
+            <Image
+              src={`${IMG}/Themis.png`}
+              alt="Themis"
+              width={120}
+              height={120}
+              className="h-[100px] w-auto avatar-fadein"
+            />
+            <h1 className="font-[family-name:var(--font-title)] text-4xl sm:text-5xl font-extrabold tracking-tight">
+              Sé parte del cambio
+            </h1>
+          </div>
           <p className="mx-auto mt-4 max-w-2xl font-[family-name:var(--font-body)] text-base sm:text-lg leading-relaxed text-emerald-50">
             Tu apoyo permite que más niños, jóvenes y adultos en Ecuador conozcan
             y defiendan sus derechos.
