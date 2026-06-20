@@ -5,13 +5,17 @@ import {
   leerProgresoUsuario,
   insertarProgreso,
 } from "@/lib/progreso";
+import { origenBloqueado, rateLimited, UNA_HORA } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
 // GET /api/progreso — registros del usuario autenticado.
 // El userId se toma de la sesión de Clerk (auth()), nunca del cliente, para
 // que nadie pueda leer el progreso de otra persona.
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const bloqueo = origenBloqueado(request);
+  if (bloqueo) return bloqueo;
+
   const { userId } = await auth();
   if (!userId) {
     return Response.json({ ok: false, error: "No autenticado" }, { status: 401 });
@@ -24,10 +28,17 @@ export async function GET() {
 // POST /api/progreso — registra un nuevo intento del usuario autenticado.
 // El userId proviene SIEMPRE de auth() (se ignora cualquier userId del body).
 export async function POST(request: NextRequest) {
+  const bloqueo = origenBloqueado(request);
+  if (bloqueo) return bloqueo;
+
   const { userId } = await auth();
   if (!userId) {
     return Response.json({ ok: false, error: "No autenticado" }, { status: 401 });
   }
+
+  // Capa 3: límite por usuario (no por IP), 60 envíos de progreso por hora.
+  const limite = rateLimited(`progreso:${userId}`, 60, UNA_HORA);
+  if (limite) return limite;
 
   let body: Partial<RegistroProgreso>;
   try {

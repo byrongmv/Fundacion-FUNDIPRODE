@@ -1,10 +1,15 @@
 import { NextRequest } from "next/server"
 import { MAX_CITAS_DIA, SLOTS_HORA } from "@/lib/agenda"
 import { sql } from "@/lib/db"
+import { origenBloqueado } from "@/lib/security"
 
 export const dynamic = "force-dynamic"
 
 export async function GET(request: NextRequest) {
+  // Capa 3: solo control de origen (lectura, sin rate limit).
+  const bloqueo = origenBloqueado(request)
+  if (bloqueo) return bloqueo
+
   const { searchParams } = request.nextUrl
   const fecha = searchParams.get("fecha")   // YYYY-MM-DD → slots de ese día
   const mes = searchParams.get("mes")       // YYYY-MM → conteo de citas por día

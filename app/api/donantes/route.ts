@@ -1,9 +1,16 @@
 import { NextRequest } from "next/server";
 import { sql } from "@/lib/db";
+import { origenBloqueado, rateLimited, getIp, UNA_HORA } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
+  // Capa 3: rechaza orígenes no autorizados y limita a 5 envíos por IP/hora.
+  const bloqueo = origenBloqueado(request);
+  if (bloqueo) return bloqueo;
+  const limite = rateLimited(`donantes:${getIp(request)}`, 5, UNA_HORA);
+  if (limite) return limite;
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();

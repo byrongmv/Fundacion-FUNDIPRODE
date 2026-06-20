@@ -2,10 +2,17 @@ import { NextRequest } from "next/server"
 import type { Cita } from "@/lib/agenda"
 import { MAX_CITAS_DIA } from "@/lib/agenda"
 import { sql } from "@/lib/db"
+import { origenBloqueado, rateLimited, getIp, UNA_HORA } from "@/lib/security"
 
 export const dynamic = "force-dynamic"
 
 export async function POST(request: NextRequest) {
+  // Capa 3: rechaza orígenes no autorizados y limita a 10 reservas por IP/hora.
+  const bloqueo = origenBloqueado(request)
+  if (bloqueo) return bloqueo
+  const limite = rateLimited(`agenda:${getIp(request)}`, 10, UNA_HORA)
+  if (limite) return limite
+
   let body: Partial<Cita>
   try {
     body = await request.json()
