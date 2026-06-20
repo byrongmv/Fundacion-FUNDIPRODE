@@ -1,10 +1,20 @@
 import { NextRequest } from "next/server"
-import type { Cita } from "@/lib/agenda"
-import { MAX_CITAS_DIA } from "@/lib/agenda"
+import { z } from "zod"
+import { MAX_CITAS_DIA, SLOTS_HORA } from "@/lib/agenda"
 import { sql } from "@/lib/db"
 import { origenBloqueado, rateLimited, getIp, UNA_HORA } from "@/lib/security"
 
 export const dynamic = "force-dynamic"
+
+const CitaSchema = z.object({
+  proyecto: z.string().trim().min(1).max(60),
+  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Formato de fecha inválido"),
+  hora: z.enum(SLOTS_HORA, { message: "Hora no válida" }),
+  nombre: z.string().trim().min(1, "El nombre es obligatorio").max(120),
+  correo: z.string().trim().email("El correo no es válido"),
+  whatsapp: z.string().trim().regex(/^\+?\d{7,15}$/, "WhatsApp no válido"),
+  motivo: z.string().trim().min(1, "El motivo es obligatorio").max(500),
+})
 
 export async function POST(request: NextRequest) {
   // Capa 3: rechaza orígenes no autorizados y limita a 10 reservas por IP/hora.
@@ -13,29 +23,19 @@ export async function POST(request: NextRequest) {
   const limite = rateLimited(`agenda:${getIp(request)}`, 10, UNA_HORA)
   if (limite) return limite
 
-  let body: Partial<Cita>
-  try {
-    body = await request.json()
-  } catch {
-    return Response.json({ ok: false, error: "Cuerpo de la solicitud inválido" }, { status: 400 })
+  // Capa 5: validación estricta con Zod (incluye hora ∈ SLOTS_HORA).
+  const parsed = CitaSchema.safeParse(await request.json().catch(() => null))
+  if (!parsed.success) {
+    return Response.json(
+      { ok: false, error: parsed.error.issues[0]?.message ?? "Datos inválidos" },
+      { status: 400 },
+    )
   }
-
-  // proyectoNombre ya no se guarda: se deriva de `proyecto` (lib/agenda.ts).
-  const { proyecto, fecha, hora, nombre, correo, whatsapp, motivo } = body
-
-  if (!proyecto || !fecha || !hora || !nombre || !correo || !whatsapp || !motivo) {
-    return Response.json({ ok: false, error: "Faltan campos requeridos" }, { status: 400 })
-  }
-
-  // Validate date format (YYYY-MM-DD)
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) {
-    return Response.json({ ok: false, error: "Formato de fecha inválido" }, { status: 400 })
-  }
+  const { proyecto, fecha, hora, nombre, correo, whatsapp, motivo } = parsed.data
 
   // Check: día no lleno.
   // ponytail: conteo + insert no es atómico → en concurrencia alta podría
-  // sobre-reservar 1 (mismo comportamiento que la versión JSON). Subir a una
-  // transacción con lock solo si el cupo diario llega a importar de verdad.
+  // sobre-reservar 1. El choque de slot SÍ es a prueba de carreras (índice único).
   const [{ total }] = await sql`
     select count(*)::int as total
     from appointments
@@ -48,8 +48,7 @@ export async function POST(request: NextRequest) {
     )
   }
 
-  // El índice único parcial (uniq_slot_confirmado) rechaza un slot ya tomado,
-  // incluso en una carrera entre dos reservas simultáneas.
+  // El índice único parcial (uniq_slot_confirmado) rechaza un slot ya tomado.
   try {
     const filas = await sql`
       insert into appointments (proyecto, fecha, hora, nombre, correo, whatsapp, motivo, estado)
