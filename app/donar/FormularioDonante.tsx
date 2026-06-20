@@ -9,7 +9,7 @@ const WHATSAPP_COORDINAR =
 // Enlace de pago en línea: cuando tengamos la pasarela, cambia SOLO esta línea.
 const PAYMENT_LINK = "#";
 const POLITICA_URL =
-  "https://drive.google.com/file/d/1YhHf7ZviuNiPzJJVnlrV06zSFfStpxUq/view?usp=drive_link";
+  "https://drive.google.com/file/d/1NkPJEAy1myUCotJaTTfwsR8lMr5h4k-o/view?usp=drive_link";
 
 export default function FormularioDonante() {
   const [form, setForm] = useState({

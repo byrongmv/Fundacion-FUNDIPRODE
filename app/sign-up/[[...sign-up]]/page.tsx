@@ -7,7 +7,7 @@ import AuthSidePanel from "@/app/components/AuthSidePanel";
 
 // Política de Privacidad (LOPDP) — abre en pestaña nueva.
 const POLITICA_URL =
-  "https://drive.google.com/file/d/1EV4zJ9IX2KdNF4hLbeAiHHtcqc-dZoG0/view?usp=sharing";
+  "https://drive.google.com/file/d/1mcPW8OiybuWmXogM-bIQZycLwZ6m9qgx/view?usp=drive_link";
 
 export default function SignUpPage() {
   // Consentimiento legal obligatorio. Mientras no esté marcado, el formulario
