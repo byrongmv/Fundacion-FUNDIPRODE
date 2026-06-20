@@ -1,49 +1,39 @@
 import { NextRequest } from "next/server"
-import { promises as fs } from "fs"
-import path from "path"
-import type { DatosAgenda } from "@/lib/agenda"
 import { MAX_CITAS_DIA, SLOTS_HORA } from "@/lib/agenda"
+import { sql } from "@/lib/db"
 
 export const dynamic = "force-dynamic"
 
-const DATA_PATH = path.join(process.cwd(), "data", "citas.json")
-
-async function leerDatos(): Promise<DatosAgenda> {
-  try {
-    const raw = await fs.readFile(DATA_PATH, "utf-8")
-    return JSON.parse(raw)
-  } catch {
-    return { citas: [] }
-  }
-}
-
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl
-  const fecha = searchParams.get("fecha")   // YYYY-MM-DD → slots for that day
-  const mes = searchParams.get("mes")       // YYYY-MM → citas count per day
+  const fecha = searchParams.get("fecha")   // YYYY-MM-DD → slots de ese día
+  const mes = searchParams.get("mes")       // YYYY-MM → conteo de citas por día
 
-  const data = await leerDatos()
-  const confirmadas = data.citas.filter((c) => c.estado === "confirmada")
-
-  // ── Slots for a specific date ───────────────────────────────────────────
+  // ── Slots de una fecha concreta ─────────────────────────────────────────
   if (fecha) {
-    const citasEseDia = confirmadas.filter((c) => c.fecha === fecha)
-    const slotsOcupados = citasEseDia.map((c) => c.hora)
+    const filas = await sql`
+      select hora from appointments
+      where fecha = ${fecha} and estado = 'confirmada'
+    `
+    const slotsOcupados = filas.map((f) => f.hora as string)
     return Response.json({
       slotsOcupados,
       slotsDisponibles: SLOTS_HORA.filter((s) => !slotsOcupados.includes(s)),
-      totalCitas: citasEseDia.length,
-      diaLleno: citasEseDia.length >= MAX_CITAS_DIA,
+      totalCitas: slotsOcupados.length,
+      diaLleno: slotsOcupados.length >= MAX_CITAS_DIA,
     })
   }
 
-  // ── Citas count per day for a given month ──────────────────────────────
+  // ── Conteo de citas por día de un mes ──────────────────────────────────
   if (mes) {
-    const citasMes = confirmadas.filter((c) => c.fecha.startsWith(mes))
+    const filas = await sql`
+      select to_char(fecha, 'YYYY-MM-DD') as dia, count(*)::int as n
+      from appointments
+      where estado = 'confirmada' and to_char(fecha, 'YYYY-MM') = ${mes}
+      group by fecha
+    `
     const porDia: Record<string, number> = {}
-    for (const cita of citasMes) {
-      porDia[cita.fecha] = (porDia[cita.fecha] || 0) + 1
-    }
+    for (const f of filas) porDia[f.dia as string] = f.n as number
     return Response.json({ porDia })
   }
 

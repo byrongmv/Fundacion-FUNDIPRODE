@@ -1,34 +1,7 @@
 import { NextRequest } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
+import { sql } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
-
-// Datos personales de donantes pioneros: en data/ (raíz, privado), NUNCA en
-// /public (sería descargable por HTTP). Mismo patrón que data/citas.json.
-const DATA_PATH = path.join(process.cwd(), "data", "donantes.json");
-
-type Donante = {
-  id: string;
-  nombre: string;
-  correo: string;
-  telefono: string;
-  mensaje: string;
-  creadaEn: string;
-};
-
-async function leerDonantes(): Promise<Donante[]> {
-  try {
-    return JSON.parse(await fs.readFile(DATA_PATH, "utf-8"));
-  } catch {
-    return [];
-  }
-}
-
-async function guardarDonantes(data: Donante[]): Promise<void> {
-  await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
-  await fs.writeFile(DATA_PATH, JSON.stringify(data, null, 2), "utf-8");
-}
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>;
@@ -61,17 +34,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const data = await leerDonantes();
-  const donante: Donante = {
-    id: `donante_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    nombre,
-    correo,
-    telefono,
-    mensaje,
-    creadaEn: new Date().toISOString(),
-  };
-  data.push(donante);
-  await guardarDonantes(data);
+  // consentimiento = acepta (aquí siempre true, es obligatorio); se sella la fecha.
+  const filas = await sql`
+    insert into donors (nombre, correo, telefono, mensaje, consentimiento, consentimiento_en)
+    values (${nombre}, ${correo}, ${telefono || null}, ${mensaje || null}, ${acepta}, now())
+    returning id, nombre, correo, telefono, mensaje, creada_en
+  `;
 
-  return Response.json({ ok: true, donante });
+  return Response.json({ ok: true, donante: filas[0] });
 }

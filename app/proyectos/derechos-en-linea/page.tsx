@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { auth } from "@clerk/nextjs/server";
-import { leerTodoProgreso, calcularResumen } from "@/lib/progreso";
+import { leerProgresoUsuario, calcularResumen } from "@/lib/progreso";
 import ModulosMooc from "./ModulosMooc";
 import SalaJuegos from "./SalaJuegos";
 import BloqueProgresoSeccion from "./BloqueProgresoSeccion";
@@ -17,8 +17,7 @@ export default async function DerechosEnLineaPage() {
   // Resumen de progreso para el bloque de la sección (solo si hay sesión).
   let resumen = null;
   if (userId) {
-    const todo = await leerTodoProgreso();
-    resumen = calcularResumen(todo.filter((r) => r.userId === userId));
+    resumen = calcularResumen(await leerProgresoUsuario(userId));
   }
 
   return (

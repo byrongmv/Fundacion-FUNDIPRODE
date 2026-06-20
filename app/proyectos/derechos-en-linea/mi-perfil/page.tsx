@@ -3,7 +3,7 @@
 // lee el progreso y delega el render visual al componente cliente.
 import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { leerTodoProgreso, calcularResumen } from "@/lib/progreso";
+import { leerProgresoUsuario, calcularResumen } from "@/lib/progreso";
 import MiPerfilCliente from "./MiPerfilCliente";
 
 export const dynamic = "force-dynamic";
@@ -18,8 +18,7 @@ export default async function MiPerfilPage() {
     redirect("/sign-in");
   }
 
-  const todo = await leerTodoProgreso();
-  const registros = todo.filter((r) => r.userId === userId);
+  const registros = await leerProgresoUsuario(userId);
   const resumen = calcularResumen(registros);
 
   return <MiPerfilCliente resumen={resumen} />;

@@ -1,8 +1,7 @@
-// Lógica de progreso de juegos/MOOCs. Solo servidor (usa fs); la importan la
-// API route, la página "Mi Perfil de Guardián" y el bloque de la sección.
-// NO importar desde el cliente.
-import { promises as fs } from "fs";
-import path from "path";
+// Lógica de progreso de juegos/MOOCs. Solo servidor; la importan la API route,
+// la página "Mi Perfil de Guardián" y el bloque de la sección. NO importar desde
+// el cliente. Los datos viven en Postgres (Neon), tabla `progress`.
+import { sql } from "@/lib/db";
 
 export type RegistroProgreso = {
   userId: string;
@@ -17,22 +16,49 @@ export type RegistroProgreso = {
   fecha: string; // ISO
 };
 
-const DATA_PATH = path.join(process.cwd(), "data", "progreso.json");
-
-export async function leerTodoProgreso(): Promise<RegistroProgreso[]> {
-  try {
-    const raw = await fs.readFile(DATA_PATH, "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
+// Lee los registros de UN usuario (filtrado en la BD, no en memoria).
+export async function leerProgresoUsuario(
+  userId: string,
+): Promise<RegistroProgreso[]> {
+  return (await sql`
+    select user_id as "userId", modulo, tipo, nivel, intento, puntaje,
+           total_preguntas      as "totalPreguntas",
+           respuestas_correctas as "respuestasCorrectas",
+           completado,
+           to_char(fecha at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as fecha
+    from progress
+    where user_id = ${userId}
+  `) as RegistroProgreso[];
 }
 
-export async function guardarTodoProgreso(
-  data: RegistroProgreso[],
-): Promise<void> {
-  await fs.mkdir(path.dirname(DATA_PATH), { recursive: true });
-  await fs.writeFile(DATA_PATH, JSON.stringify(data, null, 2), "utf-8");
+// Inserta un intento nuevo; el número de intento se calcula ATÓMICAMENTE en la
+// BD (max(intento)+1 para ese usuario+módulo+nivel). El índice único
+// (user_id, modulo, nivel, intento) lo protege contra carreras.
+export async function insertarProgreso(r: {
+  userId: string;
+  modulo: string;
+  tipo: string;
+  nivel: number;
+  puntaje: number;
+  totalPreguntas: number;
+  respuestasCorrectas: number;
+  completado: boolean;
+}): Promise<RegistroProgreso> {
+  const filas = await sql`
+    insert into progress
+      (user_id, modulo, tipo, nivel, intento, puntaje, total_preguntas, respuestas_correctas, completado)
+    select ${r.userId}, ${r.modulo}, ${r.tipo}, ${r.nivel},
+           coalesce(max(intento), 0) + 1,
+           ${r.puntaje}, ${r.totalPreguntas}, ${r.respuestasCorrectas}, ${r.completado}
+    from progress
+    where user_id = ${r.userId} and modulo = ${r.modulo} and nivel = ${r.nivel}
+    returning user_id as "userId", modulo, tipo, nivel, intento, puntaje,
+              total_preguntas      as "totalPreguntas",
+              respuestas_correctas as "respuestasCorrectas",
+              completado,
+              to_char(fecha at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as fecha
+  `;
+  return filas[0] as RegistroProgreso;
 }
 
 // ─── Catálogo real de módulos (10) ──────────────────────────────────────────
