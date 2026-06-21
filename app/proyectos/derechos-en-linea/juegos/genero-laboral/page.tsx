@@ -35,7 +35,6 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useUser } from "@clerk/nextjs";
 import {
   ShieldCheck,
   Scale,
@@ -50,8 +49,7 @@ import {
   Crosshair,
   Lock,
 } from "lucide-react";
-import { NIVELES, CATEGORIA, type Nivel } from "@/data/genero-laboral";
-import { useRole } from "@/app/hooks/useRole";
+import type { Nivel } from "@/data/genero-laboral"; // solo tipo → datos NO entran al bundle
 import s from "./juego.module.css";
 
 const THOT = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/Thot.png";
@@ -60,10 +58,6 @@ const PAX = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/Pax.png";
 
 const LETRAS = ["A", "B", "C", "D"];
 
-/** ¿Este nivel exige Premium? (Nivel 1 libre; 2-4 premium) */
-function esPremium(nivel: Nivel) {
-  return nivel.premium ?? nivel.id > 1;
-}
 
 /* Corner-brackets HUD (las 4 esquinas angulares de un panel) */
 function Brackets() {
@@ -115,21 +109,24 @@ function Balanza({
 
 type Estado = { elegida: number | null; acertado: boolean | null };
 
-export default function JuegoGeneroLaboral() {
-  // Rol / Premium (reutiliza la lógica de los MOOCs)
-  const { isLoaded } = useUser();
-  const role = useRole();
-  // Mientras Clerk carga, tratamos como NO premium (candados visibles).
-  const isPremium = isLoaded && (role === "premium" || role === "admin");
+// Nivel tal como llega de la API: meta siempre; casos null si está bloqueado.
+type NivelConMeta = Omit<Nivel, "casos"> & {
+  casos: Nivel["casos"] | null;
+  premium: boolean;
+  numCasos: number;
+  tieneDilema: boolean;
+};
 
+export default function JuegoGeneroLaboral() {
+  // niveles = null mientras carga la API
+  const [niveles, setNiveles] = useState<NivelConMeta[] | null>(null);
+  const [categoria, setCategoria] = useState("");
   // null = pantalla de selección de nivel
   const [nivelIdx, setNivelIdx] = useState<number | null>(null);
   const [casoIdx, setCasoIdx] = useState(0);
   const [estado, setEstado] = useState<Estado>({ elegida: null, acertado: null });
   // completados[nivelIdx] = nº de casos resueltos en ese nivel (para el selector)
-  const [completados, setCompletados] = useState<number[]>(
-    () => NIVELES.map(() => 0)
-  );
+  const [completados, setCompletados] = useState<number[]>([]);
   const [tiembla, setTiembla] = useState(false);
   const [nivelTerminado, setNivelTerminado] = useState(false);
   // Cuando se intenta abrir un nivel Premium sin acceso, guardamos su índice
@@ -137,8 +134,22 @@ export default function JuegoGeneroLaboral() {
   const [paywallIdx, setPaywallIdx] = useState<number | null>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
-  const nivel: Nivel | null = nivelIdx === null ? null : NIVELES[nivelIdx];
-  const caso = nivel ? nivel.casos[casoIdx] : null;
+  // Carga niveles desde la API: el contenido premium (casos 2-4) no llega si no
+  // tienes acceso; queda como null y se muestra el paywall.
+  useEffect(() => {
+    fetch("/api/juegos/genero-laboral")
+      .then((r) => r.json())
+      .then((data) => {
+        setNiveles(data.niveles);
+        setCategoria(data.categoria);
+        setCompletados(data.niveles.map(() => 0));
+      })
+      .catch(() => setNiveles([]));
+  }, []);
+
+  const nivel: NivelConMeta | null =
+    nivelIdx === null || !niveles ? null : niveles[nivelIdx];
+  const caso = nivel && nivel.casos ? nivel.casos[casoIdx] : null;
 
   // Lleva el foco al título al cambiar de caso (navegación por teclado)
   useEffect(() => {
@@ -146,10 +157,10 @@ export default function JuegoGeneroLaboral() {
   }, [casoIdx, nivelIdx, nivelTerminado, nivel]);
 
   function intentarAbrirNivel(i: number) {
-    const nv = NIVELES[i];
-    // Bloqueo Premium: si el nivel es premium y el usuario no tiene acceso,
-    // mostramos el paywall (no abrimos el nivel).
-    if (esPremium(nv) && !isPremium) {
+    const nv = niveles?.[i];
+    if (!nv) return;
+    // Bloqueo Premium: el servidor retuvo los casos (null) → paywall, no se abre.
+    if (nv.casos === null) {
       setPaywallIdx(i);
       setNivelIdx(null);
       setNivelTerminado(false);
@@ -199,7 +210,7 @@ export default function JuegoGeneroLaboral() {
   // en el servidor por la sesión de Clerk; si no hay sesión (p. ej. Nivel 1
   // sin login), el POST responde 401 y se ignora silenciosamente.
   function guardarProgresoNivel(indiceNivel: number) {
-    const total = NIVELES[indiceNivel].casos.length;
+    const total = niveles?.[indiceNivel]?.numCasos ?? 0;
     fetch("/api/progreso", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -216,7 +227,7 @@ export default function JuegoGeneroLaboral() {
   }
 
   function avanzar() {
-    if (!nivel) return;
+    if (!nivel || !nivel.casos) return;
     if (casoIdx + 1 >= nivel.casos.length) {
       setNivelTerminado(true);
       if (nivelIdx !== null) guardarProgresoNivel(nivelIdx);
@@ -238,11 +249,20 @@ export default function JuegoGeneroLaboral() {
           : "der"
         : "izq";
 
+  // Spinner mientras la API carga los niveles.
+  if (!niveles) {
+    return (
+      <div className="fixed inset-0 z-50 bg-[#06283D] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#0089FE] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   // -------------------------------------------------------------------------
   // VISTA PAYWALL · Bloqueo Premium (clon del paywall HUD del visor MOOC)
   // -------------------------------------------------------------------------
   if (paywallIdx !== null) {
-    const nvBloqueado = NIVELES[paywallIdx];
+    const nvBloqueado = niveles[paywallIdx];
     return (
       <div className={s.scope}>
         <div className={s.wrap}>
@@ -317,7 +337,7 @@ export default function JuegoGeneroLaboral() {
               Igualdad de género y derechos en el trabajo
             </p>
             <p className={s.intro}>
-              {CATEGORIA}. Una aventura en tres actos: Thot te enseña una pista,
+              {categoria}. Una aventura en tres actos: Thot te enseña una pista,
               Themis te plantea el caso y Pax inclina su balanza con el
               veredicto. El Nivel 1 es libre para todos; los niveles avanzados son
               Premium. Selecciona tu misión para comenzar.
@@ -340,13 +360,13 @@ export default function JuegoGeneroLaboral() {
           </p>
 
           <div className={s.grid}>
-            {NIVELES.map((nv, i) => {
-              const total = nv.casos.length;
-              const hechos = completados[i];
-              const pct = Math.round((100 * hechos) / total);
+            {niveles.map((nv, i) => {
+              const total = nv.numCasos;
+              const hechos = completados[i] ?? 0;
+              const pct = total ? Math.round((100 * hechos) / total) : 0;
               const av = avatarNivel[nv.id];
               const delay = [s.d2, s.d3, s.d4, s.d5][i] ?? s.d5;
-              const bloqueado = esPremium(nv) && !isPremium;
+              const bloqueado = nv.casos === null;
               return (
                 <button
                   key={nv.slug}
@@ -408,7 +428,7 @@ export default function JuegoGeneroLaboral() {
                             ? "Con fundamento legal"
                             : "Sin tecnicismos"}
                     </span>
-                    {nv.casos.some((c) => c.dilema) && (
+                    {nv.tieneDilema && (
                       <span className={`${s.chip} ${s.chipDilema}`}>
                         Incluye dilemas
                       </span>
@@ -430,6 +450,10 @@ export default function JuegoGeneroLaboral() {
       </div>
     );
   }
+
+  // Seguridad + narrowing: los niveles bloqueados van por paywallIdx, así que
+  // aquí nivel.casos no es null; este guard lo garantiza para TS.
+  if (nivel.casos === null) return null;
 
   // -------------------------------------------------------------------------
   // VISTA 3 · Cierre de nivel (sello de Pax)

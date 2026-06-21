@@ -4,7 +4,6 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 // Se exige login (a nivel Edge) solo si nivel >= 2; el nivel 1 es gratis y libre.
 const conNivel = createRouteMatcher([
   "/api/cursos/(.*)",
-  "/api/juegos/(.*)", // Capa B (aún por construir): ya queda cubierto
   "/proyectos/derechos-en-linea/moocs/(.*)",
 ]);
 

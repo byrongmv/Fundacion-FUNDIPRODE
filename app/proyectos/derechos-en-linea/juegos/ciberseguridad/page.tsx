@@ -36,7 +36,7 @@ import {
   RotateCcw,
   Crosshair,
 } from "lucide-react";
-import { NIVELES, CATEGORIA, type Nivel } from "@/data/ciberseguridad";
+import type { Nivel } from "@/data/ciberseguridad"; // solo tipo → datos NO entran al bundle
 import s from "./juego.module.css";
 
 const THOT = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/Thot.png";
@@ -95,21 +95,44 @@ function Balanza({
 
 type Estado = { elegida: number | null; acertado: boolean | null };
 
+// Nivel tal como llega de la API: meta siempre; casos null si está bloqueado.
+type NivelConMeta = Omit<Nivel, "casos"> & {
+  casos: Nivel["casos"] | null;
+  premium: boolean;
+  numCasos: number;
+  tieneDilema: boolean;
+};
+
 export default function JuegoCiberseguridad() {
+  // niveles = null mientras carga la API
+  const [niveles, setNiveles] = useState<NivelConMeta[] | null>(null);
+  const [categoria, setCategoria] = useState("");
   // null = pantalla de selección de nivel
   const [nivelIdx, setNivelIdx] = useState<number | null>(null);
   const [casoIdx, setCasoIdx] = useState(0);
   const [estado, setEstado] = useState<Estado>({ elegida: null, acertado: null });
   // completados[nivelIdx] = nº de casos resueltos en ese nivel (para el selector)
-  const [completados, setCompletados] = useState<number[]>(
-    () => NIVELES.map(() => 0)
-  );
+  const [completados, setCompletados] = useState<number[]>([]);
   const [tiembla, setTiembla] = useState(false);
   const [nivelTerminado, setNivelTerminado] = useState(false);
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
-  const nivel: Nivel | null = nivelIdx === null ? null : NIVELES[nivelIdx];
-  const caso = nivel ? nivel.casos[casoIdx] : null;
+  // Carga niveles desde la API: el contenido premium (casos 2-4) no llega si no
+  // tienes acceso; queda como null y se muestra el paywall.
+  useEffect(() => {
+    fetch("/api/juegos/ciberseguridad")
+      .then((r) => r.json())
+      .then((data) => {
+        setNiveles(data.niveles);
+        setCategoria(data.categoria);
+        setCompletados(data.niveles.map(() => 0));
+      })
+      .catch(() => setNiveles([]));
+  }, []);
+
+  const nivel: NivelConMeta | null =
+    nivelIdx === null || !niveles ? null : niveles[nivelIdx];
+  const caso = nivel && nivel.casos ? nivel.casos[casoIdx] : null;
 
   // Lleva el foco al título al cambiar de caso (navegación por teclado)
   useEffect(() => {
@@ -155,7 +178,7 @@ export default function JuegoCiberseguridad() {
   // en el servidor por la sesión de Clerk; si no hay sesión (p. ej. Nivel 1
   // sin login), el POST responde 401 y se ignora silenciosamente.
   function guardarProgresoNivel(indiceNivel: number) {
-    const total = NIVELES[indiceNivel].casos.length;
+    const total = niveles?.[indiceNivel]?.numCasos ?? 0;
     fetch("/api/progreso", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -172,7 +195,7 @@ export default function JuegoCiberseguridad() {
   }
 
   function avanzar() {
-    if (!nivel) return;
+    if (!nivel || !nivel.casos) return;
     if (casoIdx + 1 >= nivel.casos.length) {
       setNivelTerminado(true);
       if (nivelIdx !== null) guardarProgresoNivel(nivelIdx);
@@ -193,6 +216,15 @@ export default function JuegoCiberseguridad() {
           ? "tenso"
           : "der"
         : "izq";
+
+  // Spinner mientras la API carga los niveles.
+  if (!niveles) {
+    return (
+      <div className="fixed inset-0 z-50 bg-[#06283D] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#0089FE] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
 
   // -------------------------------------------------------------------------
   // VISTA 1 · Selector de niveles ("selección de misión")
@@ -221,7 +253,7 @@ export default function JuegoCiberseguridad() {
               El Juicio de <span className={s.glow}>Themis</span>
             </h1>
             <p className={s.intro}>
-              {CATEGORIA}. Tribunal digital en tres actos: Thot te enseña una
+              {categoria}. Tribunal digital en tres actos: Thot te enseña una
               pista, Themis te plantea el caso y Pax inclina su balanza con el
               veredicto. Selecciona tu misión para comenzar.
             </p>
@@ -243,10 +275,11 @@ export default function JuegoCiberseguridad() {
           </p>
 
           <div className={s.grid}>
-            {NIVELES.map((nv, i) => {
-              const total = nv.casos.length;
-              const hechos = completados[i];
-              const pct = Math.round((100 * hechos) / total);
+            {niveles.map((nv, i) => {
+              const total = nv.numCasos;
+              const bloqueado = nv.casos === null;
+              const hechos = completados[i] ?? 0;
+              const pct = total ? Math.round((100 * hechos) / total) : 0;
               const av = avatarNivel[nv.id];
               const delay = [s.d2, s.d3, s.d4, s.d5][i] ?? s.d5;
               return (
@@ -287,11 +320,12 @@ export default function JuegoCiberseguridad() {
                     <span className={s.chip}>
                       {nv.muestraLey ? "Con fundamento legal" : "Sin tecnicismos"}
                     </span>
-                    {nv.casos.some((c) => c.dilema) && (
+                    {nv.tieneDilema && (
                       <span className={`${s.chip} ${s.chipDilema}`}>
                         Incluye dilemas
                       </span>
                     )}
+                    {bloqueado && <span className={s.chip}>🔒 Premium</span>}
                   </span>
                   <span className={s.prog}>
                     <span className={s.pista}>
@@ -304,6 +338,42 @@ export default function JuegoCiberseguridad() {
                 </button>
               );
             })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Nivel premium sin acceso: el servidor retuvo los casos (null) → paywall.
+  if (nivel.casos === null) {
+    return (
+      <div className={s.scope} style={{ ["--acento" as string]: nivel.acento }}>
+        <div className={s.wrap}>
+          <div
+            className={`${s.panel} ${s.marco}`}
+            style={{ textAlign: "center", padding: "2rem" }}
+          >
+            <div style={{ fontSize: "3rem" }}>🔒</div>
+            <h2>Contenido Premium</h2>
+            <p>
+              Activa Premium para jugar el Nivel {nivel.id} — {nivel.tema}.
+            </p>
+            <div
+              style={{
+                display: "flex",
+                gap: 12,
+                justifyContent: "center",
+                flexWrap: "wrap",
+                marginTop: 16,
+              }}
+            >
+              <Link href="/pago" className={s.btnPrimario}>
+                Ver planes Premium →
+              </Link>
+              <button className={s.btnGhost} onClick={volverInicio}>
+                ← Elegir otra misión
+              </button>
+            </div>
           </div>
         </div>
       </div>

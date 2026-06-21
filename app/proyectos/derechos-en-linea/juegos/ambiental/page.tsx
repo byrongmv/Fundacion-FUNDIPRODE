@@ -42,7 +42,6 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useUser } from "@clerk/nextjs";
 import {
   ShieldCheck,
   Scale,
@@ -62,13 +61,10 @@ import {
   Droplets,
 } from "lucide-react";
 import {
-  NIVELES,
-  CATEGORIA,
   type Nivel,
   type Caso,
   type TitularClave,
-} from "@/data/ambiental";
-import { useRole } from "@/app/hooks/useRole";
+} from "@/data/ambiental"; // solo tipos → datos NO entran al bundle
 import s from "./juego.module.css";
 
 const THOT = "/Imagenes%20Fase%201%20WEB%20FUNDIPRODE/Thot.png";
@@ -84,10 +80,6 @@ function IconoTitular({ nombre, size = 20 }: { nombre: string; size?: number }) 
   return <Droplets size={size} aria-hidden />;
 }
 
-/** ¿Este nivel exige Premium? (Nivel 1 libre; 2-4 premium) */
-function esPremium(nivel: Nivel) {
-  return nivel.premium ?? nivel.id > 1;
-}
 
 /* Corner-brackets HUD (las 4 esquinas angulares de un panel) */
 function Brackets() {
@@ -164,21 +156,24 @@ function casoAcertado(caso: Caso, e: Estado): boolean {
   return derechoOk && e.titular === caso.titularCorrecto;
 }
 
-export default function JuegoAmbiental() {
-  // Rol / Premium (reutiliza la lógica de los MOOCs)
-  const { isLoaded } = useUser();
-  const role = useRole();
-  // Mientras Clerk carga, tratamos como NO premium (candados visibles).
-  const isPremium = isLoaded && (role === "premium" || role === "admin");
+// Nivel tal como llega de la API: meta siempre; casos null si está bloqueado.
+type NivelConMeta = Omit<Nivel, "casos"> & {
+  casos: Nivel["casos"] | null;
+  premium: boolean;
+  numCasos: number;
+  tieneDilema: boolean;
+};
 
+export default function JuegoAmbiental() {
+  // niveles = null mientras carga la API
+  const [niveles, setNiveles] = useState<NivelConMeta[] | null>(null);
+  const [categoria, setCategoria] = useState("");
   // null = pantalla de selección de nivel
   const [nivelIdx, setNivelIdx] = useState<number | null>(null);
   const [casoIdx, setCasoIdx] = useState(0);
   const [estado, setEstado] = useState<Estado>(ESTADO_INICIAL);
   // completados[nivelIdx] = nº de casos resueltos en ese nivel (para el selector)
-  const [completados, setCompletados] = useState<number[]>(
-    () => NIVELES.map(() => 0)
-  );
+  const [completados, setCompletados] = useState<number[]>([]);
   const [tiembla, setTiembla] = useState(false);
   const [nivelTerminado, setNivelTerminado] = useState(false);
   // Cuando se intenta abrir un nivel Premium sin acceso, guardamos su índice
@@ -186,8 +181,22 @@ export default function JuegoAmbiental() {
   const [paywallIdx, setPaywallIdx] = useState<number | null>(null);
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
-  const nivel: Nivel | null = nivelIdx === null ? null : NIVELES[nivelIdx];
-  const caso = nivel ? nivel.casos[casoIdx] : null;
+  // Carga niveles desde la API: el contenido premium (casos 2-4) no llega si no
+  // tienes acceso; queda como null y se muestra el paywall.
+  useEffect(() => {
+    fetch("/api/juegos/ambiental")
+      .then((r) => r.json())
+      .then((data) => {
+        setNiveles(data.niveles);
+        setCategoria(data.categoria);
+        setCompletados(data.niveles.map(() => 0));
+      })
+      .catch(() => setNiveles([]));
+  }, []);
+
+  const nivel: NivelConMeta | null =
+    nivelIdx === null || !niveles ? null : niveles[nivelIdx];
+  const caso = nivel && nivel.casos ? nivel.casos[casoIdx] : null;
 
   // Lleva el foco al título al cambiar de caso (navegación por teclado)
   useEffect(() => {
@@ -195,10 +204,10 @@ export default function JuegoAmbiental() {
   }, [casoIdx, nivelIdx, nivelTerminado, nivel]);
 
   function intentarAbrirNivel(i: number) {
-    const nv = NIVELES[i];
-    // Bloqueo Premium: si el nivel es premium y el usuario no tiene acceso,
-    // mostramos el paywall (no abrimos el nivel).
-    if (esPremium(nv) && !isPremium) {
+    const nv = niveles?.[i];
+    if (!nv) return;
+    // Bloqueo Premium: el servidor retuvo los casos (null) → paywall, no se abre.
+    if (nv.casos === null) {
       setPaywallIdx(i);
       setNivelIdx(null);
       setNivelTerminado(false);
@@ -269,7 +278,7 @@ export default function JuegoAmbiental() {
   // en el servidor por la sesión de Clerk; si no hay sesión (p. ej. Nivel 1
   // sin login), el POST responde 401 y se ignora silenciosamente.
   function guardarProgresoNivel(indiceNivel: number) {
-    const total = NIVELES[indiceNivel].casos.length;
+    const total = niveles?.[indiceNivel]?.numCasos ?? 0;
     fetch("/api/progreso", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -286,7 +295,7 @@ export default function JuegoAmbiental() {
   }
 
   function avanzar() {
-    if (!nivel) return;
+    if (!nivel || !nivel.casos) return;
     if (casoIdx + 1 >= nivel.casos.length) {
       setNivelTerminado(true);
       if (nivelIdx !== null) guardarProgresoNivel(nivelIdx);
@@ -316,8 +325,17 @@ export default function JuegoAmbiental() {
   // -------------------------------------------------------------------------
   // VISTA PAYWALL · Bloqueo Premium (clon del paywall HUD del visor MOOC)
   // -------------------------------------------------------------------------
+  // Spinner mientras la API carga los niveles.
+  if (!niveles) {
+    return (
+      <div className="fixed inset-0 z-50 bg-[#06283D] flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#0089FE] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   if (paywallIdx !== null) {
-    const nvBloqueado = NIVELES[paywallIdx];
+    const nvBloqueado = niveles[paywallIdx];
     return (
       <div className={s.scope}>
         <div className={s.wrap}>
@@ -394,7 +412,7 @@ export default function JuegoAmbiental() {
               Derechos ambientales: agua, naturaleza y comunidad
             </p>
             <p className={s.intro}>
-              {CATEGORIA}. Una aventura en tres actos: Thot te enseña una pista,
+              {categoria}. Una aventura en tres actos: Thot te enseña una pista,
               Themis te plantea el caso con doble decisión —qué derecho y de quién
               es— y Pax inclina su balanza con el veredicto. El Nivel 1 es libre
               para todos; los niveles avanzados son Premium. Selecciona tu misión
@@ -418,13 +436,13 @@ export default function JuegoAmbiental() {
           </p>
 
           <div className={s.grid}>
-            {NIVELES.map((nv, i) => {
-              const total = nv.casos.length;
-              const hechos = completados[i];
-              const pct = Math.round((100 * hechos) / total);
+            {niveles.map((nv, i) => {
+              const total = nv.numCasos;
+              const hechos = completados[i] ?? 0;
+              const pct = total ? Math.round((100 * hechos) / total) : 0;
               const av = avatarNivel[nv.id];
               const delay = [s.d2, s.d3, s.d4, s.d5][i] ?? s.d5;
-              const bloqueado = esPremium(nv) && !isPremium;
+              const bloqueado = nv.casos === null;
               return (
                 <button
                   key={nv.slug}
@@ -491,7 +509,7 @@ export default function JuegoAmbiental() {
                         ¿De quién es el derecho?
                       </span>
                     )}
-                    {nv.casos.some((c) => c.dilema) && (
+                    {nv.tieneDilema && (
                       <span className={`${s.chip} ${s.chipDilema}`}>
                         Incluye dilemas
                       </span>
@@ -517,6 +535,9 @@ export default function JuegoAmbiental() {
   // -------------------------------------------------------------------------
   // VISTA 3 · Cierre de nivel (sello de Pax)
   // -------------------------------------------------------------------------
+  // Seguridad + narrowing: los bloqueados van por paywallIdx → aquí casos no es null.
+  if (nivel.casos === null) return null;
+
   if (nivelTerminado) {
     return (
       <div className={s.scope} style={{ ["--acento" as string]: nivel.acento }}>
