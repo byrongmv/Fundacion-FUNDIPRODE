@@ -186,7 +186,8 @@ export default function WorkbooksPage() {
           {workbooks.map((wb) => {
             /* Determina si el usuario puede descargar digitalmente */
             const puedeDescargar = wb.gratis || isPremium;
-            const pdfUrl = `${PDF}/${wb.archivo}`;
+            // Gratis (NNA): archivo público directo. Premium: API que verifica rol server-side.
+            const pdfUrl = wb.gratis ? `${PDF}/${wb.archivo}` : `/api/workbooks/${wb.id}`;
 
             return (
               <div

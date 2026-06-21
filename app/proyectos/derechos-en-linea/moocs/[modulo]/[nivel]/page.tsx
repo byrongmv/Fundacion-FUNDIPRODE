@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useRole } from "../../../../../hooks/useRole";
 
-const JUEGOS = "/JUEGOS%20del%20proyecto%20derechos%20en%20linea";
 
 // archivo = base name sin .html (espacio en ciberseguridad codificado como %20)
 const MODULOS: Record<string, { nombre: string; archivo: string }> = {
@@ -93,7 +92,7 @@ export default function ModuloViewer({
 
   const badge = ROLE_BADGE[role];
   // Apunta al archivo -nivel-N.html que arranca directamente en ese nivel
-  const iframeSrc = `${JUEGOS}/${moduloData.archivo}-nivel-${nivelNum}.html`;
+  const iframeSrc = `/api/cursos/${moduloSlug}/${nivelNum}`;
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col bg-[#06283D]">

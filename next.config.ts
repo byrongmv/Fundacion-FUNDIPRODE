@@ -28,6 +28,12 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Incluye los HTML de MOOCs (fuera de public/) en el bundle serverless,
+  // para que fs.readFile los encuentre en Vercel. Glob de ruta → archivos.
+  outputFileTracingIncludes: {
+    "/api/cursos/**": ["./private/cursos/**"],
+    "/api/workbooks/**": ["./private/workbooks/**"],
+  },
   async headers() {
     return [
       {
